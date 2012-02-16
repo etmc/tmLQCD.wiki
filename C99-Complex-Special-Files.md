@@ -50,7 +50,7 @@ When checking the files below, pay special attention to those that...
 * ???
 
 ### Files in need of auditing
-* D_psi.c
+
 * Dov_psi.c
 * Hopping_Matrix.c
 * Nondegenerate_Matrix.c
@@ -178,3 +178,7 @@ When checking the files below, pay special attention to those that...
 * test/scalar_prod_r_test.c
 * test/test_eigenvalues.c
 * tm_operators.c
+
+### Audited Files
+
+* D_psi.c (Bartek)
