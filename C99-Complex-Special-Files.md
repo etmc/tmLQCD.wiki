@@ -143,9 +143,6 @@ When checking the files below, pay special attention to those that...
 * solver/eigenvalues.c
 * solver/fgmres.c
 * solver/fgmres.h
-* solver/gcr.c
-* solver/gcr4complex.c
-* solver/gcr4complex.h
 * solver/generate_dfl_subspace.c
 * solver/generate_dfl_subspace.h
 * solver/gmres.c
