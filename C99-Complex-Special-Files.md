@@ -51,7 +51,6 @@ When checking the files below, pay special attention to those that...
 * D_psi.c
 * Dov_psi.c
 * Hopping_Matrix.c
-* Makefile.in
 * Nondegenerate_Matrix.c
 * Nondegenerate_Matrix.h
 * benchmark.c
@@ -61,8 +60,6 @@ When checking the files below, pay special attention to those that...
 * boundary.h
 * check_locallity.c
 * clover_leaf.c
-* complex.h
-* configure.in
 * deriv_Sb.c
 * eigenvalues_bi.c
 * expo.c
@@ -70,7 +67,6 @@ When checking the files below, pay special attention to those that...
 * init_jacobi_field.c
 * invert_eo.c
 * invert_overlap.c
-* io/utils.c
 * jacobi.c
 * linalg/add.c
 * linalg/assign.c
