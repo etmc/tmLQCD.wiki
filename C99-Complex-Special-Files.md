@@ -40,9 +40,14 @@ When checking the files below, pay special attention to those that...
     Just because of the large number of changes here. But easy to check, because it's often clear enough what any function/macro is supposed to do.
 
 * ... use operator assignment!
-    There was an oversight in the sed script that may not have been cleaned up everywhere. Sometimes code like `x.re *= y; x.im *= y;` was replaced by `x *= y + cimag(x); x *= I * y + creal(x);`. This is not so good... Note that any use of `x.re *= y` **without** the corresponding imaginary operation is highly dubious at any rate. It occurred once, where a complex number was used to store real numbers once in a while. Here we could simply write `x *= y`, but it would probably be better to just use an additional `double`...
+    There was an oversight in the sed script that may not have been cleaned up everywhere. Sometimes code like `x.re *= y; x.im *= y;` was replaced by `x *= y + cimag(x); x *= I * y + creal(x);`. This is not so good... Note that any use of `x.re *= y` **without** the corresponding imaginary operation is highly dubious at any rate. It occurred once, where a complex number was used to store real numbers once in a while. Here we could simply write `x *= y`, but it would probably be better to just use an additional `double`.
 
-### Files in need of audit
+### Executables in need of uutput and/or performance checks
+* hmc_tm
+* invert
+* ???
+
+### Files in need of auditing
 * D_psi.c
 * Dov_psi.c
 * Hopping_Matrix.c
