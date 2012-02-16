@@ -177,8 +177,8 @@ When checking the files below, pay special attention to those that...
 * test/overlaptests.h
 * test/scalar_prod_r_test.c
 * test/test_eigenvalues.c
-* tm_operators.c
 
 ### Audited Files
 
 * D_psi.c (Bartek)
+* tm_operators.c (Bartek)
