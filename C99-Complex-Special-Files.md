@@ -26,6 +26,8 @@ Finally, don't hesitate to ask if something seems weird! Or, of course, if you d
 
 * The operator `->` was provided specifically to be completely equivalent to `(*x).`, but more readable. There is no reason not to use it.
 
+* Support for APENext was removed.
+
 ### Especially tricky files
 
 When checking the files below, pay special attention to those that...
@@ -52,30 +54,21 @@ When checking the files below, pay special attention to those that...
 * Dov_psi.c
 * Hopping_Matrix.c
 * Nondegenerate_Matrix.c
-* Nondegenerate_Matrix.h
-* benchmark.c
 * block.c
-* block.h
 * boundary.c
-* boundary.h
-* check_locallity.c
 * clover_leaf.c
 * deriv_Sb.c
 * eigenvalues_bi.c
 * expo.c
 * hopping_test.c
-* init_jacobi_field.c
 * invert_eo.c
 * invert_overlap.c
-* jacobi.c
 * linalg/add.c
 * linalg/assign.c
 * linalg/assign_add_mul.c
 * linalg/assign_add_mul.h
 * linalg/assign_add_mul_add_mul.c
-* linalg/assign_add_mul_add_mul.h
 * linalg/assign_add_mul_add_mul_bi.c
-* linalg/assign_add_mul_add_mul_bi.h
 * linalg/assign_add_mul_add_mul_r.c
 * linalg/assign_add_mul_r.c
 * linalg/assign_add_mul_r_add_mul.c
@@ -129,16 +122,11 @@ When checking the files below, pay special attention to those that...
 * linalg/square_and_prod_r.c
 * linalg/square_norm.c
 * linalg/square_norm_bi.c
-* linsolve.c
 * little_D.c
-* little_D.h
 * monomial.c
-* monomial.h
-* operator.h
 * operator/halfspinor_dbl.c
 * overrelaxation.c
 * phmc.c
-* phmc.h
 * polyakov_loop.c
 * polyakov_loop.h
 * reweighting_factor_nd.c
@@ -199,5 +187,3 @@ When checking the files below, pay special attention to those that...
 * test/scalar_prod_r_test.c
 * test/test_eigenvalues.c
 * tm_operators.c
-* update_tm.c
-* xchange_field.c
