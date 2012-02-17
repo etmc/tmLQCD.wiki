@@ -166,7 +166,6 @@ When checking the files below, pay special attention to those that...
 * sse.h
 * sse3.h
 * su3adj.h
-* su3spinor.h
 * temporalgauge.c
 * test/check_nan.c
 * test/overlaptests.c
@@ -208,6 +207,7 @@ When checking the files below, pay special attention to those that...
 * solver/gcr4complex.h (Albert)
 * start.c (Albert)
 * su3.h (Albert)
+* su3spinor.h (Albert)
 * tm_operators.c (Bartek)
 * update_tm.c (Albert)
 * xchange_field.c (Albert)
