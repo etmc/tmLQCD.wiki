@@ -114,7 +114,6 @@ When checking the files below, pay special attention to those that...
 * linalg/scalar_prod_r_bi.c
 * linalg/scalar_prod_su3spinor.c
 * linalg/square_and_prod_r.c
-* linalg/square_norm.c
 * linalg/square_norm_bi.c
 * little_D.c
 * monomial.c
@@ -167,7 +166,6 @@ When checking the files below, pay special attention to those that...
 * source_generation.c
 * sse.h
 * sse3.h
-* start.c
 * su3.h
 * su3adj.h
 * su3spinor.h
