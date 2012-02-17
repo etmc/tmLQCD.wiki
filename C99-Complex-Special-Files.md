@@ -165,7 +165,6 @@ When checking the files below, pay special attention to those that...
 * source_generation.c
 * sse.h
 * sse3.h
-* su3.h
 * su3adj.h
 * su3spinor.h
 * temporalgauge.c
