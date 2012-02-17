@@ -51,7 +51,6 @@ When checking the files below, pay special attention to those that...
 
 ### Files in need of auditing
 
-* Dov_psi.c
 * Hopping_Matrix.c
 * Nondegenerate_Matrix.c
 * block.c
