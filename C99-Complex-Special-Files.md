@@ -104,14 +104,6 @@ When checking the files below, pay special attention to those that...
 * linalg/mul_diff_r.c
 * linalg/mul_r.c
 * linalg/mul_r_bi.c
-* linalg/scalar_prod.c
-* linalg/scalar_prod.h
-* linalg/scalar_prod_bi.c
-* linalg/scalar_prod_bi.h
-* linalg/scalar_prod_i.c
-* linalg/scalar_prod_r.c
-* linalg/scalar_prod_r_bi.c
-* linalg/scalar_prod_su3spinor.c
 * linalg/square_and_prod_r.c
 * linalg/square_norm_bi.c
 * little_D.c
@@ -197,6 +189,14 @@ When checking the files below, pay special attention to those that...
 * linalg/assign_mul_bra_add_mul_ket_add.c (Albert)
 * linalg/assign_mul_bra_add_mul_ket_add.h (Albert)
 * linalg/square_norm.c (Albert)
+* linalg/scalar_prod.c (Albert)
+* linalg/scalar_prod.h (Albert)
+* linalg/scalar_prod_bi.c (Albert)
+* linalg/scalar_prod_bi.h (Albert)
+* linalg/scalar_prod_i.c (Albert)
+* linalg/scalar_prod_r.c (Albert)
+* linalg/scalar_prod_r_bi.c (Albert)
+* linalg/scalar_prod_su3spinor.c (Albert)
 * linsolve.c (Albert)
 * little_D.h (Albert)
 * monomial.h (Albert)
