@@ -54,7 +54,6 @@ When checking the files below, pay special attention to those that...
 * Hopping_Matrix.c
 * Nondegenerate_Matrix.c
 * block.c
-* boundary.c
 * deriv_Sb.c
 * eigenvalues_bi.c
 * expo.c
@@ -127,6 +126,7 @@ When checking the files below, pay special attention to those that...
 * Nondegenerate_Matrix.h (Albert)
 * benchmark.c (Albert)
 * block.h (Albert)
+* boundary.c (Albert)
 * boundary.h (Albert)
 * check_locallity.c (Albert)
 * clover_leaf.c (Siebren/Albert)
