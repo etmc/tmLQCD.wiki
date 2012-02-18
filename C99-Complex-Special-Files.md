@@ -82,15 +82,6 @@ When checking the files below, pay special attention to those that...
 * linalg/assign_mul_bra_add_mul_ket_add_bi.h
 * linalg/assign_mul_bra_add_mul_ket_add_r.c
 * linalg/assign_mul_bra_add_mul_r.c
-* linalg/blas.h
-* linalg/comp_decomp.c
-* linalg/convert_eo_to_lexic.c
-* linalg/lapack.h
-* linalg/map_to_blas.h
-* linalg/mattimesvec.c
-* linalg/mattimesvec.h
-* linalg/square_and_prod_r.c
-* linalg/square_norm_bi.c
 * little_D.c
 * monomial.c
 * operator/halfspinor_dbl.c
@@ -188,7 +179,16 @@ When checking the files below, pay special attention to those that...
 * linalg/mul_diff_r.c (Albert)
 * linalg/mul_r.c (Albert)
 * linalg/mul_r_bi.c (Albert)
+* linalg/blas.h (Albert)
+* linalg/comp_decomp.c (Albert)
+* linalg/convert_eo_to_lexic.c (Albert)
+* linalg/lapack.h (Albert)
+* linalg/map_to_blas.h (Albert)
+* linalg/mattimesvec.c (Albert)
+* linalg/mattimesvec.h (Albert)
+* linalg/square_and_prod_r.c (Albert)
 * linalg/square_norm.c (Albert)
+* linalg/square_norm_bi.c (Albert)
 * linalg/scalar_prod.c (Albert)
 * linalg/scalar_prod.h (Albert)
 * linalg/scalar_prod_bi.c (Albert)
