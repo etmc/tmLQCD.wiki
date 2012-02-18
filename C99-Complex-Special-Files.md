@@ -62,7 +62,6 @@ When checking the files below, pay special attention to those that...
 * hopping_test.c
 * invert_eo.c
 * invert_overlap.c
-* linalg/add.c
 * little_D.c
 * monomial.c
 * operator/halfspinor_dbl.c
@@ -137,6 +136,7 @@ When checking the files below, pay special attention to those that...
 * init_jacobi_field.c (Albert)
 * io/utils.c (Albert)
 * jacobi.c (Albert)
+* linalg/add.c (Albert)
 * linalg/assign.c (Albert)
 * linalg/assign_add_mul.c (Albert)
 * linalg/assign_add_mul.h (Albert)
