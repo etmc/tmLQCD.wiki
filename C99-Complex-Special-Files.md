@@ -63,25 +63,6 @@ When checking the files below, pay special attention to those that...
 * invert_eo.c
 * invert_overlap.c
 * linalg/add.c
-* linalg/assign.c
-* linalg/assign_add_mul.c
-* linalg/assign_add_mul.h
-* linalg/assign_add_mul_add_mul_bi.c
-* linalg/assign_add_mul_add_mul_r.c
-* linalg/assign_add_mul_r_add_mul.c
-* linalg/assign_add_mul_r_bi.c
-* linalg/assign_bi.c
-* linalg/assign_diff_mul.h
-* linalg/assign_diff_mul_bi.c
-* linalg/assign_diff_mul_bi.h
-* linalg/assign_mul_add_mul_add_mul_add_mul_r.c
-* linalg/assign_mul_add_mul_add_mul_r.c
-* linalg/assign_mul_add_mul_r.c
-* linalg/assign_mul_add_r_bi.c
-* linalg/assign_mul_bra_add_mul_ket_add_bi.c
-* linalg/assign_mul_bra_add_mul_ket_add_bi.h
-* linalg/assign_mul_bra_add_mul_ket_add_r.c
-* linalg/assign_mul_bra_add_mul_r.c
 * little_D.c
 * monomial.c
 * operator/halfspinor_dbl.c
@@ -156,12 +137,31 @@ When checking the files below, pay special attention to those that...
 * init_jacobi_field.c (Albert)
 * io/utils.c (Albert)
 * jacobi.c (Albert)
+* linalg/assign.c (Albert)
+* linalg/assign_add_mul.c (Albert)
+* linalg/assign_add_mul.h (Albert)
+* linalg/assign_add_mul_add_mul_bi.c (Albert)
+* linalg/assign_add_mul_add_mul_r.c (Albert)
+* linalg/assign_add_mul_r_add_mul.c (Albert)
+* linalg/assign_add_mul_r_bi.c (Albert)
 * linalg/assign_add_mul_add_mul.c (Albert)
 * linalg/assign_add_mul_add_mul.h (Albert)
 * linalg/assign_add_mul_add_mul_bi.h (Albert)
 * linalg/assign_add_mul_r.c (Albert)
+* linalg/assign_bi.c (Albert)
+* linalg/assign_diff_mul.h (Albert)
 * linalg/assign_diff_mul.c (Albert)
+* linalg/assign_diff_mul_bi.c (Albert)
+* linalg/assign_diff_mul_bi.h (Albert)
+* linalg/assign_mul_add_mul_add_mul_add_mul_r.c (Albert)
+* linalg/assign_mul_add_mul_add_mul_r.c (Albert)
+* linalg/assign_mul_add_mul_r.c (Albert)
 * linalg/assign_mul_add_r.c (Albert)
+* linalg/assign_mul_add_r_bi.c (Albert)
+* linalg/assign_mul_bra_add_mul_ket_add_bi.c (Albert)
+* linalg/assign_mul_bra_add_mul_ket_add_bi.h (Albert)
+* linalg/assign_mul_bra_add_mul_ket_add_r.c (Albert)
+* linalg/assign_mul_bra_add_mul_r.c (Albert)
 * linalg/assign_mul_bra_add_mul_ket_add.c (Albert)
 * linalg/assign_mul_bra_add_mul_ket_add.h (Albert)
 * linalg/diff.c (Albert)
