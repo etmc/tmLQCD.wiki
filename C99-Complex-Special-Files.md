@@ -89,18 +89,6 @@ When checking the files below, pay special attention to those that...
 * linalg/map_to_blas.h
 * linalg/mattimesvec.c
 * linalg/mattimesvec.h
-* linalg/mul.c
-* linalg/mul.h
-* linalg/mul_add_mul.c
-* linalg/mul_add_mul.h
-* linalg/mul_add_mul_r.c
-* linalg/mul_diff_mul.c
-* linalg/mul_diff_mul.h
-* linalg/mul_diff_mul_r.c
-* linalg/mul_diff_mul_r.h
-* linalg/mul_diff_r.c
-* linalg/mul_r.c
-* linalg/mul_r_bi.c
 * linalg/square_and_prod_r.c
 * linalg/square_norm_bi.c
 * little_D.c
@@ -188,6 +176,18 @@ When checking the files below, pay special attention to those that...
 * linalg/diff.c (Albert)
 * linalg/diff_and_square_norm.c (Albert)
 * linalg/diff_bi.c (Albert)
+* linalg/mul.c (Albert)
+* linalg/mul.h (Albert)
+* linalg/mul_add_mul.c (Albert)
+* linalg/mul_add_mul.h (Albert)
+* linalg/mul_add_mul_r.c (Albert)
+* linalg/mul_diff_mul.c (Albert)
+* linalg/mul_diff_mul.h (Albert)
+* linalg/mul_diff_mul_r.c (Albert)
+* linalg/mul_diff_mul_r.h (Albert)
+* linalg/mul_diff_r.c (Albert)
+* linalg/mul_r.c (Albert)
+* linalg/mul_r_bi.c (Albert)
 * linalg/square_norm.c (Albert)
 * linalg/scalar_prod.c (Albert)
 * linalg/scalar_prod.h (Albert)
