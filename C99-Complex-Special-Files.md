@@ -55,7 +55,6 @@ When checking the files below, pay special attention to those that...
 * Nondegenerate_Matrix.c
 * block.c
 * boundary.c
-* clover_leaf.c
 * deriv_Sb.c
 * eigenvalues_bi.c
 * expo.c
@@ -130,6 +129,7 @@ When checking the files below, pay special attention to those that...
 * block.h (Albert)
 * boundary.h (Albert)
 * check_locallity.c (Albert)
+* clover_leaf.c (Siebren/Albert)
 * complex.h (Albert)
 * configure.in (Albert)
 * init_jacobi_field.c (Albert)
