@@ -66,7 +66,6 @@ When checking the files below, pay special attention to those that...
 * monomial.c
 * operator/halfspinor_dbl.c
 * overrelaxation.c
-* phmc.c
 * polyakov_loop.c
 * polyakov_loop.h
 * reweighting_factor_nd.c
@@ -201,6 +200,7 @@ When checking the files below, pay special attention to those that...
 * little_D.h (Albert)
 * monomial.h (Albert)
 * operator.h (Albert)
+* phmc.c (Albert)
 * phmc.h (Albert)
 * solver/gcr.c (Albert)
 * solver/gcr4complex.c (Albert)
