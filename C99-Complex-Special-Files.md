@@ -85,9 +85,6 @@ When checking the files below, pay special attention to those that...
 * linalg/blas.h
 * linalg/comp_decomp.c
 * linalg/convert_eo_to_lexic.c
-* linalg/diff.c
-* linalg/diff_and_square_norm.c
-* linalg/diff_bi.c
 * linalg/lapack.h
 * linalg/map_to_blas.h
 * linalg/mattimesvec.c
@@ -188,6 +185,9 @@ When checking the files below, pay special attention to those that...
 * linalg/assign_mul_add_r.c (Albert)
 * linalg/assign_mul_bra_add_mul_ket_add.c (Albert)
 * linalg/assign_mul_bra_add_mul_ket_add.h (Albert)
+* linalg/diff.c (Albert)
+* linalg/diff_and_square_norm.c (Albert)
+* linalg/diff_bi.c (Albert)
 * linalg/square_norm.c (Albert)
 * linalg/scalar_prod.c (Albert)
 * linalg/scalar_prod.h (Albert)
