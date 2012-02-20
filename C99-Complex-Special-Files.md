@@ -51,12 +51,9 @@ When checking the files below, pay special attention to those that...
 
 ### Files in need of auditing
 
-* Hopping_Matrix.c
 * Nondegenerate_Matrix.c
 * block.c
-* deriv_Sb.c
 * eigenvalues_bi.c
-* expo.c
 * hopping_test.c
 * invert_eo.c
 * invert_overlap.c
@@ -122,6 +119,7 @@ When checking the files below, pay special attention to those that...
 
 * D_psi.c (Bartek)
 * Dov_psi.c (Albert)
+* Hopping_Matrix.c (Albert)
 * Makefile.in (Albert)
 * Nondegenerate_Matrix.h (Albert)
 * benchmark.c (Albert)
@@ -132,6 +130,8 @@ When checking the files below, pay special attention to those that...
 * clover_leaf.c (Siebren/Albert)
 * complex.h (Albert)
 * configure.in (Albert)
+* deriv_Sb.c (Albert)
+* expo.c (Albert)
 * init_jacobi_field.c (Albert)
 * io/utils.c (Albert)
 * jacobi.c (Albert)
