@@ -51,7 +51,6 @@ When checking the files below, pay special attention to those that...
 
 ### Files in need of auditing
 
-* Nondegenerate_Matrix.c
 * block.c
 * eigenvalues_bi.c
 * hopping_test.c
@@ -121,6 +120,7 @@ When checking the files below, pay special attention to those that...
 * Dov_psi.c (Albert)
 * Hopping_Matrix.c (Albert)
 * Makefile.in (Albert)
+* Nondegenerate_Matrix.c (Albert)
 * Nondegenerate_Matrix.h (Albert)
 * benchmark.c (Albert)
 * block.h (Albert)
