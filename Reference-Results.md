@@ -1,4 +1,4 @@
-# One Tajectory of HMC with sample input files #
+## One Tajectory of HMC with sample input files ##
 
 we give the first line in output.data
 
@@ -24,7 +24,7 @@ we give the first line in output.data
 
     0.823994336751 0.176256262170 8.384031e-01 66 280 1 3.600000e-01 6.349722e-01
 
- * sample-hmc-tmcloverdet.input works as well.
+ * sample-hmc-tmcloverdet.input
 
     0.299900671348 -0.723585449414 2.061812e+00 53 573 1 5.700000e-01
 
@@ -32,7 +32,7 @@ we give the first line in output.data
 
     0.308570285359 -1.572263767647 4.817542e+00 51 415 98 429 1 8.300000e-01
 
-# Long Statistics Runs with HMC and different input files #
+## Long Statistics Runs with HMC and different input files ##
 
  * sample-hmc0.input, <P>=0.62450(5)
  * sample-hmc1.input, <P>=0.62450(5)
