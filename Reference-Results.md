@@ -34,9 +34,9 @@ we give the first line in output.data
 
 ## Long Statistics Runs with HMC and different input files ##
 
- * sample-hmc0.input, <P>=0.62450(5)
- * sample-hmc1.input, <P>=0.62450(5)
- * sample-hmc2.input, <P>= 0.53326(10), <R>=0.30393(22), ev_min = 0.01890(3), ev_max = 0.82744(4)
- * sample-hmc3.input, <P>=0.59515(8), <R>=0.3637(1)
- * sample-hmc4.input, <P>=0.62597(8), <R>=0.3935(1)
+ * sample-hmc0.input, P=0.62450(5)
+ * sample-hmc1.input, P=0.62450(5)
+ * sample-hmc2.input, P= 0.53326(10), R=0.30393(22), ev_min = 0.01890(3), ev_max = 0.82744(4)
+ * sample-hmc3.input, P=0.59515(8), R=0.3637(1)
+ * sample-hmc4.input, P=0.62597(8), R=0.3935(1)
  
