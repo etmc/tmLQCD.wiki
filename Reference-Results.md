@@ -1,6 +1,6 @@
 ## One Tajectory of HMC with sample input files ##
 
-we give the first line in output.data
+we give the first line in output.data after one trajectory of a scalar run.
 
  * sample-hmc0.input
 
