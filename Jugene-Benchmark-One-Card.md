@@ -16,5 +16,13 @@ There seems to be significant overhead in the "pragma omp single" sections as su
 
 ### 2 MPI tasks / 1 OMP thread (DUAL mode)
 
-### 4 OMP threads, --disable-mpi (so communication routines are never called)
+### 4 OMP threads (--enable-mpi, llrun -np 1 -mode SMP)
+243 (60 per thread) / 241 (60 per thread)
+
+Bandwidth ~ measurement nonsensical since nocom was slower. (1 MPI task, no surprise)
+
+### 4 OMP threads (--disable-mpi, llrun -np 1 -mode SMP)
+Times out for some reason!
+
+
 
