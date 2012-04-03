@@ -24,13 +24,15 @@ Something seems to be wrong with the threading in DUAL mode. The 2/2 benchmark s
 ### 2 MPI tasks / 1 OMP thread (-np 2 -mode VN, ompnumthreads=1)
 152 per MPI task / 738 (nocom)
 
-Bandwidth (27 MB/s)
+Bandwidth ~ 27 MB/s
 
 Something in the interplay of OpenMP with MPI is causing severe slowdown.
 
 
 ### 4 MPI tasks / 1 OMP thread (-np 4 -mode VN, ompnumthreads=1)
+152 / 738
 
+Bandwidth ~ 27 MB/s
 
 ### 4 OMP threads (configure --enable-mpi, -np 1 -mode SMP, ompnumthreads=4)
 243 (60 per thread) / 241 (60 per thread)
@@ -38,7 +40,7 @@ Something in the interplay of OpenMP with MPI is causing severe slowdown.
 Bandwidth ~ measurement nonsensical since nocom was slower. (1 MPI task, no surprise)
 
 ### 4 OMP threads (configure --disable-mpi, llrun -np 1 -mode SMP, ompnumthreads=4)
-Times out for some reason!
+Time out because bgl_wtime() returns 0 without MPI on the BGP.
 
 
 
