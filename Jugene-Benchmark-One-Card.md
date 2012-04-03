@@ -40,7 +40,9 @@ Bandwidth ~ 27 MB/s
 Bandwidth ~ measurement nonsensical since nocom was slower. (1 MPI task, no surprise)
 
 ### 4 OMP threads (configure --disable-mpi, llrun -np 1 -mode SMP, ompnumthreads=4)
-Time out because bgl_wtime() returns 0 without MPI on the BGP.
+This is a special test because it might show whether the coexistence of MPI and OpenMP is causing the severe slowdown.
+
+Time out because bgl_wtime() returns 0 without MPI on the BGP. In the process of rewriting this to do a better job.
 
 
 
