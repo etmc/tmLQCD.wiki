@@ -49,8 +49,14 @@ It seems as though this is by far the fastest setup on one compute card, but I'm
 ### 2 OMP threads (configure --disable-mpi, llrun -np 1 -mode SMP, ompnumthreads=2)
 This is to check whether we get a reasonable number when reducing the number of threads.
 
+1664 / 832
+
+This is consistent with the above result.
+
 ### 1 OMP thread (configure --disable-mpi, llrun -np 1 -mode SMP, ompnumthreads=1)
-As above.
+832
+
+Again, this seems to be entirely consistent with the above.
 
 
 
