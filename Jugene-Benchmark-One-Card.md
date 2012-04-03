@@ -42,7 +42,15 @@ Bandwidth ~ measurement nonsensical since nocom was slower. (1 MPI task, no surp
 ### 4 OMP threads (configure --disable-mpi, llrun -np 1 -mode SMP, ompnumthreads=4)
 This is a special test because it might show whether the coexistence of MPI and OpenMP is causing the severe slowdown.
 
-Time out because bgl_wtime() returns 0 without MPI on the BGP. In the process of rewriting this to do a better job.
+3330 / 832 per thread
+
+It seems as though this is by far the fastest setup on one compute card, but I'm not sure how good the time measurement is since without MPI I'm forced to use clock() to measure the times. It is not at all clear whether CLOCKS_PER_SEC*OMP_NUM_THREADS is the correct normalizer to use.
+
+### 2 OMP threads (configure --disable-mpi, llrun -np 1 -mode SMP, ompnumthreads=2)
+This is to check whether we get a reasonable number when reducing the number of threads.
+
+### 1 OMP thread (configure --disable-mpi, llrun -np 1 -mode SMP, ompnumthreads=1)
+As above.
 
 
 
