@@ -1,5 +1,7 @@
 Testing the current Hybrid code on Jugene I've come to the following results when running on just one compute card. All results are in Mflops from the benchmark application. The local lattice size is chosen to be 2x24x24x24 with j_max preset to 2048. MPI-parallelisation is in 1 dimension only. All these results are from one run only so there could be statistical anomalies present.
 
+# all of these need to be redone... 2012/04/03 20:04
+
 ## disable-halfspinor
 
 ### 4 MPI tasks (-np 4 -mode VN)
