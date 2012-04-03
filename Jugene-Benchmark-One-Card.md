@@ -12,7 +12,7 @@ Bandwidth ~ 548 MB/s
 
 Bandwidth ~ 25 MB/s
 
-There seems to be significant overhead in the "pragma omp single" sections as suggested by the nocom result. But also the per-task performance seems very low. Extrapolating from results on intel machines it seems like we should see roughly 1350 Mflops / MPI task in DUAL mode. It could be that the threads are not properly created. 
+There seems to be significant overhead in the "pragma omp single" sections as suggested by the nocom result. But also the per-task performance seems very low. Extrapolating from results on intel machines it seems like we should see roughly 1350 Mflops / MPI task in DUAL mode without communication. It could be that the threads are not properly created. 
 
 ### 2 MPI tasks / 1 OMP thread (-np 2 -mode DUAL, ompnumthreads=1)
 157 per task / 762 per task (nocom)
