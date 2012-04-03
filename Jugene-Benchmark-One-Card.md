@@ -2,31 +2,35 @@ Testing the current Hybrid code on Jugene I've come to the following results whe
 
 ## disable-halfspinor
 
-### 4 MPI tasks (VN mode)
+### 4 MPI tasks (-np 4 -mode VN)
 645 / 771 (nocom)
 
 Bandwidth ~ 548 MB/s
 
-### 2 MPI tasks / 2 OMP threads (DUAL mode)
+### 2 MPI tasks / 2 OMP threads (-np 2 -mode DUAL, ompnumthreads=2)
 157 per task, 78 per thread (!!)  /  762 per task, 381 per thread (nocom)
 
 Bandwidth ~ 25 MB/s
 
 There seems to be significant overhead in the "pragma omp single" sections as suggested by the nocom result. But also the per-task performance seems very low. Extrapolating from results on intel machines it seems like we should see roughly 1350 Mflops / MPI task in DUAL mode. It could be that the threads are not properly created. 
 
-### 2 MPI tasks / 1 OMP thread (DUAL mode)
+### 2 MPI tasks / 1 OMP thread (-np 2 -mode DUAL, ompnumthreads=1)
 157 per task / 762 per task (nocom)
 
 Bandwidth ~ 27 MB/s
 
 Something seems to be wrong with the threading in DUAL mode. The 2/2 benchmark should have been faster!
 
-### 4 OMP threads (--enable-mpi, llrun -np 1 -mode SMP)
+### 2 MPI tasks / 1 OMP thread (-np 2 -mode VN, ompnumthreads=1)
+
+### 4 MPI tasks / 1 OMP thread (-np 4 -mode VN, ompnumthreads=1)
+
+### 4 OMP threads (configure --enable-mpi, -np 1 -mode SMP, ompnumthreads=4)
 243 (60 per thread) / 241 (60 per thread)
 
 Bandwidth ~ measurement nonsensical since nocom was slower. (1 MPI task, no surprise)
 
-### 4 OMP threads (--disable-mpi, llrun -np 1 -mode SMP)
+### 4 OMP threads (configure --disable-mpi, llrun -np 1 -mode SMP, ompnumthreads=4)
 Times out for some reason!
 
 
