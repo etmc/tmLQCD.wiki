@@ -96,7 +96,7 @@ NrTProcs=16, NrXProcs=8, NrYProcs=4, 32^4
 
 Bandwidth ~ 405 MB/s
  
-### 1024 MPI tasks (llrun -np 1024 -mode VN, ompnumthreads=4, 4-dim MPI)
+### 1024 MPI tasks (llrun -np 1024 -mode VN)
 NrTProcs=8, NrXProcs=8, NrYProcs=4, NrZProcs=4
 
 Fails with MPI null pointers despite sufficient local lattice size!
