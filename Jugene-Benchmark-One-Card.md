@@ -17,6 +17,9 @@ Bandwidth ~ 548 MB/s
 Bandwidth ~ 1100 MB/s
 
 ### 1 MPI task (-np 1 -mode VN)
+754 / nocom: 803
+
+Bandwidth ~ 1700 MB/s
 
 
 ### 2 MPI tasks / 2 OMP threads (-np 2 -mode DUAL, ompnumthreads=2)
