@@ -30,8 +30,17 @@ There seems to be significant overhead in the "pragma omp single" sections as su
 ### 4 OMP threads (configure --enable-mpi, -np 1 -mode SMP, ompnumthreads=4)
 874 (218 per thread) / nocom: 2916 (729 per thread) 
 
+The bandwidth measurement is clearly nonsensical.
+
 ### 2 OMP threads (configure --enable-mpi, -np 1 -mode SMP, ompnumthreads=2)
 457 (228 per thread) / nocom: 1495 (747 per thread)
+
+The bandwidth measurement is clearly nonsensical.
+
+### 1 OMP thread (configure --enable-mpi, -np 1 -mode SMP, ompnumthreads=2)
+
+
+The bandwidth measurement is clearly nonsensical.
 
 ### 4 OMP threads (configure --disable-mpi, llrun -np 1 -mode SMP, ompnumthreads=4)
 This is a special test because it might show whether the coexistence of MPI and OpenMP is causing the severe slowdown.
@@ -47,5 +56,7 @@ This is to check whether we get a reasonable number when reducing the number of 
 
 ### 1 OMP thread (configure --disable-mpi, llrun -np 1 -mode SMP, ompnumthreads=1)
 As above.
+
+808
 
 
