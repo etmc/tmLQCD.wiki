@@ -12,7 +12,12 @@ So far, the halfspinor version of the BG/X code does not seem to work with OpenM
 Bandwidth ~ 548 MB/s
 
 ### 2 MPI tasks (-np 2 -mode VN)
-N/A
+717 / nocom: 789
+
+Bandwidth ~ 1100 MB/s
+
+### 1 MPI task (-np 1 -mode VN)
+
 
 ### 2 MPI tasks / 2 OMP threads (-np 2 -mode DUAL, ompnumthreads=2)
 1142 per task (571 per thread)  / nocom: 1466 per task (733 per thread)
@@ -25,17 +30,32 @@ Bandwidth ~ 720 MB/s
 Bandwidth ~ 570 MB/s
 
 ### 2 MPI tasks / 1 OMP thread (-np 2 -mode VN, ompnumthreads=1)
+633 / nocom: 749
+
+Bandwidth ~ 570 MB/s
 
 ### 4 MPI tasks / 1 OMP thread (-np 4 -mode VN, ompnumthreads=1)
+575 / nocom: 734
+
+Bandwidth ~ 370 MB/s
 
 ### 4 OMP threads (configure --enable-mpi, -np 1 -mode SMP, ompnumthreads=4)
+These runs elucidate the overhead of running the MPI calls with exchange between one task and itself.
+
+2182 (545 per thread) / nocom: 2918 (729 per thread)
+
+Bandwidth ~ 1200 MB/s (of course, this is non-sensical)
 
 ### 2 OMP threads (configure --enable-mpi, -np 1 -mode SMP, ompnumthreads=2)
+1231 (615 per thread) / nocom: 1497 (748 per thread)
 
 ### 1 OMP thread (configure --enable-mpi, -np 1 -mode SMP, ompnumthreads=1)
+662 / nocom: 762
+
+Bandwidth ~ 700 MB/s
 
 ### 4 OMP threads (configure --disable-mpi, llrun -np 1 -mode SMP, ompnumthreads=4)
-This is a special test because it might show whether the coexistence of MPI and OpenMP is causing the severe slowdown.
+This is a special test because it might show whether the coexistence of MPI and OpenMP is causing a slowdown. At the same time it elucidates how good clock() works as a timer on BG/P.
 
 3129 (782 per thread)
 
@@ -58,8 +78,21 @@ Bandwidth ~ 328 MB/s
 
 Bandwidth ~ 300 MB/s
 
-### 256 MPI tasks / 4 OMP threads (llrun -np 256 -mode SMP -connect TORUS, ompnumthreads=4, 3 dim MPI)
-NrTProcs=8, NrXProcs=8, NrYProcs=4
+### 256 MPI tasks / 4 OMP threads (llrun -np 256 -mode SMP, ompnumthreads=4, 3 dim MPI)
+NrTProcs=8, NrXProcs=8, NrYProcs=4, 16x32^3
 
-### 1024 MPI tasks (llrun -np 256 -mode SMP -connect TORUS, ompnumthreads=4, 4-dim MPI)
+1059 (264 per thread) / nocom: 2731 (682 per thread)
+
+Bandwidth ~ 420 MB/s
+
+### 512 MPI tasks / 2 OMP threads (llrun -np 512 -mode DUAL, ompnumthreads=2, 3 dim MPI)
+NrTProcs=16, NrXProcs=8, NrYProcs=4, 32^4
+
+762 (381 per thread) / nocom: 1403 (701 per thread)
+
+Bandwidth ~ 405 MB/s
+ 
+### 1024 MPI tasks (llrun -np 1024 -mode VN, ompnumthreads=4, 4-dim MPI)
 NrTProcs=8, NrXProcs=8, NrYProcs=4, NrZProcs=4
+
+Fails with MPI null pointers despite sufficient local lattice size!
