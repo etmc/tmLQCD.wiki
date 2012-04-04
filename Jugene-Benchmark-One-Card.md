@@ -7,7 +7,7 @@ The hybrid / OMP version of the code only compiles cleanly with optimisation lev
 So far, the halfspinor version of the BG/X code does not seem to work with OpenMP
 
 ### 4 MPI tasks (-np 4 -mode VN)
-645 / 771 (nocom)
+645 / nocom: 771
 
 Bandwidth ~ 548 MB/s
 
@@ -15,7 +15,7 @@ Bandwidth ~ 548 MB/s
 N/A
 
 ### 2 MPI tasks / 2 OMP threads (-np 2 -mode DUAL, ompnumthreads=2)
-469 per task, 234 per thread  /   1466 per task, 766 per thread (nocom)
+469 per task (234 per thread)  / nocom: 1466 per task (766 per thread)
 
 Bandwidth ~ 96 MB/s
 
@@ -23,37 +23,28 @@ There seems to be significant overhead in the "pragma omp single" sections as su
 
 ### 2 MPI tasks / 1 OMP thread (-np 2 -mode DUAL, ompnumthreads=1)
 
-
 ### 2 MPI tasks / 1 OMP thread (-np 2 -mode VN, ompnumthreads=1)
-152 per MPI task / 738 (nocom)
-
-Bandwidth ~ 27 MB/s
-
-Something in the interplay of OpenMP with MPI is causing severe slowdown.
-
 
 ### 4 MPI tasks / 1 OMP thread (-np 4 -mode VN, ompnumthreads=1)
-152 / 738
-
-Bandwidth ~ 27 MB/s
 
 ### 4 OMP threads (configure --enable-mpi, -np 1 -mode SMP, ompnumthreads=4)
-3131 (782 per thread) / 241 (60 per thread)
+874 (218 per thread) / nocom: 2916 (729 per thread) 
 
-Bandwidth ~ measurement nonsensical since nocom was slower. (1 MPI task, no surprise)
+### 2 OMP threads (configure --enable-mpi, -np 1 -mode SMP, ompnumthreads=2)
+457 (228 per thread) / nocom: 1495 (747 per thread)
 
 ### 4 OMP threads (configure --disable-mpi, llrun -np 1 -mode SMP, ompnumthreads=4)
 This is a special test because it might show whether the coexistence of MPI and OpenMP is causing the severe slowdown.
 
-3331 / 782 per thread
+3331 (782 per thread)
 
 It seems as though this is by far the fastest setup on one compute card, but I'm not sure how good the time measurement is since without MPI I'm forced to use clock() to measure the times.
 
 ### 2 OMP threads (configure --disable-mpi, llrun -np 1 -mode SMP, ompnumthreads=2)
 This is to check whether we get a reasonable number when reducing the number of threads.
-
+1594 (797 per thread)
 
 ### 1 OMP thread (configure --disable-mpi, llrun -np 1 -mode SMP, ompnumthreads=1)
-
+As above.
 
 
