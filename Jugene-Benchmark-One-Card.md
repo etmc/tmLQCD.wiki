@@ -51,7 +51,7 @@ The bandwidth measurement is clearly nonsensical.
 ### 4 OMP threads (configure --disable-mpi, llrun -np 1 -mode SMP, ompnumthreads=4)
 This is a special test because it might show whether the coexistence of MPI and OpenMP is causing the severe slowdown.
 
-3331 (782 per thread)
+3331 (832 per thread)
 
 It seems as though this is by far the fastest setup on one compute card, but I'm not sure how good the time measurement is since without MPI I'm forced to use clock() to measure the times.
 
