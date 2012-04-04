@@ -1,6 +1,6 @@
 Testing the current Hybrid code on Jugene I've come to the following results when running on just one compute card. All results are in Mflops from the benchmark application. The local lattice size is chosen to be 2x24x24x24 with j_max preset to 2048. MPI-parallelisation is in 1 dimension only. All these results are from one run only so there could be statistical anomalies present.
 
-The hybrid / OMP version of the code only compiles cleanly with optimisation level 2. Maybe the -qstrict option is necessary.
+The hybrid / OMP version of the code only compiles cleanly with **-O2** or **-O3 -qstrict**. (Just -O3 stalls in the IPA step and just sits there for hours, using more and more memory)
 
 ## disable-halfspinor
 
