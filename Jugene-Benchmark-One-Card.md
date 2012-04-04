@@ -22,8 +22,14 @@ Bandwidth ~ 96 MB/s
 There seems to be significant overhead in the "pragma omp single" sections as suggested by the nocom result. But also the per-task performance seems very low.
 
 ### 2 MPI tasks / 1 OMP thread (-np 2 -mode DUAL, ompnumthreads=1)
+243 / nocom: 756
+
+Bandwidth ~ 50 MB/s
 
 ### 2 MPI tasks / 1 OMP thread (-np 2 -mode VN, ompnumthreads=1)
+239 / nocom: 749
+
+Bandwidth ~ 49 MB/s
 
 ### 4 MPI tasks / 1 OMP thread (-np 4 -mode VN, ompnumthreads=1)
 
@@ -37,8 +43,8 @@ The bandwidth measurement is clearly nonsensical.
 
 The bandwidth measurement is clearly nonsensical.
 
-### 1 OMP thread (configure --enable-mpi, -np 1 -mode SMP, ompnumthreads=2)
-
+### 1 OMP thread (configure --enable-mpi, -np 1 -mode SMP, ompnumthreads=1)
+233 / nocom: 761
 
 The bandwidth measurement is clearly nonsensical.
 
