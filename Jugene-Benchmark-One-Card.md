@@ -20,6 +20,9 @@ N/A
 Bandwidth ~ 720 MB/s
 
 ### 2 MPI tasks / 1 OMP thread (-np 2 -mode DUAL, ompnumthreads=1)
+638 / nocom: 755
+
+Bandwidth ~ 570 MB/s
 
 ### 2 MPI tasks / 1 OMP thread (-np 2 -mode VN, ompnumthreads=1)
 
@@ -46,9 +49,17 @@ It seems as though this is by far the fastest setup on one compute card, but I'm
 # More than one card
 
 ### 4 MPI tasks / 4 OMP threads (llrun -np 4 -mode SMP, ompnumthreads=4)
+1307 (326 per thread) / 2918 (729 per thread)
 
-### 16 MPI tasks
+Bandwidth ~ 328 MB/s
 
-### 256 MPI tasks / 4 OMP threads (llrun -np 256 -mode SMP, ompnumthreads=4, 3 dim MPI)
+### 16 MPI tasks (1dim MPI, T=32)
+569 / nocom: 771
 
-### 1024 MPI tasks (llrun -np 256 -mode SMP, ompnumthreads=4, 4-dim MPI)
+Bandwidth ~ 300 MB/s
+
+### 256 MPI tasks / 4 OMP threads (llrun -np 256 -mode SMP -connect TORUS, ompnumthreads=4, 3 dim MPI)
+NrTProcs=8, NrXProcs=8, NrYProcs=4
+
+### 1024 MPI tasks (llrun -np 256 -mode SMP -connect TORUS, ompnumthreads=4, 4-dim MPI)
+NrTProcs=8, NrXProcs=8, NrYProcs=4, NrZProcs=4
