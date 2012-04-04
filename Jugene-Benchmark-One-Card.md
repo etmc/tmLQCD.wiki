@@ -96,3 +96,7 @@ Bandwidth ~ 405 MB/s
 NrTProcs=8, NrXProcs=8, NrYProcs=4, NrZProcs=4
 
 Fails with MPI null pointers despite sufficient local lattice size!
+
+# Conclusions
+
+Hybrid code is really slow on the BG/P. This will be investigated a bit more with scalasca.
