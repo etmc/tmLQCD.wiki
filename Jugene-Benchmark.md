@@ -107,7 +107,11 @@ Fails with MPI null pointers despite sufficient local lattice size!
 
 # Old Code
 
+## disable halfspinor
+
 ## More than one card
+
+## enable halfspinor
 
 # Conclusions
 
