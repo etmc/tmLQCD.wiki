@@ -2,6 +2,8 @@ Testing the current Hybrid code on Jugene I've come to the following results whe
 
 The hybrid / OMP version of the code only compiles cleanly with **-O2** or **-O3 -qstrict**. (Just -O3 stalls in the IPA step and just sits there for hours, using more and more memory)
 
+# C99 Complex
+
 ## disable-halfspinor
 
 So far, the halfspinor version of the BG/X code does not seem to work with OpenMP
@@ -100,6 +102,10 @@ Bandwidth ~ 405 MB/s
 NrTProcs=8, NrXProcs=8, NrYProcs=4, NrZProcs=4
 
 Fails with MPI null pointers despite sufficient local lattice size!
+
+## enable halfspinor
+
+# Old Code
 
 # Conclusions
 
