@@ -72,7 +72,7 @@ It seems as though this is by far the fastest setup on one compute card, but I'm
 ### 1 OMP thread (configure --disable-mpi, llrun -np 1 -mode SMP, ompnumthreads=1)
 808
 
-# More than one card
+## More than one card
 
 ### 4 MPI tasks / 4 OMP threads (llrun -np 4 -mode SMP, ompnumthreads=4)
 1307 (326 per thread) / 2918 (729 per thread)
@@ -106,6 +106,8 @@ Fails with MPI null pointers despite sufficient local lattice size!
 ## enable halfspinor
 
 # Old Code
+
+## More than one card
 
 # Conclusions
 
