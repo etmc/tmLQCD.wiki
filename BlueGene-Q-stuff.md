@@ -6,7 +6,7 @@ Note that scalasca does not understand the conditional loop headers in my omp-fi
 
 Also note that there seems to be a bug somewhere in the XLC specific OpenMP code because the HMC has no acceptance. This might be the culprit behind the low performance we've been seeing.
 
-Currently the best optimization results seem to come from 
+Currently the best optimization results seem to come from "--with-alignment=32" and these OPTARGS:
 
     -O5 -qhot=level=1 -qstrict -qarch=qp -qtune=qp -qmaxmem=-1 -qsimd=auto -qsmp
 
