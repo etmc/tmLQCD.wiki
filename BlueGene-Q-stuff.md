@@ -10,5 +10,7 @@ Currently the best optimization results seem to come from "--with-alignment=32" 
 
     -O5 -qhot=level=1 -qstrict -qarch=qp -qtune=qp -qmaxmem=-1 -qsimd=auto -qsmp
 
+although funnily enough, -O0 gives the same performance...
+
 Initial scalasca runs of the benchmark executable seem to suggest that the MPI and OpenMP overheads on BG/Q are much lower than on any other architecture so far. Of course these are relative measurements and the indication could well change with improvements to single thread performance.
 
