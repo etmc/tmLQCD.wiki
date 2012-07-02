@@ -4,6 +4,8 @@ http://www.scribd.com/doc/81979623/30/Blue-Gene-Q-extra-MPI-communicators
 
 Note that scalasca does not understand the conditional loop headers in my omp-final branch. Before trying to use scalasca they need to be removed in Hopping_Matrix (XLC version), clover.c and clover_leaf.c.  
 
+Also note that there seems to be a bug somewhere in the XLC specific OpenMP code because the HMC has no acceptance. This might be the culprit behind the low performance we've been seeing.
+
 Currently the best optimization results seem to come from 
 
     -O5 -qhot=level=1 -qstrict -qarch=qp -qtune=qp -qmaxmem=-1 -qsimd=auto -qsmp
