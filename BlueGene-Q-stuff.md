@@ -4,9 +4,9 @@ http://www.scribd.com/doc/81979623/30/Blue-Gene-Q-extra-MPI-communicators
 
 Note that scalasca does not understand the conditional loop headers in my omp-final branch. Before trying to use scalasca they need to be removed in Hopping_Matrix (XLC version), clover.c and clover_leaf.c.  
 
-**Also note that there seems to be a bug somewhere in the XLC specific OpenMP code because the HMC has no acceptance. This might be the culprit behind the low performance we've been seeing. However, I'm not sure where it could originate. I've removed the only XLC-specific statement from the half-spinor version (the disjoint pragma in deriv_Sb.c) and the code still shows no acceptance. The same code compiled on an intel machine works fine (at least for the small lattice sizes testable there) -> Could this be because we're assuming a certain network geometry which does not correspond to reality? (although it seems like the check exchange routines run through fine...)
+**Also note that there seems to be a bug somewhere in the XLC specific OpenMP code because the HMC has no acceptance. This might be the culprit behind the low performance we've been seeing. However, I'm not sure where it could originate. I've removed the only XLC-specific statement from the half-spinor version (the disjoint pragma in deriv_Sb.c) and the code still shows no acceptance. The same code compiled on an intel machine works fine (at least for the small lattice sizes testable there) -> Could this be because we're assuming a certain network geometry which does not correspond to reality? (although it seems like the check exchange routines run through fine...)**
 
-In a comparative run I saw that the momenta energy is too high in the hybrid version. I will check this on a larger lattice on a different machine.**
+**In a comparative run I saw that the momenta energy is too high in the hybrid version. I will check this on a larger lattice on a different machine.**
 
 Currently the best optimization results seem to come from "--with-alignment=32" and these OPTARGS:
 
