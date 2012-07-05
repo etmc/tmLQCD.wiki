@@ -92,7 +92,7 @@ which does
     d[2] =  -(( a[3] * b[3] ) + c[2]);
     d[3] =  +(( a[2] * b[3] ) + c[3]);
 
-cores have X of 256 bit registers. You need to use
+cores have 32 of 256 bit registers, and no other registers. You need to use
 
     __align(32)
 
@@ -109,3 +109,5 @@ new feature: thread level speculation with compiler flag `-qsmp=speculative`
     #pragma speculative section
 
 tries to optimise overhead and conflict probability.
+
+new feature: transactional memory
