@@ -14,7 +14,7 @@ Currently the best optimization results seem to come from "--with-alignment=32" 
 
     -O5 -qhot=level=1 -qstrict -qarch=qp -qtune=qp -qmaxmem=-1 -qsimd=auto -qsmp
 
-although funnily enough, -O0 gives the same performance...
+although funnily enough, -O0 gives the same performance. Note that the compiler is `bgxlc` or `mpixlc` on juqueen. With only `xlc` you'll get code for the frontend node.
 
 ### Jobscript example
 
