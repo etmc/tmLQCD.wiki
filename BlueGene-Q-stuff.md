@@ -145,6 +145,7 @@ new feature: thread level speculation with compiler flag `-qsmp=speculative`
     #pragma speculative for
     #pragma speculative section
 
-tries to optimise overhead and conflict probability.
+tries to optimise overhead and conflict probability. Useful for us??
 
-new feature: transactional memory
+new feature: transactional memory with `-qtm`, userful for us??
+
