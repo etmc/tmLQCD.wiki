@@ -16,3 +16,19 @@ although funnily enough, -O0 gives the same performance...
 
 Initial scalasca runs of the benchmark executable seem to suggest that the MPI and OpenMP overheads on BG/Q are much lower than on any other architecture so far. Of course these are relative measurements and the indication could well change with improvements to single thread performance.
 
+Here are some of the compiler intrinsic functions that we will probably need for optimising the Dirac operator for the Blue Gene/Q:
+
+    d = vec_add(a, b);
+    d = vec_sub(a, b);
+    d = vec_ld(a, b);
+    d = vec_lda(a, b);
+    d = vec_ld2(a, b);
+    d = vec_lda2(a, b);
+    d = vec_xmadd(a,b,c);
+    d = vec_xmul(a,b,c);
+    d = vec_xxcpnmadd(a, b, c);
+    d = vec_xxmadd(a, b, c);
+    d = vec_xxnpmadd(a, b, c);
+    
+
+
