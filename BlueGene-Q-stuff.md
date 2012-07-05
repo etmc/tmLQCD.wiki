@@ -185,6 +185,7 @@ vector4double can be used like a C native type, so you may write `a*b`, `a+b` ..
    tries to optimise overhead and conflict probability. Useful for us??
 
  * transactional memory with `-qtm`, useful for us??
+  * I'm not sure actually. I think to a certain extent we have very good data separation between threads and the "transparent locking" provided by transactional memory might be more of an overhead than not. I guess in principle the usefulness can be evaluated by a) benchmarks b) looking at how often memory is actually being locked and unlocked. Forcing -qnotm does not seem to make a difference in the benchmark executable, but of course this could be due to the current low efficiency.
 
  * list based prefetching, by a new library... useful?
 
