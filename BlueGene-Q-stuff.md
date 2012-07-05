@@ -8,7 +8,7 @@ http://www.scribd.com/doc/81979623/30/Blue-Gene-Q-extra-MPI-communicators
 
 **In a comparative run I saw that the momenta energy is too high in the hybrid version. I will check this on a larger lattice on a different machine.**
 
-**The reversibility check fails on BG/Q for the hybrid build...**
+**The reversibility check fails on BG/Q for the hybrid build... while it works perfectly fine for the pure MPI build.**
 
 ### Configuration
 ```
