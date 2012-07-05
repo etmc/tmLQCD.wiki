@@ -140,13 +140,14 @@ statement for pointers and the new data type is `vector4double` and possibly
 in order to allow the vector unit to work.
 vector4double can be used like a C native type, so you may write `a*b`, `a+b` ...
 
-new feature: thread level speculation with compiler flag `-qsmp=speculative`
+## New Features
+ * thread level speculation with compiler flag `-qsmp=speculative`
 
     #pragma speculative for
     #pragma speculative section
 
 tries to optimise overhead and conflict probability. Useful for us??
 
-new feature: transactional memory with `-qtm`, useful for us??
+ * transactional memory with `-qtm`, useful for us??
 
-new feature: list based prefetching, by a new library... useful?
+ * list based prefetching, by a new library... useful?
