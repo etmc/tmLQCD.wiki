@@ -151,3 +151,7 @@ vector4double can be used like a C native type, so you may write `a*b`, `a+b` ..
  * transactional memory with `-qtm`, useful for us??
 
  * list based prefetching, by a new library... useful?
+
+ * L2 Atomic Operations (very efficient):
+   - LoadClear
+   - LoadIncrement,...
