@@ -147,5 +147,6 @@ new feature: thread level speculation with compiler flag `-qsmp=speculative`
 
 tries to optimise overhead and conflict probability. Useful for us??
 
-new feature: transactional memory with `-qtm`, userful for us??
+new feature: transactional memory with `-qtm`, useful for us??
 
+new feature: list based prefetching, by a new library... useful?
