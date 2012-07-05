@@ -8,6 +8,13 @@ http://www.scribd.com/doc/81979623/30/Blue-Gene-Q-extra-MPI-communicators
 
 **In a comparative run I saw that the momenta energy is too high in the hybrid version. I will check this on a larger lattice on a different machine.**
 
+### Configuration
+```
+../configure --with-alignment=32 --with-lemondir=/homea/hch02/hch028/lemon/install_bgq --with-limedir=/homea/hch02/hch028/lime-1.3.2/install_bgq/ --enable-omp --enable-mpi --with-mpidimension=4 --enable-gaugecopy --enable-halfspinor --enable-largefile --with-lapack="-L/bgsys/local/lib/ -L/usr/local/bg_soft/lapack/3.3.0/lib -lesslbg -llapack -lesslbg -lxlf90_r -L/opt/ibmcmp/xlf/bg/14.1/lib64 -lxl -lxlopt -lxlf90_r -lxlfmath -L/opt/ibmcmp/xlsmp/bg/3.1/bglib64 -lxlsmp -lpthread" CC=/bgsys/drivers/ppcfloor/comm/xl/bin/mpixlc_r CFLAGS="-I/bgsys/drivers/ppcfloor/arch/include/ -I/bgsys/drivers/ppcfloor/comm/xl/include" F77=bgf77 LDFLAGS="-L/opt/ibmcmp/xlf/bg/14.1/lib64 -L/usr/local/bg_soft/lapack/3.3.0 -lxl -lxlopt -lxlf90_r -lxlfmath -L/opt/ibmcmp/xlsmp/bg/3.1/bglib64 -lxlsmp -lpthread -L/bgsys/ibm_essl/prod/opt/ibmmath/lib64" FC=bgxlf_r
+```
+
+Note how the fortran libraries are only used as thread-safe '_r' versions. I'm not sure whether the FC is necessary.
+
 ### Optimization
 
 Currently the best optimization results seem to come from "--with-alignment=32" and these OPTARGS:
