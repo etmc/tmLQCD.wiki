@@ -55,26 +55,29 @@ Note that scalasca does not understand the conditional loop headers in my omp-fi
 
 ### A2 core intrinsics
 
-Here are some of the compiler intrinsic functions that we will probably need for optimising the Dirac operator for the Blue Gene/Q (needs xlc compiler):
+Here are some of the compiler intrinsic functions that we will probably need for optimising the Dirac operator for the Blue Gene/Q (needs xlc compiler), where the old BG/P intrinsics are given where applicable:
 
 add, subtract, multiply:
 
-    d = vec_add(a, b);
-    d = vec_sub(a, b);
-    d = vec_mul(a, b);
+    d = vec_add(a, b); // former __fpadd
+    d = vec_sub(a, b); // former __fpsub
+    d = vec_mul(a, b); // former __fpmul
 
 multiply-add operations
 
-    d = vec_nmadd(a, b, c); // d = a*b + c
-    d = vec_nmsub(a, b, c); // d = a*b - c
+    d = vec_madd(a, b, c); // d = a*b + c // former __fpmadd
+    d = vec_msub(a, b, c); // d = a*b - c // former __fpmsub
+    d = vec_nmadd(a, b, c); // d = -(a*b + c) // former __fpnmadd
+    d = vec_nmsub(a, b, c); // d = -(a*b - c) // former __fpnmsub
 
 load and store:
 
-    d = vec_ld(a, b);
+    d = vec_ld(a, b); // loads a full vector4double
     d = vec_lda(a, b);
-    d = vec_ld2(a, b);
+    d = vec_ld2(a, b); // former __lfpd
     d = vec_lda2(a, b);
     vec_st(a, b, c);
+    vec_st2(a, b, c); // former __stfpd
 
 distributing
 
@@ -85,7 +88,7 @@ which sets all elements of `d` to `a[b]` (`a`).
 
 cross multiply and multiply-add operations:
 
-    d = vec_xmadd(a,b,c);
+    d = vec_xmadd(a,b,c); // former __fxmadd
 
 which does
 
@@ -96,7 +99,7 @@ which does
 
 and
 
-    d = vec_xmul(a,b,c);
+    d = vec_xmul(a,b,c); // former _fxpmul
 
 which does
 
