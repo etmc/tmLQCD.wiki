@@ -2,11 +2,13 @@ I found this presentation very enlightening:
 
 http://www.scribd.com/doc/81979623/30/Blue-Gene-Q-extra-MPI-communicators
 
-Note that scalasca does not understand the conditional loop headers in my omp-final branch. Before trying to use scalasca they need to be removed in Hopping_Matrix (3 or 7 depending on halfspinor usage), clover.c and clover_leaf.c.  
+### Bugs
 
 **Also note that there seems to be a bug somewhere in the XLC specific OpenMP code because the HMC has no acceptance. This might be the culprit behind the low performance we've been seeing. However, I'm not sure where it could originate. I've removed the only XLC-specific statement from the half-spinor version (the disjoint pragma in deriv_Sb.c) and the code still shows no acceptance. The same code compiled on an intel machine works fine (at least for the small lattice sizes testable there) -> Could this be because we're assuming a certain network geometry which does not correspond to reality? (although it seems like the check exchange routines run through fine...)**
 
 **In a comparative run I saw that the momenta energy is too high in the hybrid version. I will check this on a larger lattice on a different machine.**
+
+### Optimization
 
 Currently the best optimization results seem to come from "--with-alignment=32" and these OPTARGS:
 
@@ -14,7 +16,42 @@ Currently the best optimization results seem to come from "--with-alignment=32" 
 
 although funnily enough, -O0 gives the same performance...
 
+### Jobscript example
+
+```
+# @ job_name         = BGQ_benchmark_etmc_4096
+# @ error            = $(job_name).$(jobid).out
+# @ output           = $(job_name).$(jobid).out
+# @ environment      = COPY_ALL;
+# @ wall_clock_limit = 00:15:00
+# @ notification     = always
+# @ notify_user      = bartosz.kostrzewa@desy.de
+# @ job_type         = bluegene
+# @ bg_connectivity  = TORUS
+# @ bg_size          = 64
+# @ queue
+
+export NAME=BGQ_benchmark_etmc_4096
+
+if [[ ! -d ${WORK}/${NAME} ]]
+then
+  mkdir -p ${WORK}/${NAME}
+fi
+
+cd ${WORK}/${NAME}
+
+cp /homea/hch02/hch028/tmLQCD/build_bgq_auto_etmc/benchmark.input ${WORK}/${NAME}/benchmark.input
+
+runjob --ranks-per-node 64 --np 4096 --cwd ${WORK}/${NAME} --exe ${HOME}/tmLQCD/build_bgq_etmc/benchmark
+```
+
+### Scalasca
+
 Initial scalasca runs of the benchmark executable seem to suggest that the MPI and OpenMP overheads on BG/Q are much lower than on any other architecture so far. Of course these are relative measurements and the indication could well change with improvements to single thread performance.
+
+Note that scalasca does not understand the conditional loop headers in my omp-final branch. Before trying to use scalasca they need to be removed in Hopping_Matrix (3 or 7 depending on halfspinor usage), clover.c and clover_leaf.c.  
+
+### A2 core intrinsics
 
 Here are some of the compiler intrinsic functions that we will probably need for optimising the Dirac operator for the Blue Gene/Q (compiler on juqueen is bgxlc or mpixlc, xlc is the frontend compiler):
 
