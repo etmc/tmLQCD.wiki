@@ -143,10 +143,10 @@ vector4double can be used like a C native type, so you may write `a*b`, `a+b` ..
 ## New Features
  * thread level speculation with compiler flag `-qsmp=speculative`
 
-      `#pragma speculative for` 
-      `#pragma speculative section`
+       `#pragma speculative for` 
+       `#pragma speculative section`
 
-tries to optimise overhead and conflict probability. Useful for us??
+   tries to optimise overhead and conflict probability. Useful for us??
 
  * transactional memory with `-qtm`, useful for us??
 
