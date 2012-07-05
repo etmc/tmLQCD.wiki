@@ -19,49 +19,66 @@ Initial scalasca runs of the benchmark executable seem to suggest that the MPI a
 Here are some of the compiler intrinsic functions that we will probably need for optimising the Dirac operator for the Blue Gene/Q (compiler on juqueen is bgxlc or mpixlc, xlc is the frontend compiler):
 
 add, subtract, multiply:
+
     d = vec_add(a, b);
     d = vec_sub(a, b);
     d = vec_mul(a, b);
+
 multiply-add operations
+
     d = vec_nmadd(a, b, c); // d = a*b + c
     d = vec_nmsub(a, b, c); // d = a*b - c
+
 load and store:
+
     d = vec_ld(a, b);
     d = vec_lda(a, b);
     d = vec_ld2(a, b);
     d = vec_lda2(a, b);
     vec_st(a, b, c);
+
 cross multiply and multiply-add operations
+
     d = vec_xmadd(a,b,c);
+
 which does
+
     d[0] = (a[0] * b[0]) + c[0];
     d[1] = (a[0] * b[1]) + c[1];
     d[2] = (a[2] * b[2]) + c[2];
     d[3] = (a[2] * b[3]) + c[3];
 
     d = vec_xmul(a,b,c);
+
 which does
+
     d[0] = (a[0] * b[0]); 
     d[1] = (a[0] * b[1]); 
     d[2] = (a[2] * b[2]); 
     d[3] = (a[2] * b[3]); 
 
     d = vec_xxcpnmadd(a, b, c);
+
 which does
+
     d[0] = +(( a[1] * b[1] ) + c[0]);
     d[1] = -(( a[0] * b[1] ) + c[1]);
     d[2] = +(( a[3] * b[3] ) + c[2]);
     d[3] = -(( a[2] * b[3] ) + c[3]);
 
     d = vec_xxmadd(a, b, c);
+
 which does
+
     d[0] =  ( a[1] * b[1] ) + c[0];
     d[1] =  ( a[0] * b[1] ) + c[1];
     d[2] =  ( a[3] * b[3] ) + c[2];
     d[3] =  ( a[2] * b[3] ) + c[3];
 
     d = vec_xxnpmadd(a, b, c);
+
 which does
+
     d[0] =  -(( a[1] * b[1] ) + c[0]);
     d[1] =  +(( a[0] * b[1] ) + c[1]);
     d[2] =  -(( a[3] * b[3] ) + c[2]);
