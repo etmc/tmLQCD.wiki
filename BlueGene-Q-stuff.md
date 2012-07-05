@@ -53,7 +53,7 @@ Note that scalasca does not understand the conditional loop headers in my omp-fi
 
 ### A2 core intrinsics
 
-Here are some of the compiler intrinsic functions that we will probably need for optimising the Dirac operator for the Blue Gene/Q (compiler on juqueen is bgxlc or mpixlc, xlc is the frontend compiler):
+Here are some of the compiler intrinsic functions that we will probably need for optimising the Dirac operator for the Blue Gene/Q (needs xlc compiler):
 
 add, subtract, multiply:
 
