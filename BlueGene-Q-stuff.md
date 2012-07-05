@@ -37,7 +37,7 @@ load and store:
     d = vec_lda2(a, b);
     vec_st(a, b, c);
 
-cross multiply and multiply-add operations
+cross multiply and multiply-add operations:
 
     d = vec_xmadd(a,b,c);
 
@@ -48,6 +48,8 @@ which does
     d[2] = (a[2] * b[2]) + c[2];
     d[3] = (a[2] * b[3]) + c[3];
 
+and
+
     d = vec_xmul(a,b,c);
 
 which does
@@ -56,6 +58,8 @@ which does
     d[1] = (a[0] * b[1]); 
     d[2] = (a[2] * b[2]); 
     d[3] = (a[2] * b[3]); 
+
+and
 
     d = vec_xxcpnmadd(a, b, c);
 
@@ -66,6 +70,8 @@ which does
     d[2] = +(( a[3] * b[3] ) + c[2]);
     d[3] = -(( a[2] * b[3] ) + c[3]);
 
+and
+
     d = vec_xxmadd(a, b, c);
 
 which does
@@ -74,6 +80,8 @@ which does
     d[1] =  ( a[0] * b[1] ) + c[1];
     d[2] =  ( a[3] * b[3] ) + c[2];
     d[3] =  ( a[2] * b[3] ) + c[3];
+
+and
 
     d = vec_xxnpmadd(a, b, c);
 
