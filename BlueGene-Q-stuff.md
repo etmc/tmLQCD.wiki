@@ -45,6 +45,8 @@ cp /homea/hch02/hch028/tmLQCD/build_bgq_etmc/benchmark.input ${WORK}/${NAME}/ben
 runjob --ranks-per-node 64 --np 4096 --cwd ${WORK}/${NAME} --exe ${HOME}/tmLQCD/build_bgq_etmc/benchmark
 ```
 
+`runjob` option `--mapping $MAP` with default "ABCDET" might need tuning.
+
 ### Scalasca
 
 Initial scalasca runs of the benchmark executable seem to suggest that the MPI and OpenMP overheads on BG/Q are much lower than on any other architecture so far. Of course these are relative measurements and the indication could well change with improvements to single thread performance.
@@ -73,6 +75,13 @@ load and store:
     d = vec_ld2(a, b);
     d = vec_lda2(a, b);
     vec_st(a, b, c);
+
+distributing
+
+    d = vec_splat(a, b);
+    d = vec_splats(a);    
+
+which sets all elements of `d` to `a[b]` (`a`).
 
 cross multiply and multiply-add operations:
 
@@ -128,6 +137,7 @@ which does
     d[1] =  +(( a[0] * b[1] ) + c[1]);
     d[2] =  -(( a[3] * b[3] ) + c[2]);
     d[3] =  +(( a[2] * b[3] ) + c[3]);
+
 
 cores have 32 of 256 bit registers, and no other registers. You need to use
 
