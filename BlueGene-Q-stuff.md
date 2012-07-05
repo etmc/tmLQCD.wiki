@@ -40,7 +40,7 @@ fi
 
 cd ${WORK}/${NAME}
 
-cp /homea/hch02/hch028/tmLQCD/build_bgq_auto_etmc/benchmark.input ${WORK}/${NAME}/benchmark.input
+cp /homea/hch02/hch028/tmLQCD/build_bgq_etmc/benchmark.input ${WORK}/${NAME}/benchmark.input
 
 runjob --ranks-per-node 64 --np 4096 --cwd ${WORK}/${NAME} --exe ${HOME}/tmLQCD/build_bgq_etmc/benchmark
 ```
