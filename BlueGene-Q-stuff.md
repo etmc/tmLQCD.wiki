@@ -96,14 +96,14 @@ cores have X of 256 bit registers. You need to use
 
     __align(32)
 
-statement for pointers and the new data type is 'vector4double' and possibly 
+statement for pointers and the new data type is `vector4double` and possibly 
 
     #pragma disjoint ...
 
 in order to allow the vector unit to work.
-vector4double can be used like a C native type, so you may write 'a*b', 'a+b' ...
+vector4double can be used like a C native type, so you may write `a*b`, `a+b` ...
 
-new feature: thread level speculation with compiler flag ''-qsmp=speculative''
+new feature: thread level speculation with compiler flag `-qsmp=speculative`
 
     #pragma speculative for
     #pragma speculative section
