@@ -92,4 +92,12 @@ which does
     d[2] =  -(( a[3] * b[3] ) + c[2]);
     d[3] =  +(( a[2] * b[3] ) + c[3]);
 
+you need to use
+
+    __align(32)
+
+statement for pointers and the new data type is 'vector4double' and possibly 
+
+    #pragma disjoint ...
+
 
