@@ -126,7 +126,7 @@ which does
 
 and
 
-    d = vec_xmul(a,b,c); // former _fxpmul
+    d = vec_xmul(a,b); // former _fxpmul
 
 which does
 
@@ -179,6 +179,25 @@ statement for pointers and the new data type is `vector4double` and possibly
 
 in order to allow the vector unit to work.
 vector4double can be used like a C native type, so you may write `a*b`, `a+b` ...
+
+## Sample Code with vector instructions
+
+here is sample code for performing a complex multiplication `a=b*c` using the new vector instructions
+
+    complex double ca, cb, cc;
+    vector4double a, b, c, d;
+
+    cb = 0.5 + I;
+    cc = 3. + 0.1*I;
+    ca = cb*cc;
+    printf("%e %e\n", creal(ca), cimag(ca));
+    b = vec_ld2(0, (double*) &cb);
+    c = vec_ld2(0, (double*) &cc);
+    d = vec_xmul(b, c);
+    a = vec_xxnpmadd(c, b, d);
+    vec_st2(a, 0, (double*) &ca);
+    printf("vec %e %e\n", creal(ca), cimag(ca));
+
 
 ## New Features
  * thread level speculation with compiler flag `-qsmp=speculative`
