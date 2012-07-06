@@ -182,7 +182,7 @@ vector4double can be used like a C native type, so you may write `a*b`, `a+b` ..
 
 ## Sample Code with vector instructions
 
-here is sample code for performing a complex multiplication `a=b*c` using the new vector instructions
+here is sample code for performing a complex multiplication `d=a*b` using the new vector instructions
 
     complex double ca, cb, cc;
     vector4double a, b, c, d;
@@ -191,12 +191,28 @@ here is sample code for performing a complex multiplication `a=b*c` using the ne
     cc = 3. + 0.1*I;
     ca = cb*cc;
     printf("%e %e\n", creal(ca), cimag(ca));
-    b = vec_ld2(0, (double*) &cb);
-    c = vec_ld2(0, (double*) &cc);
-    d = vec_xmul(b, c);
-    a = vec_xxnpmadd(c, b, d);
-    vec_st2(a, 0, (double*) &ca);
+    a = vec_ld2(0, (double*) &cb);
+    b = vec_ld2(0, (double*) &cc);
+    c = vec_xmul(a, b);
+    d = vec_xxnpmadd(b, a, c);
+    vec_st2(d, 0, (double*) &ca);
     printf("vec %e %e\n", creal(ca), cimag(ca));
+
+or alternatively `d=a*b`
+
+    a = vec_ld2(0, (double*) &cb);
+    b = vec_ld2(0, (double*) &cc);
+    c = vec_xmul(b, a);
+    d = vec_xxnpmadd(a, b, c);
+    vec_st2(d, 0, (double*) &ca);
+
+and for `d=a*conj(b)`
+
+    a = vec_ld2(0, (double*) &cb);
+    b = vec_ld2(0, (double*) &cc);
+    c = vec_xmul(b, a);
+    d = vec_xxcpnmadd(a, b, c);
+    vec_st2(d, 0, (double*) &ca);
 
 
 ## New Features
