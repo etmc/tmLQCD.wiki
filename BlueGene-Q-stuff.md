@@ -182,7 +182,7 @@ vector4double can be used like a C native type, so you may write `a*b`, `a+b` ..
 
 ## Sample Code with vector instructions
 
-here is sample code for performing a complex multiplication `d=a*b` using the new vector instructions
+here is sample code for performing a complex multiplication `d=a*b` using the new vector instructions, but only half of the 4 doubles:
 
     complex double ca, cb, cc;
     vector4double a, b, c, d;
@@ -198,7 +198,7 @@ here is sample code for performing a complex multiplication `d=a*b` using the ne
     vec_st2(d, 0, (double*) &ca);
     printf("vec %e %e\n", creal(ca), cimag(ca));
 
-or alternatively `d=a*b`
+or alternatively (more symmetrical to the following `d=a*conj(b)`)
 
     a = vec_ld2(0, (double*) &cb);
     b = vec_ld2(0, (double*) &cc);
@@ -212,6 +212,14 @@ and for `d=a*conj(b)`
     b = vec_ld2(0, (double*) &cc);
     c = vec_xmul(b, a);
     d = vec_xxcpnmadd(a, b, c);
+    vec_st2(d, 0, (double*) &ca);
+
+and for `d=conj(a)*b`
+
+    a = vec_ld2(0, (double*) &cb);
+    b = vec_ld2(0, (double*) &cc);
+    c = vec_xmul(a, b);
+    d = vec_xxnpmadd(b, a, c);
     vec_st2(d, 0, (double*) &ca);
 
 
