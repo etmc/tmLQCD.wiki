@@ -39,7 +39,7 @@ Here the as one line for easy copy pasting:
 
 Currently the best optimization results seem to come from "--with-alignment=32" and these OPTARGS:
 
-    -O5 -qhot=level=1 -qstrict -qarch=qp -qtune=qp -qmaxmem=-1 -qsimd=auto -qsmp
+    -O5 -qhot=level=1 -qstrict -qarch=qp -qtune=qp -qmaxmem=-1 -qsimd=noauto -qsmp
 
 although funnily enough, -O0 gives the same performance (while -On, n < 5 are slower). Note that the compiler is `bgxlc` or `mpixlc` on juqueen. With only `xlc` you'll get code for the frontend node. Further, to compile the hybrid or openmp version it is important to use the thread-safe version of the compiler, e.g. 'bgxlc_r' and 'mpixlc_r'. 
 
