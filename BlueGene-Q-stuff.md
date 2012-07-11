@@ -45,7 +45,7 @@ For testing purposes you might want to compile with gcc:
 
 Note that the resulting code is very slow so far.
 
-### Optimization
+## Optimization
 
 Currently the best optimization results seem to come from "--with-alignment=32" and these OPTARGS:
 
@@ -53,7 +53,7 @@ Currently the best optimization results seem to come from "--with-alignment=32" 
 
 although funnily enough, -O0 gives the same performance (while -On, n < 5 are slower). It has not yet been analyzed whether -qnostrict leads to numerical problems but the performance difference is minor. Note that the compiler is `bgxlc` or `mpixlc` on juqueen. With only `xlc` you'll get code for the frontend node. Further, to compile the hybrid or openmp version it is important to use the thread-safe version of the compiler, e.g. 'bgxlc_r' and 'mpixlc_r'.
 
-### Jobscript example
+## Jobscript example
 
 ```
 # @ job_name         = BGQ_benchmark_etmc_4096
@@ -84,13 +84,13 @@ runjob --ranks-per-node 64 --np 4096 --cwd ${WORK}/${NAME} --exe ${HOME}/tmLQCD/
 
 `runjob` option `--mapping $MAP` with default "ABCDET" might need tuning.
 
-### Scalasca
+## Scalasca
 
 Initial scalasca runs of the benchmark executable seem to suggest that the MPI and OpenMP overheads on BG/Q are much lower than on any other architecture so far. Of course these are relative measurements and the indication could well change with improvements to single thread performance.
 
 Note that scalasca does not understand the conditional loop headers in my omp-final branch. Before trying to use scalasca they need to be removed in Hopping_Matrix (3 or 7 depending on halfspinor usage), clover.c and clover_leaf.c.  
 
-### A2 core intrinsics
+## QPX intrinsics
 
 Here are some of the compiler intrinsic functions that we will probably need for optimising the Dirac operator for the Blue Gene/Q (needs xlc compiler), where the old BG/P intrinsics are given where applicable:
 
@@ -251,7 +251,7 @@ and for `d=conj(a)*b`
    - LoadClear
    - LoadIncrement,...
 
-### Bugs
+## Bugs
 
 Note that there seems to be a bug somewhere in the XLC-created OpenMP code because the HMC has no acceptance. This might be the culprit behind the low performance we've been seeing. However, I'm not sure where it could originate. I've removed the only XLC-specific statement from the half-spinor version (the disjoint pragma in deriv_Sb.c) and the code still shows no acceptance. The same code compiled on an intel machine works fine (at least for the small lattice sizes testable there) -> Could this be because we're assuming a certain network geometry which does not correspond to reality? (although it seems like the check exchange routines run through fine...). Also, the pure MPI version (etmc/master^HEAD) works fine! The Pure MPI version compiled from the omp-final branch with --disable-omp also works fine. The problem must therefore be in the OpenMP-specific code. --> CODE REVIEW! (yay...)
 
