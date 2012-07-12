@@ -263,7 +263,7 @@ The reversibility check fails on BG/Q for the hybrid build... while it works per
 
 ### The OpenMP problem
 
-I've been able to somewhat isolate the problem with the hybrid-openmp builds on BG/Q. When running pure OpenMP with 2 threads on one node everything works fine. Any number of threads above kills acceptance completely (from the very trajectory first onwards, no matter the lattice size (even 4^4), this is not a matter of badly chosen integration parameters!). I cannot reproduce this problem anywhere else.
+I've been able to somewhat isolate the problem with the hybrid-openmp builds on BG/Q. When running pure OpenMP with 2 threads on one node everything works fine. Any number of threads above kills acceptance completely (from the very first trajectory onwards, no matter the lattice size (even 4^4), this is not a matter of badly chosen integration parameters!). I cannot reproduce this problem anywhere else.
 
 I'm guessing we're dealing with some sort of locking problem. As a first attempt at finding a fix I will compile using GCC to see what happens.
 
