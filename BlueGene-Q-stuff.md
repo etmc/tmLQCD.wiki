@@ -229,7 +229,7 @@ and for `d=conj(a)*b`
     a = vec_ld2(0, (double*) &cb);
     b = vec_ld2(0, (double*) &cc);
     c = vec_xmul(a, b);
-    d = vec_xxnpmadd(b, a, c);
+    d = vec_xxcpnmadd(b, a, c);
     vec_st2(d, 0, (double*) &ca);
 
 
