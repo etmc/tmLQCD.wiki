@@ -234,7 +234,7 @@ and for `d=conj(a)*b`
 
 ## Some Performance results
 
-I have coded `scalar_prod_r` with QPX intrinsics, and at least there the ratio of intrinsics to `-O5 -qsimd=auto` is 9/0.75. It turns out that
+I have coded `scalar_prod_r` with QPX intrinsics, and at least there the ratio of intrinsics to `-O5 -qsimd=auto` is 0.75/9, so quite encouraging. It turns out that
 
     __prefetch_by_load(addr);
 
