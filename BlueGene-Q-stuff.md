@@ -232,6 +232,13 @@ and for `d=conj(a)*b`
     d = vec_xxcpnmadd(b, a, c);
     vec_st2(d, 0, (double*) &ca);
 
+## Some Performance results
+
+I have coded `scalar_prod_r` with QPX intrinsics, and at least there the ratio of intrinsics to `-O5 -qsimd=auto` is 9/0.75. It turns out that
+
+    __prefetch_by_load(addr);
+
+also speeds up the code again. I didn't do a careful and systematic study depending on the problem size etc. yet.
 
 ## New Features
  * thread level speculation with compiler flag `-qsmp=speculative`
