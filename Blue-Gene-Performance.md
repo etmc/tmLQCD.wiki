@@ -1,6 +1,15 @@
 # Blue Gene Performance
 
-Just to collect the current performance measures on the BG/Q we are seeing: We use a volume of 64^4 and `bg_size = 32`, numbers are quoted per node. Hybrid version is with 4 threads per MPI process:
+Just to collect the current performance measures on the BG/Q we are seeing: We use 
+
+* a volume of 64^4
+* `bg_size = 32`
+
+Hybrid version:
+* using 4 threads per MPI process
+* NrXProcs=8, NrYProcs=8, NrZProcs=2
+
+Numbers are quoted per node:
 
 1. MPI: 8704 Mflops
 2. MPI + intrinsics: 12160 Mflops
