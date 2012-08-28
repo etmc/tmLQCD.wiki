@@ -1,6 +1,6 @@
 # Blue Gene Performance
 
-just did a series of runs on `bg_size = 64`, performance measured per core, V_L is the local volume
+just did a series of runs on `bg_size = 64`, performance measured per core, V_L is the local volume, 4 threads per MPI process, 16 MPI processes per node
 * V_L: 12 x 4 x 4 x 4  ; nocomm: 2129 Mflops; comm: 693 Mflops
 * V_L: 12 x 8 x 4 x 4  ; nocomm: 1996 Mflops; comm: 812 Mflops
 * V_L: 12 x 8 x 8 x 8  ; nocomm: 1144 Mflops; comm: 823 Mflops
