@@ -17,8 +17,9 @@ Numbers are quoted per node:
 4. MPI + OMP + XLC prefetch: 12160 Mflops
 5. MPI + OMP + intrinsics: 14528 Mflops
 
-Note that the mapping of the machine was not yet optimised.
+Note that the mapping of the machine was not yet optimised. 
 
+Without communication the hybrid version reaches around 15800 Mflops while a pure OpenMP run maxes out at 16260-16400, explaining (I guess) why Peter Boyle went for 1 process per node. In that case, however, the exchanged boundaries are so large that it becomes necessary to interleave as the difference is over 100 Mflops per thread. (254 vs 152)
 
 ## Francesco
 
