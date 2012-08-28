@@ -2,11 +2,12 @@
 
 just did a series of runs on `bg_size = 64`, performance measured per core, V_L is the local volume
 * V_L: 12 x 4 x 4 x 4  ; nocomm: 2129 Mflops; comm: 693 Mflops
+* V_L: 12 x 8 x 4 x 4  ; nocomm: 1996 Mflops; comm: 812 Mflops
 * V_L: 12 x 8 x 8 x 8  ; nocomm: 1144 Mflops; comm: 823 Mflops
 * V_L: 3 x 8 x 16 x 16 ; nocomm: 1046 Mflops; comm: 620 Mflops
 * V_L: 4 x 8 x 16 x 16 ; nocomm: 1125 Mflops; comm: 770 Mflops
-* V_L: 8 x 8 x 16 x 16 ; nocomm: 977 Mflops ; comm: 811 Mflops
-* V_L: 16 x 16 x 16 x 8; nocomm: 984 Mflops ; comm: 776 Mflops
+* V_L: 8 x 8 x 16 x 16 ; nocomm: 0977 Mflops ; comm: 811 Mflops
+* V_L: 16 x 16 x 16 x 8; nocomm: 0984 Mflops ; comm: 776 Mflops
 * V_L: 6 x 16 x 8 x 8  ; nocomm: 1135 Mflops; comm: 838 Mflops
 
 
