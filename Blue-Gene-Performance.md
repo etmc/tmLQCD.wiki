@@ -1,6 +1,8 @@
 # Blue Gene Performance
 
-just did a series of runs on `bg_size = 64`, performance measured per core, V_L is the local volume, 4 threads per MPI process, 16 MPI processes per node
+## Dependence on the local volume
+
+just did a series of runs on `bg_size = 64`, performance measured per core, V_L is the core-local volume, 4 threads per MPI process, 16 MPI processes per node
 * V_L: 12 x 4 x 4 x 4  ; nocomm: 2129 Mflops; comm: 693 Mflops
 * V_L: 12 x 8 x 4 x 4  ; nocomm: 1996 Mflops; comm: 812 Mflops
 * V_L: 12 x 8 x 8 x 8  ; nocomm: 1144 Mflops; comm: 823 Mflops
@@ -10,6 +12,11 @@ just did a series of runs on `bg_size = 64`, performance measured per core, V_L 
 * V_L: 16 x 16 x 16 x 8; nocomm: 0984 Mflops ; comm: 776 Mflops
 * V_L: 6 x 16 x 8 x 8  ; nocomm: 1135 Mflops; comm: 838 Mflops
 
+now I'm doing the same with halfspinor (the inverter doesn't converge there yet) and get
+* V_L: 12 x 4 x 4 x 4; nocomm: 2321 Mflops; comm: 1395 Mflops
+* V_L: 12 x 8 x 4 x 4; nocomm: 2127 Mflops; comm: 1410 Mflops
+
+## General performance numbers
 
 Just to collect the current performance measures on the BG/Q we are seeing: We use 
 
