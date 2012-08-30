@@ -15,14 +15,13 @@ Here is an example for loadleveler job file
     ##@ tasks_per_node = 16
     ##@ island_count = 1,18
     #@ wall_clock_limit = 0:15:00
-    ##                    1 h 20 min 30 secs
     #@ job_name = mytest
     #@ network.MPI = sn_all,not_shared,us
     #@ initialdir = $(home)/cu/head/testrun/
     #@ output = job$(jobid).out
     #@ error = job$(jobid).err
     #@ notification=always
-    #@ notify_user=urbach@hiskp.uni-bonn.de
+    #@ notify_user=you@there.com
     #@ queue
     . /etc/profile
     . /etc/profile.d/modules.sh
@@ -31,4 +30,9 @@ Here is an example for loadleveler job file
     # Pinning
     export MP_TASK_AFFINITY=core:$OMP_NUM_THREADS
     mpiexec -n 128 ./benchmark
+
+The performance I got from a `benchmark` run with 128 task with 2 threads each is with a 24^3x48 lattice is (local lattice size is 24x6x6x6)
+
+* 1193 Mflops per core with communication
+* 2443 Mflops per core without communication
 
