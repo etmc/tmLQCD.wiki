@@ -18,12 +18,16 @@ now I'm doing the same with halfspinor and get
 
 For global volume V = 48^3x96 on `bg_size=256,512,1024` I obtain:
 * V_L: 12x6x6x6; nocomm: 1040 Mflops; comm: 786 Mflops
-* V_L: 6x6x6x6: nocomm: 2169 Mflops; comm: 1413 Mflops [TORUS]
+* V_L: 6x6x6x6: nocomm: 2169 Mflops; comm: 1413 Mflops
 * V_L: 6x6x6x6; nocomm: 2174 Mflops; comm: 1410 Mflops [MESH]
+* V_L: 6x6x6x6; nocomm: 2438 Mflops; comm: 1703 Mflops [sloppy precision]
 * V_L: 3x6x6x6; nocomm: 2152 Mflops; comm: 1059 Mflops
 
-For global volume V = 64^3x128 on `bg_size=1024,2048` I obtain
+For global volume V = 64^3x128 on `bg_size=512,1024,2048` I obtain:
+* V_L = 32x8x4x4; nocomm: 891 Mflops; comm: 688 Mflops 
 * V_L = 4x8x8x8; nocomm: 1661 Mflops; comm: 1102 Mflops
+* V_L = 16x8x4x4: nocomm: 1569 Mflops; comm: 1047 Mflops
+* V_L = 8x8x4x4: nocomm: 2044 Mflops; comm: 1236 Mflops
 * V_L = 4x4x8x8; nocomm: 2068 Mflops; comm: 965 Mflops
 * V_L = 8x4x8x4; nocomm: 2049 Mflops; comm: 1032 Mflops
 
