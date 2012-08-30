@@ -1,4 +1,4 @@
-I configured the latest `bgq_omp` branch of my tmLQCD fork with the following options, after `module load mkl`:
+I configured the latest `bgq_omp` branch of my tmLQCD fork with the following options, after `module load mkl`, for a mixed MPI + openMP executable:
 
     configure --enable-mpi --with-mpidimension=4 --with-limedir="$HOME/cu/head/lime-1.3.2/" --disable-sse2    --disable-sse3 --with-lapack="$MKL_LIB" --disable-halfspinor --disable-shmem CC=mpicc CFLAGS="-O3 -axCORE-AVX2 -openmp" F77="ifort"
 
@@ -40,5 +40,7 @@ with 256 taks
 
 * 1294 Mflops Mflops per core with communication
 * 2473 Mflops per core without communication
+
+with 256 tasks and 4 threads each gives 15 Mflops only, so better use 2 threads per core.
 
 Don't know what this is in % of peak performance right now.
