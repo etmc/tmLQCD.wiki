@@ -24,7 +24,8 @@ For global volume V = 48^3x96 on `bg_size=256,512,1024` I obtain:
 
 For global volume V = 64^3x128 on `bg_size=1024,2048` I obtain
 * V_L = 4x8x8x8; nocomm: 1661 Mflops; comm: 1102 Mflops
-* V_L = 4x4x8x8; nocomm: ; comm: 
+* V_L = 4x4x8x8; nocomm: 2068 Mflops; comm: 965 Mflops
+* V_L = 8x4x8x4; nocomm: 2049 Mflops; comm: 1032 Mflops
 
 ## General performance numbers
 
