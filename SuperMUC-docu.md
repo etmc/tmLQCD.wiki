@@ -1,0 +1,34 @@
+I configure the latest `bgq_omp` branch of my tmLQCD fork with
+
+    configure --enable-mpi --with-mpidimension=4 --with-limedir="$HOME/cu/head/lime-1.3.2/" --disable-sse2    --disable-sse3 --with-lapack="$MKL_LIB" --disable-halfspinor --disable-shmem CC=mpicc CFLAGS="-O3 -axCORE-AVX2 -openmp" F77="ifort"
+
+Here is an example for loadleveler job file
+
+    #!/bin/bash
+    #
+    #@ job_type = parallel
+    #@ class = large
+    #@ node = 8
+    #@ total_tasks= 128
+    #@ island_count=1
+    ### other example
+    ##@ tasks_per_node = 16
+    ##@ island_count = 1,18
+    #@ wall_clock_limit = 0:15:00
+    ##                    1 h 20 min 30 secs
+    #@ job_name = mytest
+    #@ network.MPI = sn_all,not_shared,us
+    #@ initialdir = $(home)/cu/head/testrun/
+    #@ output = job$(jobid).out
+    #@ error = job$(jobid).err
+    #@ notification=always
+    #@ notify_user=urbach@hiskp.uni-bonn.de
+    #@ queue
+    . /etc/profile
+    . /etc/profile.d/modules.sh
+    export MP_SINGLE_THREAD=no
+    export OMP_NUM_THREADS=2
+    # Pinning
+    export MP_TASK_AFFINITY=core:$OMP_NUM_THREADS
+    mpiexec -n 128 ./benchmark
+
