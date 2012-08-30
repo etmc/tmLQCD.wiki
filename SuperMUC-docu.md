@@ -36,3 +36,9 @@ The performance I got from a `benchmark` run with 128 task with 2 threads each i
 * 1193 Mflops per core with communication
 * 2443 Mflops per core without communication
 
+with 256 taks
+
+* 1294 Mflops Mflops per core with communication
+* 2473 Mflops per core without communication
+
+Don't know what this is in % of peak performance right now.
