@@ -1,4 +1,4 @@
-I configure the latest `bgq_omp` branch of my tmLQCD fork with
+I configured the latest `bgq_omp` branch of my tmLQCD fork with the following options, after `module load mkl`:
 
     configure --enable-mpi --with-mpidimension=4 --with-limedir="$HOME/cu/head/lime-1.3.2/" --disable-sse2    --disable-sse3 --with-lapack="$MKL_LIB" --disable-halfspinor --disable-shmem CC=mpicc CFLAGS="-O3 -axCORE-AVX2 -openmp" F77="ifort"
 
