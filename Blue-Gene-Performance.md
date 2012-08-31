@@ -34,6 +34,8 @@ For global volume V = 64^3x128 on `bg_size=512,1024,2048` I obtain:
 **Node-local OpenMP, halfspinor V = 24^3 x 48**
 * V_L = 12x12x12x12; bg_size=32, 32 MPI; nocomm: 2132 Mflops; comm: 1508 Mflops
 
+I can't run bigger tests because our JuQueen contingent is used up and Istvan's jobs are always queued before mine... -Bartek
+
 ## Scaling Plot
 
 [scaling plot](http://www.itkp.uni-bonn.de/~urbach/scaling-bgq.eps)
