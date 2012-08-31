@@ -279,3 +279,5 @@ I've been able to somewhat isolate the problem with the hybrid-openmp builds on 
 I'm guessing we're dealing with some sort of locking problem. As a first attempt at finding a fix I will compile using GCC to see what happens.
 
 Progress at this is tracked here: https://github.com/etmc/tmLQCD/issues/121
+
+UPDATE: This problem has been isolated and "fixed" by removing the OpenMP pragmas in the offending code. It does suggest an architecture bug though.
