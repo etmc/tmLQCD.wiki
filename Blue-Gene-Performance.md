@@ -36,7 +36,7 @@ For global volume V = 64^3x128 on `bg_size=512,1024,2048` I obtain:
 
 ## Scaling Plot
 
-![scaling plot](http://www.itkp.uni-bonn.de/~urbach/scaling-bgq.eps)
+[scaling plot](http://www.itkp.uni-bonn.de/~urbach/scaling-bgq.eps)
 
 ## General performance numbers
 
