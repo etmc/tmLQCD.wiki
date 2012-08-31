@@ -31,6 +31,9 @@ For global volume V = 64^3x128 on `bg_size=512,1024,2048` I obtain:
 * V_L = 4x4x8x8; nocomm: 2068 Mflops; comm: 965 Mflops
 * V_L = 8x4x8x4; nocomm: 2049 Mflops; comm: 1032 Mflops
 
+**Node-local OpenMP, halfspinor V = 24^3 x 48**
+* V_L = 12x12x12x12; bg_size=32, 32 MPI; nocomm: 2132 Mflops; comm: 1508 Mflops
+
 ## Scaling Plot
 
 ![scaling plot](http://www.itkp.uni-bonn.de/~urbach/scaling-bgq.eps)
