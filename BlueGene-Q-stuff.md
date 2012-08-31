@@ -2,6 +2,10 @@ I found this presentation very enlightening:
 
 http://www.scribd.com/doc/81979623/30/Blue-Gene-Q-extra-MPI-communicators
 
+Page 45 of this presentation contains a schematic of the node-local network map:
+
+http://www.training.prace-ri.eu/uploads/tx_pracetmo/BG-Q-_Vezolle.pdf
+
 ## Configuration
 ### XLC
 ```
