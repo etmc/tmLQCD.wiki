@@ -2,6 +2,8 @@
 
 ## Dependence on the local volume
 
+**how do I get a table here!?**
+
 just did a series of runs on `bg_size = 64`, performance measured per core, V_L is the core-local volume, 4 threads per MPI process, 16 MPI processes per node
 * V_L: 12 x 4 x 4 x 4  ; nocomm: 2129 Mflops; comm: 693 Mflops
 * V_L: 12 x 8 x 4 x 4  ; nocomm: 1996 Mflops; comm: 812 Mflops
@@ -35,8 +37,6 @@ For global volume V = 64^3x128 on `bg_size=512,1024,2048` I obtain:
 * V_L = 12x12x12x12; bg_size=32, 32 MPI; nocomm: 2132 Mflops; comm: 1508 Mflops
 
 I can't run bigger tests because our JuQueen contingent is used up and Istvan's jobs are always queued before mine... -Bartek what do you mean by Node-local OpenMP? -Carsten 64 OpenMP threads per node, 1 MPI process per node. Essentially it seems that we're hitting the point where the MPI reads and writes between processes lead to more memory saturation than the OpenMP overhead. -Bartek
-
-I meant 
 
 ## Scaling Plot
 
