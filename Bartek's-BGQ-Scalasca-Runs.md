@@ -24,10 +24,12 @@ To run an instrumented executable and generate an epik experiment:
 # @ bg_size          = 32
 # @ queue
 
+module load UNITE scalasca
+
 export NAME=BGQ_hmc3_hybrid_32_64_hs_scalasca
 export OMP_NUM_THREADS=64
+export ESD_BUFFER_SIZE=10000000 # this overflows with many MPI processes, so set to large number
 
-module load UNITE scalasca
 
 if [[ ! -d ${WORK}/${NAME} ]]
 then
