@@ -1,3 +1,51 @@
+## Building and running with scalasca on BG/Q
+To compile an instrumented executable:
+
+```
+module load UNITE scalasca
+cd builddir
+export SKIN_MODE=none
+../configure [...] CC="skin $XLCDIR/mpixlc_r"
+unset SKIN_MODE
+make
+```
+
+To run an instrumented executable and generate an epik experiment:
+```
+# @ job_name         = BGQ_hmc3_hybrid_32_64_hs_scalasca
+# @ error            = $(job_name).$(jobid).out
+# @ output           = $(job_name).$(jobid).out
+# @ environment      = COPY_ALL;
+# @ wall_clock_limit = 00:15:00
+# @ notification     = always
+# @ notify_user      = bartosz.kostrzewa@desy.de
+# @ job_type         = bluegene
+# @ bg_connectivity  = TORUS
+# @ bg_size          = 32
+# @ queue
+
+export NAME=BGQ_hmc3_hybrid_32_64_hs_scalasca
+export OMP_NUM_THREADS=64
+
+if [[ ! -d ${WORK}/${NAME} ]]
+then
+  mkdir -p ${WORK}/${NAME}
+fi
+
+cd ${WORK}/${NAME}
+
+cp /homea/hch02/hch028/code/tmLQCD.urbach/build_bgq_hybrid/hmc3_32_64.input ${WORK}/${NAME}/hmc.input
+
+scan runjob --np 32 "--ranks-per-node 1" "--cwd ${WORK}/${NAME}" -- ${HOME}/code/tmLQCD.urbach/build_bgq_hybrid_hs_scalasca/hmc_tm
+```
+
+To analyze an epik experiment:
+```
+module load UNITE scalasca
+cd $WORK/$NAME
+square epik*
+```
+
 ## Study of sample files with scalasca on BG/Q
 It is difficult to estimate the effect of not OpenMP parallelizing a given function. This is especially true when trying to compare what happens on Intel machines with at most 4 threads and BG/Q with 64 threads. For instance, simple functions like deriv_Sb or update_backward_gauge get a clear performance hit from OpenMP on Intel. It is unclear, however, what the situation will be like when 1 thread suddenly has to compute deriv_Sb for a 64 thread volume! This is even more true for sw_all.
 
