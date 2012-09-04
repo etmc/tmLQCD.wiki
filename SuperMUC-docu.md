@@ -1,6 +1,14 @@
+# System Configuration
+
+As far as I understand, thin nodes are running the Sandy Bridge-EP Intel Xeon E5-2680 8C processor, which does support AVX, but not the fused multiply add operations (FMA). The fat nodes don't support AVX, but SSE4. The login nodes seem to be E5-2680, and indeed I get illegal instructions when using fma instructions. 
+
+# Configuring the tmLQCD code
+
 I configured the latest `bgq_omp` branch of my tmLQCD fork with the following options, after `module load mkl`, for a mixed MPI + openMP executable:
 
-    configure --enable-mpi --with-mpidimension=4 --with-limedir="$HOME/cu/head/lime-1.3.2/" --disable-sse2    --disable-sse3 --with-lapack="$MKL_LIB" --disable-halfspinor --disable-shmem CC=mpicc CFLAGS="-O3 -axCORE-AVX2 -openmp" F77="ifort"
+    configure --enable-mpi --with-mpidimension=4 --with-limedir="$HOME/cu/head/lime-1.3.2/" --disable-sse2  --with-alignment=32  --disable-sse3 --with-lapack="$MKL_LIB" --disable-halfspinor --disable-shmem CC=mpicc CFLAGS="-O3 -axAVX -openmp" F77="ifort"
+
+# Sample Jobfile
 
 Here is an example for loadleveler job file
 
@@ -30,6 +38,8 @@ Here is an example for loadleveler job file
     # Pinning
     export MP_TASK_AFFINITY=core:$OMP_NUM_THREADS
     mpiexec -n 128 ./benchmark
+
+# Performance Measures
 
 The performance I got from a `benchmark` run with 128 task with 2 threads each is with a 24^3x48 lattice is (local lattice size is 24x6x6x6)
 
