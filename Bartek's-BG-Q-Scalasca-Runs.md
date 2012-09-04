@@ -4,7 +4,7 @@ To compile an instrumented executable:
 ```
 module load UNITE scalasca
 cd builddir
-export SKIN_MODE=none
+export SKIN_MODE=none  # otherwise the compiler doesn't work during configure
 ../configure [...] CC="skin $XLCDIR/mpixlc_r"
 unset SKIN_MODE
 make
