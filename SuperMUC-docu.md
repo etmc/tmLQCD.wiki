@@ -58,6 +58,11 @@ Using `--with-alignment=32 -axAVX` performance is better (on 256 tasks again):
 * 1455 Mflops Mflops per core with communication
 * 3029 Mflops per core without communication
 
+Using `halfspinor` gives again better performance
+
+* 1813 Mflops Mflops per core with communication
+* 2926 Mflops per core without communication
+
 Don't know what this is in % of peak performance right now.
 
 ### Comments
