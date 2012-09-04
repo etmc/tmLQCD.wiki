@@ -62,9 +62,7 @@ In this run it is striking that more than 20 percent of the total wallclock time
 
 Implementing _trace_lambda_mul_add_assign with "tm_atomic" pragmas gives a factor 15 improvement for deriv_Sb and a total runtime saving of 23 percent! (from 17 to 14 minutes)
 
-The next target of opportunity is update_gauge which now takes up almost 15 percent of the total wallclock time...
-
-
+The next target of opportunity is update_gauge which now takes up almost 15 percent of the total wallclock time. The problem here is that we had the bug, sort of confirmed by Dirk Pleiter, that this sort of local multithreaded update seemed to fail for some reason... and it still fails!!!
 
 ### HMC-TMCLOVERDET, 32_64
 This sample traditionally has a very strong contribution from sw_all. Let's see whether we get errors from the potential write conflicts with 64 threads and whether the tm_atomic implementation fixes that and is sufficiently fast.
