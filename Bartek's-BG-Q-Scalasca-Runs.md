@@ -27,6 +27,8 @@ To run an instrumented executable and generate an epik experiment:
 export NAME=BGQ_hmc3_hybrid_32_64_hs_scalasca
 export OMP_NUM_THREADS=64
 
+module load UNITE scalasca
+
 if [[ ! -d ${WORK}/${NAME} ]]
 then
   mkdir -p ${WORK}/${NAME}
