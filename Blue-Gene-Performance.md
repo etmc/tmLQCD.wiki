@@ -4,6 +4,19 @@
 
 **how do I get a table here!?**
 
+In Markdown you simply use HTML directly, just make sure there's a newline before and after the code. -Bartek
+
+<table>
+  <tr>
+    <td>00</td>
+    <td>01</td>
+  </tr>
+  <tr>
+    <td>10</td>
+    <td>11</td>
+  </tr>
+</table>
+
 just did a series of runs on `bg_size = 64`, performance measured per core, V_L is the core-local volume, 4 threads per MPI process, 16 MPI processes per node
 * V_L: 12 x 4 x 4 x 4  ; nocomm: 2129 Mflops; comm: 693 Mflops
 * V_L: 12 x 8 x 4 x 4  ; nocomm: 1996 Mflops; comm: 812 Mflops
