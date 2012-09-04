@@ -59,7 +59,12 @@ In each of these runs the global volume is **48x24^3 and bg_size=32** and 4 traj
 
 ### HMC3, 32_64
 In this run it is striking that more than 20 percent of the total wallclock time is spent in deriv_Sb. This is because there is no OpenMP for deriv_Sb currently as the threads would write competitively into the same memory locations.
-Implementing _trace_lambda_mul_add_assign with "tm_atomic" pragmas gives a factor 15 improvement for deriv_Sb.
+
+Implementing _trace_lambda_mul_add_assign with "tm_atomic" pragmas gives a factor 15 improvement for deriv_Sb and a total runtime saving of 23 percent! (from 17 to 14 minutes)
+
+The next target of opportunity is update_gauge which now takes up almost 15 percent of the total wallclock time...
+
+
 
 ### HMC-TMCLOVERDET, 32_64
 This sample traditionally has a very strong contribution from sw_all. Let's see whether we get errors from the potential write conflicts with 64 threads and whether the tm_atomic implementation fixes that and is sufficiently fast.
