@@ -6,7 +6,7 @@ As far as I understand, thin nodes are running the Sandy Bridge-EP Intel Xeon E5
 
 I configured the latest `bgq_omp` branch of my tmLQCD fork with the following options, after `module load mkl`, for a mixed MPI + openMP executable:
 
-    configure --enable-mpi --with-mpidimension=4 --with-limedir="$HOME/cu/head/lime-1.3.2/" --disable-sse2  --with-alignment=32  --disable-sse3 --with-lapack="$MKL_LIB" --disable-halfspinor --disable-shmem CC=mpicc CFLAGS="-O3 -axAVX -openmp" F77="ifort"
+    configure --enable-mpi --with-mpidimension=4 --with-limedir="$HOME/cu/head/lime-1.3.2/" --disable-sse2  --with-alignment=32  --disable-sse3 --with-lapack="$MKL_LIB" --disable-halfspinor --disable-shmem CC=mpicc CFLAGS="-O3 -xAVX -openmp" F77="ifort"
 
 # Sample Jobfile
 
@@ -52,6 +52,11 @@ with 256 taks
 * 2473 Mflops per core without communication
 
 with 256 tasks and 4 threads each gives 15 Mflops only, so better use 2 threads per core. 
+
+Using `--with-alignment=32 -axAVX` performance is better (on 256 tasks again):
+
+* 1455 Mflops Mflops per core with communication
+* 3029 Mflops per core without communication
 
 Don't know what this is in % of peak performance right now.
 
