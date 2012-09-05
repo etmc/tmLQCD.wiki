@@ -2,22 +2,7 @@
 
 ## Dependence on the local volume
 
-**how do I get a table here!?**
-
-In Markdown you simply use HTML directly, just make sure there's a newline before and after the code. -Bartek
-
-<table>
-  <tr>
-    <td>00</td>
-    <td>01</td>
-  </tr>
-  <tr>
-    <td>10</td>
-    <td>11</td>
-  </tr>
-</table>
-
-just did a series of runs on `bg_size = 64`, performance measured per core, V_L is the core-local volume, 4 threads per MPI process, 16 MPI processes per node
+I just did a series of runs on `bg_size = 64`, performance measured per core, V_L is the core-local volume, 4 threads per MPI process, 16 MPI processes per node
 * V_L: 12 x 4 x 4 x 4  ; nocomm: 2129 Mflops; comm: 693 Mflops
 * V_L: 12 x 8 x 4 x 4  ; nocomm: 1996 Mflops; comm: 812 Mflops
 * V_L: 12 x 8 x 8 x 8  ; nocomm: 1144 Mflops; comm: 823 Mflops
@@ -51,9 +36,13 @@ For global volume V = 64^3x128 on `bg_size=512,1024,2048` I obtain:
 
 I can't run bigger tests because our JuQueen contingent is used up and Istvan's jobs are always queued before mine... -Bartek what do you mean by Node-local OpenMP? -Carsten 64 OpenMP threads per node, 1 MPI process per node. Essentially it seems that we're hitting the point where the MPI reads and writes between processes lead to more memory saturation than the OpenMP overhead. -Bartek
 
-## Scaling Plot
+## Scaling Plot Hopping Matrix
 
 [scaling plot](http://www.itkp.uni-bonn.de/~urbach/scaling-bgq.eps)
+
+# CG Performance
+
+CG performance is quite a bit lower than the Hopping Matrix performance. Fusing (tm - Heo 1/tm Hoe) into only two loops helped a bit. For my testcase the performance increased from 916 Mflops to 980 Mflops with a local 6 x 6 x 6 x 6 lattice and global 24^3x48. This is available in the latest bgq_omp branch.
 
 ## General performance numbers
 
