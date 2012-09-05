@@ -4,8 +4,21 @@ With my jobs not running on JuQueen I have applied for a test account on the Cra
 
 ### Compilation
 
+**Lime**
+
+**Lemon**
+
+**tmLQCD**
+
 ### Running jobs
 
+**Example job script**
+
+```
+example
+```
+
+**job submission**
 ### Analysis Software
 
 ## Performance Measurements
