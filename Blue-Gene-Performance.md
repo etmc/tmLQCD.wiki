@@ -42,7 +42,7 @@ I can't run bigger tests because our JuQueen contingent is used up and Istvan's 
 
 # CG Performance
 
-CG performance is quite a bit lower than the Hopping Matrix performance. Fusing (tm - Heo 1/tm Hoe) into only two loops helped a bit. For my testcase the performance increased from 916 Mflops to 980 Mflops with a local 6 x 6 x 6 x 6 lattice and global 24^3x48. This is available in the latest bgq_omp branch.
+CG performance is quite a bit lower than the Hopping Matrix performance. Fusing (tm - Heo 1/tm Hoe) into only two loops helped a bit. For my testcase the performance increased from 863.4 (916) Mflops to 913.9 (980) Mflops with a local 6 x 6 x 6 x 6 lattice and global 24^3x48 (in parethesis with sloppy precision). This is available in the latest bgq_omp branch.
 
 ## General performance numbers
 
