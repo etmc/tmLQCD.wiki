@@ -62,7 +62,7 @@ although funnily enough, -O0 gives the same performance (while -On, n < 5 are sl
 # @ environment      = COPY_ALL;
 # @ wall_clock_limit = 00:15:00
 # @ notification     = always
-# @ notify_user      = bartosz.kostrzewa@desy.de
+# @ notify_user      = you@yourplace.com
 # @ job_type         = bluegene
 # @ bg_connectivity  = TORUS
 # @ bg_size          = 64
