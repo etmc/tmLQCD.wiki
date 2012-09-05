@@ -35,6 +35,8 @@ For global volume V = 64^3x128 on `bg_size=512,1024,2048` I obtain:
 * V_L = 12x12x12x12; bg_size=32, 32 MPI; nocomm: 2132 Mflops; comm: 1508 Mflops
 * V_L = 12x12x12x12; bg_size=32, 32 MPI; nocomm: 2236 Mflops; comm: 1620 Mflops, 92c4e1fd829316130b5706fa170c172e50396ade
 
+Okay, wow, +120 Mflops just from fusing... Maybe Francescos version is worth a try!?
+
 I can't run bigger tests because our JuQueen contingent is used up and Istvan's jobs are always queued before mine... -Bartek what do you mean by Node-local OpenMP? -Carsten 64 OpenMP threads per node, 1 MPI process per node. Essentially it seems that we're hitting the point where the MPI reads and writes between processes lead to more memory saturation than the OpenMP overhead. -Bartek
 
 ## Scaling Plot Hopping Matrix
