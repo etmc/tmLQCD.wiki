@@ -76,3 +76,10 @@ square epik*
 Since the BGQ is so full I'm approximating the effect on BG/Q by unsing the Zeuthen wgs and running a pure OpenMP version of the code. Early in the morning and after work hours one get get good measurements here. The machine supports 16 concurrent threads so that's nice.
 
 Given the modest cache size of 8MB per CPU I will be using a local volume of 8^4 only. The raw **benchmark** result is about **17500 Mflops** for the halfspinor version. The **CG for HMC3** gives around **11500 Mflops**.
+
+### no optimization
+
+The local volume being smaller and the number of threads lower, the effect of deriv_Sb and update_gauge are not nearly as pronounced as on BG/Q. We have contributions of about 10 and 6 percent to total time spent and idling threads from update_gauge and deriv_Sb respectively.
+
+### update_gauge threaded
+
