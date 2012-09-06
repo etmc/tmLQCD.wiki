@@ -39,7 +39,7 @@ To run an instrumented executable and generate an epik experiment:
 # @ environment      = COPY_ALL;
 # @ wall_clock_limit = 00:15:00
 # @ notification     = always
-# @ notify_user      = bartosz.kostrzewa@desy.de
+# @ notify_user      = you@yours.com
 # @ job_type         = bluegene
 # @ bg_connectivity  = TORUS
 # @ bg_size          = 32
