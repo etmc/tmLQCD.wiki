@@ -85,3 +85,8 @@ There are contributions of about 3-4 percent each from square_norm and scalar_pr
 
 ### update_gauge threaded
 
+The effect here is very good with a speedup of about 14 to the total time spent in update_gauge.
+
+### deriv_Sb threaded
+
+
