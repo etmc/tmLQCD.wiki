@@ -70,3 +70,7 @@ module load UNITE scalasca
 cd $WORK/$NAME
 square epik*
 ```
+
+# 16 thread runs on Intel in Zeuthen
+
+Since the BGQ is so full I'm approximating the effect on BG/Q by unsing the Zeuthen wgs and running a pure OpenMP version of the code. Early in the morning and after work hours one get get good measurements here. The machine supports 16 concurrent threads so that's nice.
