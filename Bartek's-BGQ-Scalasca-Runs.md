@@ -6,13 +6,15 @@ For this reason I will be doing a systematic set of runs of the various hmc samp
 In each of these runs the global volume is **48x24^3 and bg_size=32** and 4 trajectories are computed.
 
 ### HMC3, 32_64
-In this run it is striking that more than 20 percent of the total wallclock time is spent in deriv_Sb. This is because there is no OpenMP for deriv_Sb currently as the threads would write competitively into the same memory locations. Also, more than 6% of thread idling is due to deriv_Sb. Another 22% of thread idling comes, also from deriv_Sb but 
+In this run it is striking that more than 20 percent of the total wallclock time is spent in deriv_Sb. This is because there is no OpenMP for deriv_Sb currently as the threads would write competitively into the same memory locations. Also, more than 6% of thread idling is due to deriv_Sb. Another 22% of thread idling comes, also from deriv_Sb but in a different location.
 
 More than 10% of the time is spent in update_gauge because there is no OpenMP there. Here, 12% of thread idling is localized! Between the two of them, update_gauge and deriv_Sb account for over **40% of thread idling**!
 
 Implementing _trace_lambda_mul_add_assign with "tm_atomic" pragmas gives a factor 15 improvement for deriv_Sb and a total runtime saving of about 20 percent! (from 17 to 14 minutes)
 
-The next target of opportunity is update_gauge which now takes up almost 15 percent of the total wallclock time. The problem here is that we had the bug, sort of confirmed by Dirk Pleiter, that this sort of local multithreaded update seemed to fail for some reason... and it still fails!!!
+The non-OpenMP routines square_norm, scalar_prod, assign_add_mul_r and assign_mul_add_r account for a total of a little more than 10%. These need to be parallelized, but with lower priority than update_gauge, say.
+
+The next target of opportunity is update_gauge which now takes up almost 15 percent of the total wallclock time. The problem here is that we had the bug, sort of confirmed by Dirk Pleiter, that this sort of local multithreaded update seemed to fail for some reason... **and it still fails**!!!
 
 ### HMC-TMCLOVERDET, 32_64
 This sample traditionally has a very strong contribution from sw_all. Let's see whether we get errors from the potential write conflicts with 64 threads and whether the tm_atomic implementation fixes that and is sufficiently fast.
