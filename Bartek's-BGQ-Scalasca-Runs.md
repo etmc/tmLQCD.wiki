@@ -81,5 +81,7 @@ Given the modest cache size of 8MB per CPU I will be using a local volume of 8^4
 
 The local volume being smaller and the number of threads lower, the effect of deriv_Sb and update_gauge are not nearly as pronounced as on BG/Q. We have contributions of about 10 and 6 percent to total time spent and idling threads from update_gauge and deriv_Sb respectively.
 
+There are contributions of about 3-4 percent each from square_norm and scalar_prod.
+
 ### update_gauge threaded
 
