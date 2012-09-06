@@ -74,3 +74,5 @@ square epik*
 # 16 thread runs on Intel in Zeuthen
 
 Since the BGQ is so full I'm approximating the effect on BG/Q by unsing the Zeuthen wgs and running a pure OpenMP version of the code. Early in the morning and after work hours one get get good measurements here. The machine supports 16 concurrent threads so that's nice.
+
+Given the modest cache size of 8MB per CPU I will be using a local volume of 8^4 only. The raw **benchmark** result is about **17500 Mflops** for the halfspinor version.
