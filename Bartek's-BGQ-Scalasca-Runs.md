@@ -93,4 +93,5 @@ The effect here is very good with a speedup of about 14 to the total time spent 
 
 ### deriv_Sb threaded
 
+OpenMP in deriv_Sb brings a factor 10 improvement. Clearly, the atomic statements in _trace_lambda_mul_add_assign have some overhead, but it is manageable!
 
