@@ -14,7 +14,11 @@ Implementing _trace_lambda_mul_add_assign with "tm_atomic" pragmas gives a facto
 
 The non-OpenMP routines square_norm, scalar_prod, assign_add_mul_r and assign_mul_add_r account for a total of a little more than 10%. These need to be parallelized, but with lower priority than update_gauge, say.
 
-The next target of opportunity is update_gauge which now takes up almost 15 percent of the total wallclock time. The problem here is that we had the bug, sort of confirmed by Dirk Pleiter, that this sort of local multithreaded update seemed to fail for some reason... **and it still fails**!!!
+The next target of opportunity is update_gauge which now takes up almost 15 percent of the total wallclock time. The problem here is that we hit a bug (*), sort of confirmed by Dirk Pleiter, that this sort of local multithreaded update seemed to fail for some reason... **and it still fails**!!!
+
+(*) https://github.com/etmc/tmLQCD/issues/121
+
+Adding OpenMP parallelism to update_gauge gives a factor 25 speedup... so this is a roadblock because it doesn't provide correct results. I've tried adding ALIGN qualifiers to no avail. The next step will be to take it apart bit by bit to see what exactly is causing the problem!
 
 ### HMC-TMCLOVERDET, 32_64
 This sample traditionally has a very strong contribution from sw_all. Let's see whether we get errors from the potential write conflicts with 64 threads and whether the tm_atomic implementation fixes that and is sufficiently fast.
