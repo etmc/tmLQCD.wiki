@@ -75,3 +75,17 @@ On the machines in Zeuthen which are similar in clockspeed (2.67GHz but: 4 cores
 It was only a first shot, so I should also try alignment=32|64. Maybe also the other optimisation options, like no AVX and with AVXXX...
 
 Also you might have much better luck with 2 tasks per node and 8 or even 16 threads per task. (since the nodes have - AFAIK - 2 sockets and each CPU has 8 cores with dual SMT)
+
+### Performance - Krzysztof
+
+../../tmLQCD/configure --prefix=/home/hpc/pr63po/lu64qov2/build/hmc_supermuc_mpi/ --enable-mpi --with-mpidimension=4 --enable-gaugecopy --enable-halfspinor --with-alignment=32 --disable-sse2 --enable-sse3 --with-limedir=/home/hlrb2/pr63po/lu64qov2/build/lime_supermuc/install CC=mpicc CFLAGS="-O3 -axAVX" --with-lapack="$MKL_LIB" F77=ifort
+
+24^3x48 lattice, 8x8x2x2 parallelization, ompnumthreads=2
+
+--enable-omp --disable-sse3 CC="-axAVX" comm: 1502 Mflops, nocomm: 2733 Mflops
+
+--enable-omp --enable-sse3 CC="-axAVX" 	comm: 1562 Mflops, nocomm: 2784 Mflops
+
+--enable-omp --enable-sse3 		comm: 1435 Mflops, nocomm: 2277 Mflops
+
+--disable-omp --enable-sse3 CC="-axAVX" comm: 1575 Mflops, nocomm: 2824 Mflops
