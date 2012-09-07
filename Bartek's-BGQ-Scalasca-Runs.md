@@ -25,7 +25,7 @@ The non-OpenMP routines square_norm, scalar_prod, assign_add_mul_r and assign_mu
 
 **square_norm threaded**
 
-The improvement for square_norm is excellent with a speedup of close to 40 and almost no management or idling overhead!
+The improvement for square_norm is excellent with a speedup of close to 40 and almost no management or idling overhead! Total runtime decreased to 11 minutes.
 
 **sclar_prod threaded**
 
