@@ -8,18 +8,23 @@ In each of these runs the global volume is **48x24^3 and bg_size=32** and 4 traj
 ### HMC3, 32_64
 
 **deriv_Sb**
+
 In this run it is striking that more than 20 percent of the total wallclock time is spent in deriv_Sb. This is because there is no OpenMP for deriv_Sb currently as the threads would write competitively into the same memory locations. Also, more than 6% of thread idling is due to deriv_Sb. Another 22% of thread idling comes, also from deriv_Sb but in a different location.
 
 **update_guage**
+
 More than 10% of the time is spent in update_gauge because there is no OpenMP there. Here, 12% of thread idling is localized! Between the two of them, update_gauge and deriv_Sb account for over **40% of thread idling**!
 
 **deriv_Sb threaded**
+
 Implementing _trace_lambda_mul_add_assign with "tm_atomic" pragmas gives a factor 15 improvement for deriv_Sb and a total runtime saving of about 20 percent! (from 17 to 14 minutes)
 
 **square_norm**
+
 The non-OpenMP routines square_norm, scalar_prod, assign_add_mul_r and assign_mul_add_r account for a total of a little more than 10%. These need to be parallelized, but with lower priority than update_gauge, say.
 
 **square_norm threaded**
+
 The improvement for square_norm is excellent with a speedup of close to 40 and almost no management or idling overhead!
 
 **sclar_prod threaded**
