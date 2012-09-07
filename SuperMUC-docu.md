@@ -43,10 +43,16 @@ Here is an example for loadleveler job file
 
 The performance I got from a `benchmark` run with 128 task with 2 threads each is with a 24^3x48 lattice is (local lattice size is 24x6x6x6)
 
+
+
+1. A comment on the local lattice size: the CPU has 20MB L2 cache and you're running 8 processes per CPU if I understand correctly. Therefore even your gauge field won't fit in the cache. Better to decrease the local lattice size by a factor of 2.
+ 1. Also, it is worth testing whether running 8 threads per task, two tasks per node wouldn't be faster.
+ 1. Finally, the OpenMP overhead might be so large on Intel that it makes more sense to simply run two processes per core!
+
 * 1193 Mflops per core with communication
 * 2443 Mflops per core without communication
 
-with 256 taks
+with 256 tasks
 
 * 1294 Mflops Mflops per core with communication
 * 2473 Mflops per core without communication
