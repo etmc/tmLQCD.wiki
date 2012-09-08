@@ -38,13 +38,13 @@ For global volume V = 64^3x128 on `bg_size=512,1024,2048` I obtain:
 * Okay, wow, +120 Mflops just from fusing...! Maybe Francescos version is worth a try!? Unfortunately I cannot reproduce it on a 48^3x96 lattice with the same local volume. I only get 1274 Mflops per core (2257 w/o communication).
  * Well, seeing that the nocomm result is the same we're hitting the communication limit there. -Bartek
  * but the ammount to be communicated is the same...!?
+ * hmm, now I get the same as you also on the bigger volume, so maybe its a mapping thing?
 
 **OpenMP on node, MPI between nodes, halfspinor, compare branch `NewHopping`**
 * V_L = 12x12x12x12; bg_size=512, 512 MPI; nocomm: 2142 Mflops; comm: 1576 Mflops [NewHopping]
-* V_L = 12x12x12x12; bg_size=32,   32 MPI; nocomm: Mflops; comm: Mflops [NewHopping]
-* V_L = 12x12x12x12; bg_size=512, 512 MPI; nocomm: 2257 Mflops; comm: 1274 Mflops 
+* V_L = 12x12x12x12; bg_size=512, 512 MPI; nocomm: 2250 Mflops; comm: 1645 Mflops 
 
-Unfortunately, the code is not yet quite correct, i.e. solver doesn't converge at the moment in my current `NewHopping` branch. There are more improvements possible, for instance doing only the projection in the first round (1 \pm \gamma_\mu) and all the gauge fields in the second round. That would give more time to overlap communication and computation.
+Unfortunately, the code is not yet quite correct, i.e. solver doesn't converge at the moment in my current `NewHopping` branch. There are improvements possible, for instance doing only the projection in the first round (1 \pm \gamma_\mu) and all the gauge fields in the second round. That would give more time to overlap communication and computation.
 
 ## Scaling Plot Hopping Matrix
 
