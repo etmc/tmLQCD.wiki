@@ -39,7 +39,7 @@ For global volume V = 64^3x128 on `bg_size=512,1024,2048` I obtain:
  * Well, seeing that the nocomm result is the same we're hitting the communication limit there. -Bartek
  * but the ammount to be communicated is the same...!?
 
-** OpenMP on node, MPI between nodes, halfspinor**
+**OpenMP on node, MPI between nodes, halfspinor, compare branch `NewHopping`**
 * V_L = 12x12x12x12; bg_size=512, 512 MPI; nocomm: 2142 Mflops; comm: 1576 Mflops [NewHopping]
 * V_L = 12x12x12x12; bg_size=32,   32 MPI; nocomm: Mflops; comm: Mflops [NewHopping]
 * V_L = 12x12x12x12; bg_size=512, 512 MPI; nocomm: 2257 Mflops; comm: 1274 Mflops 
