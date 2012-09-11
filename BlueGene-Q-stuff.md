@@ -277,3 +277,30 @@ I'm guessing we're dealing with some sort of locking problem. As a first attempt
 Progress at this is tracked here: https://github.com/etmc/tmLQCD/issues/121
 
 UPDATE: This problem has been isolated and "fixed" by removing the OpenMP pragmas in the offending code. It does suggest an architecture bug though.
+
+# Environment variables
+
+    PAMID_ASYNC_PROGRESS 
+
+This variable determines whether one or more communications threads are started to make asynchronous progress. This variable is required for maximum performance in message throughput cases. But it requires `MPI_Init_thread` to be called instead of `MPI_Init`.
+
+    PAMID_THREAD_MULTIPLE 
+
+Specifies the messaging execution environment. It specifically selects 
+whether there can be multiple independent communications occurring 
+in parallel, driven by internal communications threads. 
+
+    PAMID_CONTEXT_POST
+
+This variable must be enabled to allow parallelism of multiple contexts.
+It might increase latency. Enabling this variable is the only method to
+allow parallelism between contexts.
+
+    PAMID_CONTEXT_MAX 
+
+This variable sets the maximum allowable number of contexts. 
+Contexts are a method of dividing hardware resources among a 
+Parallel Active Messaging Interface (PAMI) client (for example, MPI) to 
+set how many parallel operations can occur at one time. Contexts are 
+similar to channels in a communications system. The practical 
+maximum is usually 64 contexts per node. 
