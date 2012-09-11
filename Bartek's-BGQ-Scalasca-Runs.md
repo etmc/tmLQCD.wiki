@@ -60,6 +60,8 @@ This sample traditionally has a very strong contribution from sw_all. Let's see 
 
 In terms of pure performance without scalasca 512_4 is faster than 32_64 (about 10%).
 
+For 512_4 we have very little thread idling (total 10%), originating mostly from MPI communications. The OpenMP and MPI overheads account for a total of just under 5%! More than 50% of total time is spent in sw_all (from cloverdet_derivative). This is really problematic because in terms of visits, sw_all accounts for only 0.02 percent!
+
 ## Building and running with scalasca on BG/Q
 To compile an instrumented executable:
 
