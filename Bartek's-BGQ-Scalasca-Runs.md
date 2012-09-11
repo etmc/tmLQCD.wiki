@@ -55,8 +55,10 @@ In the 512_4 version OpenMP management overhead is in the 4% region while MPI ac
 
 It must be noted that the scalasca overhead affects the readings here because without scalasca, the 32_64 benchmark is substantially faster than the 512_4 one. (401 vs 360 Mflops per thread)
 
-### HMC-TMCLOVERDET, 32_64
+### HMC-TMCLOVERDET, 32_64 / 512_4
 This sample traditionally has a very strong contribution from sw_all. Let's see whether we get errors from the potential write conflicts with 64 threads and whether the tm_atomic implementation fixes that and is sufficiently fast.
+
+In terms of pure performance without scalasca 512_4 is faster than 32_64 (about 10%).
 
 ## Building and running with scalasca on BG/Q
 To compile an instrumented executable:
