@@ -29,6 +29,8 @@ The improvement for square_norm is excellent with a speedup of close to 40 and a
 
 **sclar_prod threaded**
 
+The improvement here is similar to that above.
+
 **update_gauge threaded**
 
 The next target of opportunity is update_gauge which now takes up almost 15 percent of the total wallclock time. The problem here is that we hit a bug [1], sort of confirmed by Dirk Pleiter, that this sort of local multithreaded update seemed to fail for some reason... **and it still fails**!!!
