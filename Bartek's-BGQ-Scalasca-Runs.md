@@ -62,6 +62,14 @@ In terms of pure performance without scalasca 512_4 is faster than 32_64 (about 
 
 For 512_4 we have very little thread idling (total 10%), originating mostly from MPI communications. The OpenMP and MPI overheads account for a total of just under 5%! More than 50% of total time is spent in sw_all (from cloverdet_derivative). This is really problematic because in terms of visits, sw_all accounts for only 0.02 percent!
 
+For 32_64 the computational balanance between sw_all and cg_her becomes better, with both using about 20% of the total time. Overall performance is lower, but this is mainly because of update_gauge lacking OpenMP parallelization as over 35% of total time is spent there! Total OpenMP overhead is manageable with about 10% of total time. One has to keep in mind that for 32_64 MPI overhead is nonexistant so this performs much better than for HMC3!
+
+Turning off the atomic write protection results in..
+
+## Conclusions
+
+It must be noted that all of the above is only valid without OpenMP in update_gauge. In principle the 32_64 version of everything should be faster, but there is substantial thread-idling from update_gauge. In the case of tmcloverdet this accounts for 35% of total time!
+
 ## Building and running with scalasca on BG/Q
 To compile an instrumented executable:
 
