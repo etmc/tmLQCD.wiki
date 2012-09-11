@@ -64,7 +64,9 @@ For 512_4 we have very little thread idling (total 10%), originating mostly from
 
 For 32_64 the computational balanance between sw_all and cg_her becomes better, with both using about 20% of the total time. Overall performance is lower, but this is mainly because of update_gauge lacking OpenMP parallelization as over 35% of total time is spent there! Total OpenMP overhead is manageable with about 10% of total time. One has to keep in mind that for 32_64 MPI overhead is nonexistant so this performs much better than for HMC3!
 
-Turning off the atomic write protection results in..
+**tm_atomic -> omp atomic in trace_lambda_mul_add_assign**
+
+Changing from the tm_atomic based solution to the non-locality problem of trace_lambda_mul_add_assign results in...
 
 ## Conclusions
 
