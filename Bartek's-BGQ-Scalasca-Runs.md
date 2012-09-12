@@ -70,6 +70,8 @@ Changing from the "tm_atomic" to "omp atomic" in the solution of the non-localit
 
 After a thermalisation of 25 trajectories there occurs a total loss of acceptance in the run without any sort of memory locking. The violation is quite mild with deltaH of O(+10) or less, explaining why it did not show up during thermalisation.
 
+Going back to "omp atomic" locking the same loss of acceptance occurs at exactly the same trajectory with the same plaquette value!
+
 
 
 ## Conclusions
