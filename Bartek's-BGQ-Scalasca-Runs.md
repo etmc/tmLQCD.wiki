@@ -66,7 +66,7 @@ For 32_64 the computational balanance between sw_all and cg_her becomes better, 
 
 **tm_atomic -> omp atomic in trace_lambda_mul_add_assign**
 
-Changing from the tm_atomic based solution to the non-locality problem of trace_lambda_mul_add_assign results in...
+Changing from the "tm_atomic" to "omp atomic" in the solution of the non-locality problem of trace_lambda_mul_add_assign results in a significant performance increase in sw_all. The total time spent for 512_4 goes down from 51 to 24%. Moving away from either "omp atomic" or "tm_atomic" reduces the impact of sw_all on total time to 19%. Although no loss of acceptance is observed, this could be down to the thermalisation and progress thereof. In the 64_24 version the effect is even more pronounced and time spent in sw_all is reduced to 8 and 5 percent respectively, much more in line with the very low number of total calls there.
 
 ## Conclusions
 
