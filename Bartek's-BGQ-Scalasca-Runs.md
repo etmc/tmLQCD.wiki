@@ -68,12 +68,6 @@ For 32_64 the computational balanance between sw_all and cg_her becomes better, 
 
 Changing from the "tm_atomic" to "omp atomic" in the solution of the non-locality problem of trace_lambda_mul_add_assign results in a significant performance increase in sw_all. The total time spent for 512_4 goes down from 51 to 24%. Moving away from either "omp atomic" or "tm_atomic" reduces the impact of sw_all on total time to 19%. Although no loss of acceptance is observed, this could be down to the thermalisation and progress thereof. In the 64_24 version the effect is even more pronounced and time spent in sw_all is reduced to 8 and 5 percent respectively, much more in line with the very low number of total calls there.
 
-After a thermalisation of 25 trajectories there occurs a total loss of acceptance in the run without any sort of memory locking. The violation is quite mild with deltaH of O(+10) or less, explaining why it did not show up during thermalisation.
-
-Going back to "omp atomic" locking the same loss of acceptance occurs at exactly the same trajectory with the same plaquette value! Could this just be a consequence of an incomplete thermalisation?
-
-
-
 ## Conclusions
 
 It must be noted that all of the above is only valid without OpenMP in update_gauge. In principle the 32_64 version of everything should be faster, but there is substantial thread-idling from update_gauge. In the case of tmcloverdet this accounts for 35% of total time!
