@@ -11,12 +11,13 @@ The runjob command is as follows
 I have now also included a little test of overlapping computation and communication, **and it seems to work quite well**. A good fraction of the communication can be hidden when there is enough to compute, see `DirectPut.c`. (One needs to comment in and out the loop `for(int m =...`)
 
 * only communications: **79061 cycles**
+* only computation: **153625 cycles**
 * comp + comm, no hide: **232212 cycles**
 * comp + comm, hide: **179236 cycles**
 
 Removing the check that everything was send (which we don't need in tmLQCD, I guess), improves the speed to **176634 cycles**.
 
-Increasing the package size from `2048` bytes to `4096`, `8192`, `16384`, `32768` improves speed to **165700, 160231, 157499, 156118 cycles**, respectively. The total message size is `32768` bytes right now.
+Increasing the package size from `2048` bytes to `4096`, `8192`, `16384`, `32768` improves speed to **165700, 160231, 157499, 156118 cycles**, respectively. The total message size is `32768` bytes right now. So with only one message we almost completely hide the communication!
 
 
 
