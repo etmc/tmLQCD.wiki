@@ -8,7 +8,11 @@ The runjob command is as follows
 
     runjob --ranks-per-node 1 --envs "MUSPI_NUMINJFIFOS=8" --envs "MUSPI_NUMRECFIFOS=8" --envs "MUSPI_NUMBATIDS=2" --np 32 --cwd ${WORK}/${NAME} --exe ${HOME}/bglhome/head/c99/Qspi/DirectPut
 
-I have now also included a little test of overlapping computation and communication, **and it seems to work very well**. Almost the whole communication can be hidden when there is enough to compute, see `DirectPut.c`. (One needs to comment in and out the loop `for(int m =...`)
+I have now also included a little test of overlapping computation and communication, **and it seems to work quite well**. A good fraction of the communication can be hidden when there is enough to compute, see `DirectPut.c`. (One needs to comment in and out the loop `for(int m =...`)
+
+* only communications: 79061 cycles
+* comp + comm, no hide: 232212 cycles
+* comp + comm, hide: 179236 cycles
 
 ## Current Questions
 
