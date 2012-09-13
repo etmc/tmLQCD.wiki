@@ -17,6 +17,8 @@ I have now also included a little test of overlapping computation and communicat
 
 Removing the check that everything was send (which we don't need in tmLQCD, I guess), improves the speed to **176634 cycles**.
 
+## Dependence on Package size
+
 Increasing the package size from `2048` bytes to `4096`, `8192`, `16384`, `32768` improves speed to **165700, 160231, 157499, 156118 cycles**, respectively. The total message size is `32768` bytes right now. So with only one message we almost completely hide the communication!
 
 
