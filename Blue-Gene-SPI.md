@@ -10,9 +10,9 @@ The runjob command is as follows
 
 ## Current Questions
 
-* **which subgroup ID should one chose for the the BATs?** Currently is 0, but in the SPI "docu" it written: "The MU SPI application should be coded to look for free base address table entries in all of the subgroups associated with the process."
+* **which subgroup ID should one chose for the the BATs?** Currently it is 0, but in the so called SPI "docu" it written: "The MU SPI application should be coded to look for free base address table entries in all of the subgroups associated with the process."
 
-* **how to properly run MPI and SPI together?** When I use `MPI_Init_thread(&argc, &argv, MPI_THREAD_MULTIPLE, &g_mpi_prov);` the SPI does not manage to get the resources needed, even though I use environment variables to reserve them, see above. Also with `--envs "PAMID_ASYNC_PROGRESS=1"` it doesn't change. Maybe `MPI_THREAD_MULTIPLE` is not needed?
+* **how to properly run MPI and SPI together?** When I use `MPI_Init_thread(&argc, &argv, MPI_THREAD_MULTIPLE, &g_mpi_prov);` the SPI does not manage to get the resources needed, even though I use environment variables to reserve them, see above. Also with `--envs "PAMID_ASYNC_PROGRESS=1"` it doesn't change. Maybe `MPI_THREAD_MULTIPLE` is not needed? With `MPI_THREAD_SERIALIZED` it works fine.
 
 
 
