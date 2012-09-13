@@ -1,5 +1,18 @@
-# INfo about the SPI on BG/Q
+# Info about the SPI on BG/Q
 
-the header files and examples can be found in `/bgsys/drivers/ppcfloor/spi/`. 
+the header files and examples can be found in `/bgsys/drivers/ppcfloor/spi/`. It is based on example code of IBM. How do we deal with the permissions and copyrights?
 
-...more to come...
+I have a test code now, running on 32 nodes, which performs boundary exchange using the SPI, method DirectPut. It can be found in the github repository https://github.com/urbach/Qspi. It combines MPI with the SPI and uses already the tmLQCD MPI-variables.
+
+The runjob command is as follows
+
+    runjob --ranks-per-node 1 --envs "MUSPI_NUMINJFIFOS=8" --envs "MUSPI_NUMRECFIFOS=8" --envs "MUSPI_NUMBATIDS=2" --np 32 --cwd ${WORK}/${NAME} --exe ${HOME}/bglhome/head/c99/Qspi/DirectPut
+
+## Current Questions
+
+* **which subgroup ID should one chose for the the BATs?** Currently is 0, but in the SPI "docu" it written: "The MU SPI application should be coded to look for free base address table entries in all of the subgroups associated with the process."
+
+* **how to properly run MPI and SPI together?** When I use `MPI_Init_thread(&argc, &argv, MPI_THREAD_MULTIPLE, &g_mpi_prov);` the SPI does not manage to get the resources needed, even though I use environment variables to reserve them, see above. Also with `--envs "PAMID_ASYNC_PROGRESS=1"` it doesn't change. Maybe `MPI_THREAD_MULTIPLE` is not needed?
+
+
+
