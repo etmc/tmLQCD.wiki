@@ -16,3 +16,4 @@ The runjob command is as follows
 
 * **does this now overlap communication and computation?**
 
+* **dynamic or static routing?**
