@@ -21,7 +21,9 @@ Removing the check that everything was send (which we don't need in tmLQCD, I gu
 
 Increasing the package size from `2048` bytes to `4096`, `8192`, `16384`, `32768` improves speed to **165700, 160231, 157499, 156118 cycles**, respectively. The total message size is `32768` bytes right now. So with only one message we almost completely hide the communication!
 
+## Combining with openMP
 
+when I use openMP for the computation loop with 64 threads, I get **109176 cycles** when hiding communication, compared to **187953 cycles** when not hiding. 
 
 
 
