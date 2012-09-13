@@ -16,7 +16,7 @@ I have now also included a little test of overlapping computation and communicat
 
 Removing the check that everything was send (which we don't need in tmLQCD, I guess), improves the speed to **176634 cycles**.
 
-Increasing the chunk size from `2048` bytes to `4096`, `8192`, `16384` improves speed to **165700, 160231, 157499 cycles**, respectively.
+Increasing the package size from `2048` bytes to `4096`, `8192`, `16384` improves speed to **165700, 160231, 157499 cycles**, respectively.
 
 
 
@@ -28,3 +28,5 @@ Increasing the chunk size from `2048` bytes to `4096`, `8192`, `16384` improves 
 Using `MPI_Init` seems to be slightly faster compared to `MPI_Init_thread` in general.
 
 * **dynamic or static routing?** dynamic seems to be slightly faster in my test programme.
+
+* **whats the optimal package size**
