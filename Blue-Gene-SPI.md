@@ -16,4 +16,4 @@ I have now also included a little test of overlapping computation and communicat
 
 * **how to properly run MPI and SPI together?** When I use `MPI_Init_thread(&argc, &argv, MPI_THREAD_MULTIPLE, &g_mpi_prov);` the SPI does not manage to get the resources needed, even though I use environment variables to reserve them, see above. Also with `--envs "PAMID_ASYNC_PROGRESS=1"` it doesn't change. Maybe `MPI_THREAD_MULTIPLE` is not needed? With `MPI_THREAD_SERIALIZED` it works fine.
 
-* **dynamic or static routing?**
+* **dynamic or static routing?** dynamic seems to be slightly faster in my test programme.
