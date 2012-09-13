@@ -1,8 +1,8 @@
 # Info about the SPI on BG/Q
 
-the header files and examples can be found in `/bgsys/drivers/ppcfloor/spi/`. It is based on example code of IBM. How do we deal with the permissions and copyrights?
+the header files and examples can be found in `/bgsys/drivers/ppcfloor/spi/`.
 
-I have a test code now, running on 32 nodes, which performs boundary exchange using the SPI, method DirectPut. It can be found in the github repository https://github.com/urbach/Qspi. It combines MPI with the SPI and uses already the tmLQCD MPI-variables.
+I have a test code now, running on 32 nodes, which performs boundary exchange using the SPI, method DirectPut. It can be found in the github repository https://github.com/urbach/Qspi. It combines MPI with the SPI and uses already the tmLQCD MPI-variables. It is based on example code of IBM. How do we deal with the permissions and copyrights?
 
 The runjob command is as follows
 
@@ -10,9 +10,9 @@ The runjob command is as follows
 
 ## Current Questions
 
-* **which subgroup ID should one chose for the the BATs?** Currently it is 0, but in the so called SPI "docu" it written: "The MU SPI application should be coded to look for free base address table entries in all of the subgroups associated with the process."
+* **which subgroup ID should one chose for the the BATs?** Currently it is 0, but in the so called SPI "docu" (`/bgsys/drivers/ppcfloor/spi/doc/html/`) it is written: "The MU SPI application should be coded to look for free base address table entries in all of the subgroups associated with the process."
 
 * **how to properly run MPI and SPI together?** When I use `MPI_Init_thread(&argc, &argv, MPI_THREAD_MULTIPLE, &g_mpi_prov);` the SPI does not manage to get the resources needed, even though I use environment variables to reserve them, see above. Also with `--envs "PAMID_ASYNC_PROGRESS=1"` it doesn't change. Maybe `MPI_THREAD_MULTIPLE` is not needed? With `MPI_THREAD_SERIALIZED` it works fine.
 
-
+* **does this now overlap communication and computation?**
 
