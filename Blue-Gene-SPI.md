@@ -8,12 +8,12 @@ The runjob command is as follows
 
     runjob --ranks-per-node 1 --envs "MUSPI_NUMINJFIFOS=8" --envs "MUSPI_NUMRECFIFOS=8" --envs "MUSPI_NUMBATIDS=2" --np 32 --cwd ${WORK}/${NAME} --exe ${HOME}/bglhome/head/c99/Qspi/DirectPut
 
+I have now also included a little test of overlapping computation and communication, **and it seems to work very well**. Almost the whole communication can be hidden when there is enough to compute, see `DirectPut.c`. (One needs to comment in and out the loop `for(int m =...`)
+
 ## Current Questions
 
 * **which subgroup ID should one chose for the the BATs?** Currently it is 0, but in the so called SPI "docu" (`/bgsys/drivers/ppcfloor/spi/doc/html/`) it is written: "The MU SPI application should be coded to look for free base address table entries in all of the subgroups associated with the process."
 
 * **how to properly run MPI and SPI together?** When I use `MPI_Init_thread(&argc, &argv, MPI_THREAD_MULTIPLE, &g_mpi_prov);` the SPI does not manage to get the resources needed, even though I use environment variables to reserve them, see above. Also with `--envs "PAMID_ASYNC_PROGRESS=1"` it doesn't change. Maybe `MPI_THREAD_MULTIPLE` is not needed? With `MPI_THREAD_SERIALIZED` it works fine.
-
-* **does this now overlap communication and computation?**
 
 * **dynamic or static routing?**
