@@ -36,4 +36,16 @@ Using `MPI_Init` seems to be slightly faster compared to `MPI_Init_thread` in ge
 
 * **dynamic or static routing?** dynamic seems to be slightly faster in my test programme.
 
-* **whats the optimal package size**
+* **whats the optimal package size** the best is probably to use one package per direction
+
+* **persistent descriptors**: the inverter doesn't converge with SPI if the lines
+
+    muDescriptors[j].Message_Length = msize; 
+    muDescriptors[j].Pa_Payload    =  sendBufPAddr;
+    MUSPI_SetRecPutOffset (&muDescriptors[j], roffsets[j]);
+
+are re-set in every call of `Hopping_Matrix`. Currently I don't understand, why. A better understanding would be useful.
+
+* **should we do the send loop in SPI with 8 threads?**
+
+* **how to properly do it also for the 32 Bit version of halfspinor?**

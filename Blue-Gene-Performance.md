@@ -43,6 +43,9 @@ For global volume V = 64^3x128 on `bg_size=512,1024,2048` I obtain:
 **OpenMP on node, MPI between nodes, halfspinor, compare branch `NewHopping`**
 * V_L = 12x12x12x12; bg_size=512, 512 MPI; nocomm: 2142 Mflops; comm: 1576 Mflops [NewHopping]
 * V_L = 12x12x12x12; bg_size=512, 512 MPI; nocomm: 2250 Mflops; comm: 1645 Mflops 
+* V_L = 12x12x12x12; bg_size=32, 32 MPI; nocomm: 2213 Mflops; comm: 1741 Mflops [SPI, no interleaving]
+* V_L = 12x12x12x12; bg_size=32, 32 MPI; nocomm: 2148 Mflops; comm: **2093 Mflops** [NewHopping+SPI interleaving]
+
 
 Unfortunately, the code is not yet quite correct, i.e. solver doesn't converge at the moment in my current `NewHopping` branch. There are improvements possible, for instance doing only the projection in the first round (1 \pm \gamma_\mu) and all the gauge fields in the second round. That would give more time to overlap communication and computation.
 
