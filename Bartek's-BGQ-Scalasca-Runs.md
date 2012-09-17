@@ -68,7 +68,9 @@ For 32_64 the computational balanance between sw_all and cg_her becomes better, 
 
 Changing from the "tm_atomic" to "omp atomic" in the solution of the non-locality problem of trace_lambda_mul_add_assign results in a significant performance increase in sw_all. The total time spent for 512_4 goes down from 51 to 24%. Moving away from either "omp atomic" or "tm_atomic" reduces the impact of sw_all on total time to 19%. Although no loss of acceptance is observed, this could be down to the thermalisation and progress thereof. In the 64_24 version the effect is even more pronounced and time spent in sw_all is reduced to 8 and 5 percent respectively, much more in line with the very low number of total calls there.
 
-*update_gauge with OpenMP*
+**update_gauge with OpenMP**
+
+Having resolved the OpenMP problem in update_gauge this final roadblock has been removed. Running tmcloverdet on 32_64 and 512_4, the latter is still much faster, even though individual functions in 32_64 seem to be more efficient. For instance, cloverdet_acc takes 4.7% in the latter while it only takes 2.3% in the former. Because of the larger boundary size, a factor of 2 more time is spent in xchange_deri in update_momenta. Update_gauge suffers similarly and would benefit greatly from interleaving, the total time spent computing the updated gauge field is comparable in both cases at around 3% of total time. The clover functions are much more efficient in the 32_64 case by about a factor of 2, as is deriv_Sb. On the other hand, the main workhorses, Hopping_Matrix, clover_inv and clover_gamma5 are a factor of 2.5 slower in the 32_64 version and I don't understand why. In the 512_4 version the field exchange seems to be a major slowdown while in the parallel section of the hopping matrix takes a long time. Strangely there doesn't appear to be a parallel for loop here... something weird is going on!
 
 ## Conclusions
 
