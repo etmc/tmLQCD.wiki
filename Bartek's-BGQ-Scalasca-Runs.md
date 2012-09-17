@@ -76,9 +76,15 @@ The 32_64 version spends a large factor of time more in functions involving the 
 
 Although the hopping matrix itself is faster in 32_64, the surrounding functions from tm_operators take a factor of 4 more time. The volume loops are effectively more efficient (taking about half the time) but the barriers and thread management at the entrance of the parallel section really hit hard, being a factor of 4 slower at least. 
 
+The gauge derivative and update_gauge functions are much more efficient in 32_64 (by an order of magnitude!) while the det_derivative is marginally more efficient. The assign_mul_add... functions are more efficient by a factor of almost 2 in 512_4. This is again due to thread-management and barriers.
+
+The hopping matrix, as called from Qtm_pm_psi is more efficient in 32_64 by a factor of 1.8 or so. The reason for this is chiefly that calling xchange_halffield seems to waste a lot of time in the 512_4 case while it takes only a minimal fraction of total time spent in the function in the 32_64 case. The major time-eater here is the Waitall for some reason. (it takes a very short time in 32_64 while it takes almost three orders of magnitude more time in 512_4!)
+
 ## Conclusions
 
-It must be noted that all of the above is only valid without OpenMP in update_gauge. In principle the 32_64 version of everything should be faster, but there is substantial thread-idling from update_gauge. In the case of tmcloverdet this accounts for 35% of total time!
+For functions which exit quickly, node-local OpenMP is slightly less efficient than the 512_4 hybrid approach, with barriers and thread management being much less efficient (by huge factors). For larger, more complex chunks of code, OpenMP becomes much more efficient than the hybrid approach, sometimes by as much as a factor of 10, mainly due to large MPI_Waitall overheads. On the other hand, the OpenMP overhead in the hybrid approach is much lower (by a similar factor)!
+
+There seems to be a very careful balance between the cost of MPI and the cost of OpenMP which hit at opposite ends of the parallelization spectrum, suggesting that there should be an optimal middle ground where total performance is maximized.
 
 ## Building and running with scalasca on BG/Q
 To compile an instrumented executable:
