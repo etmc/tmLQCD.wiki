@@ -80,7 +80,7 @@ Changing from the "tm_atomic" to "omp atomic" in the solution of the non-localit
 
 **update_gauge threaded, 32_64, 512_4**
 
-The main finding is that many of the functions like sw_term, sw_invert etc. work really well and the parallelization gives the same performance with 512_4 and 32_64. However, the functions called from Qsw_pm_psi seem to be a factor of 2 slower with 32_64 for some reason, despite the fact that the 32_64 hopping matrix is faster when used in the benchmark application.
+The main finding is that many of the functions like sw_term, sw_invert etc. work really well and the parallelization gives the same performance with 512_4 and 32_64. However, the functions called from Qsw_pm_psi seem to be a factor of 2 slower with 32_64 for some reason, despite the fact that the 32_64 hopping matrix is faster when used in the benchmark application. It is again clear that there is a balance between MPI and OMP overhead which is difficult to understand with just scalasca.
 
 ## Conclusions
 
