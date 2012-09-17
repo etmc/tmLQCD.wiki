@@ -82,6 +82,12 @@ Changing from the "tm_atomic" to "omp atomic" in the solution of the non-localit
 
 The main finding is that many of the functions like sw_term, sw_invert etc. work really well and the parallelization gives the same performance with 512_4 and 32_64. However, the functions called from Qsw_pm_psi seem to be a factor of 2 slower with 32_64 for some reason, despite the fact that the 32_64 hopping matrix is faster when used in the benchmark application. It is again clear that there is a balance between MPI and OMP overhead which is difficult to understand with just scalasca.
 
+There is a further worrying observation in that the linear algebra functions, assign_mul_add_r and others, take a factor of 5 more time with 32_64 for some reason. From the scalasca data it seems like the loop body is very lean and the thread management overhead is the culprit for the bad scaling. The relevant initial parallel sections and barriers taking anywhere from 2 to 10 times longer to proceed.
+
+The same is true for the hopping matrix itself, clover_inv and clover_gamma5. This becomes clear when attempting guided scheduling there. Suddenly the loop is fat and the barrier is very lean. Again, there is probably an optimal point which can be investigated by using guided scheduling with varying minimum chunk sizes.
+
+
+
 ## Conclusions
 
 For functions which exit quickly, node-local OpenMP is slightly less efficient than the 512_4 hybrid approach, with barriers and thread management being much less efficient (by huge factors). For larger, more complex chunks of code, OpenMP becomes much more efficient than the hybrid approach, sometimes by as much as a factor of 10, mainly due to large MPI_Waitall overheads. On the other hand, the OpenMP overhead in the hybrid approach is much lower (by a similar factor)!
