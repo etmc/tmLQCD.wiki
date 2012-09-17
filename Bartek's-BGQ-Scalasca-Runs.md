@@ -45,7 +45,17 @@ After a great number of tests it seems that between 32_64 and 512_4, 512_4 is th
 
 This scalasca run with all the important functions OpenMP-parallelized except for update_gauge shows that in this configuration thread-management seems to be a non-issue. Thread-idling occurs only during MPI waits and in the non-parallelized update_gauge, adding up to only 10 percent of the total time. Thread management and MPI management account for about only 5% of the total time each! (By contrast with 64 threads, thread management takes up close to 40% of our total time, leading to severe thread idling!)
 
-We are very close to being as good as we can be given the constraints of our software.
+**update_gauge with OpenMP HMC3, 32_64/512_4**
+
+Having resolved the OpenMP problem in update_gauge this final roadblock has been removed. Running tmcloverdet on 32_64 and 512_4, the total runtime of the 32_64 run is two thirds of the 512_4 run. Having turned off LEMON, both runs spent 20 seconds writing the gauge field at the end (no checkpoints were written). Right from the start it seems though that the 32_64 version has trouble with the solver, bicg taking up a factor of 5 more time in det_acc and others. Part of the imbalance arises from the lack of OpenMP in the BGQ versions of scalar_prod and co. Mainly however it seems to be that the functions called with the hopping matrix are less efficient in 32_64. For some reason the for loops in the hopping matrix have not been intrumented by scalasca and no detailed analysis is possible yet. This is due to our including of the hopping body.
+
+Having copied the contents of halfspinor_body into Hopping_Matrix.c, I can now get a detailed look at what happens inside the hopping matrix. In the 512_4 version the for loops take longer but the barrier is much less expensive. On the other hand however, there seems to be a huge load on the MPI subsystem, with 16 threads calling MPI functions the communication block takes a factor of 50 (!!) longer to complete. This could be alleviated by using one of the ASYNC and MULTIPLE environment variables...
+
+The 32_64 version spends a large factor of time more in functions involving the random number generator because there is no OpenMP there. Moving on, it seems that calling Qtm_plus_psi is a factor of 2 less efficient in 32_64 despite the good benchmark result. Although the hopping matrix itself is faster in 32_64, the surrounding functions from tm_operators take a factor of 4 more time. The volume loops are effectively more efficient (taking about half the time) but the barriers and thread management at the entrance of the parallel section really hit hard, being a factor of 4 slower at least. 
+
+The gauge derivative and update_gauge functions are much more efficient in 32_64 (by an order of magnitude!) while the det_derivative is only marginally more efficient. The assign_mul_add... functions are more efficient by a factor of almost 2 in 512_4. This is again due to thread-management and barriers. Perhaps different scheduling could help here!
+
+The hopping matrix, as called from Qtm_pm_psi is more efficient in 32_64 by a factor of 1.8 or so. The reason for this is chiefly that calling xchange_halffield seems to waste a lot of time in the 512_4 case while it takes only a minimal fraction of total time spent in the function in the 32_64 case. The major time-eater here is the Waitall for some reason. (it takes a very short time in 32_64 while it takes almost three orders of magnitude more time in 512_4!)
 
 ### benchmark, 512_4 / 32_64
 
@@ -67,18 +77,6 @@ For 32_64 the computational balanance between sw_all and cg_her becomes better, 
 **tm_atomic -> omp atomic in trace_lambda_mul_add_assign**
 
 Changing from the "tm_atomic" to "omp atomic" in the solution of the non-locality problem of trace_lambda_mul_add_assign results in a significant performance increase in sw_all. The total time spent for 512_4 goes down from 51 to 24%. Moving away from either "omp atomic" or "tm_atomic" reduces the impact of sw_all on total time to 19%. Although no loss of acceptance is observed, this could be down to the thermalisation and progress thereof. In the 64_24 version the effect is even more pronounced and time spent in sw_all is reduced to 8 and 5 percent respectively, much more in line with the very low number of total calls there.
-
-**update_gauge with OpenMP**
-
-Having resolved the OpenMP problem in update_gauge this final roadblock has been removed. Running tmcloverdet on 32_64 and 512_4, the total runtime of the 32_64 run is two thirds of the 512_4 run. Having turned off LEMON, both runs spent 20 seconds writing the gauge field at the end (no checkpoints were written). Right from the start it seems though that the 32_64 version has trouble with the solver, bicg taking up a factor of 5 more time in det_acc and others. Part of the imbalance arises from the lack of OpenMP in the BGQ versions of scalar_prod and co. Mainly however it seems to be that the functions called with the hopping matrix are less efficient in 32_64. For some reason the for loops in the hopping matrix have not been intrumented by scalasca and no detailed analysis is possible yet. This is due to our including of the hopping body.
-
-Having copied the contents of halfspinor_body into Hopping_Matrix.c, I can now get a detailed look at what happens inside the hopping matrix. In the 512_4 version the for loops take longer but the barrier is much less expensive. On the other hand however, there seems to be a huge load on the MPI subsystem, with 16 threads calling MPI functions the communication block takes a factor of 50 (!!) longer to complete. This could be alleviated by using one of the ASYNC and MULTIPLE environment variables...
-
-The 32_64 version spends a large factor of time more in functions involving the random number generator because there is no OpenMP there. Moving on, it seems that calling Qtm_plus_psi is a factor of 2 less efficient in 32_64 despite the good benchmark result. Although the hopping matrix itself is faster in 32_64, the surrounding functions from tm_operators take a factor of 4 more time. The volume loops are effectively more efficient (taking about half the time) but the barriers and thread management at the entrance of the parallel section really hit hard, being a factor of 4 slower at least. 
-
-The gauge derivative and update_gauge functions are much more efficient in 32_64 (by an order of magnitude!) while the det_derivative is only marginally more efficient. The assign_mul_add... functions are more efficient by a factor of almost 2 in 512_4. This is again due to thread-management and barriers. Perhaps different scheduling could help here!
-
-The hopping matrix, as called from Qtm_pm_psi is more efficient in 32_64 by a factor of 1.8 or so. The reason for this is chiefly that calling xchange_halffield seems to waste a lot of time in the 512_4 case while it takes only a minimal fraction of total time spent in the function in the 32_64 case. The major time-eater here is the Waitall for some reason. (it takes a very short time in 32_64 while it takes almost three orders of magnitude more time in 512_4!)
 
 ## Conclusions
 
