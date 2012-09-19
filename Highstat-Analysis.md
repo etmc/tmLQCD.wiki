@@ -64,35 +64,37 @@
 </tr>
 </table>
 
-### Statistics
+### Plaquette Expectation Value
 
 <table>
 <tr>
 <td>hmc0</td>
-<td></td>
+<td>All points except the new MPI run are compatible. It is many sigmas too high. The starting history for the MPI run is much noisier than the others.</td>
 </tr>
 <tr>
 <td>hmc1</td>
-<td></td>
+<td>All serial and openmp points are fully compatible. The 5.1.6_mpi and hybrid run are one sigma too high while the MPI run is many sigmas too high.</td>
 </tr>
 <tr>
 <td>hmc2 (incomplete)</td>
-<td></td>
+<td>All points look compatible.</td>
 </tr>
 <tr>
 <td>hmc3 (incomplete)</td>
-<td></td>
+<td>The MPI run expectation value is about 50 sigma from the reference value!</td>
 </tr>
 <tr>
 <td>hmc_cloverdet</td>
-<td></td>
+<td>Given the coarseness of the reference result all runs are compatible but the hybrid and MPI run are slightly higher than the other two.</td>
 </tr>
 <tr>
 <td>hmc_tmcloverdet</td>
-<td></td>
+<td>The MPI run is about 4 sigma above the reference result. The other runs are in principle compatible but the errors overlap only on the edge. </td>
 </tr>
 <tr>
 <td>hmc_tmcloverdetratio</td>
-<td></td>
+<td>The MPI run is far too high again. The hybrid run is a little high.</td>
 </tr>
 </table>
+
+One feature shared by all suspicious points is that the median lies far above the mean. (several error bars worth)
