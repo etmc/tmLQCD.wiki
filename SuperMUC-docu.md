@@ -39,6 +39,12 @@ Here is an example for loadleveler job file
     export MP_TASK_AFFINITY=core:$OMP_NUM_THREADS
     mpiexec -n 128 ./benchmark
 
+# Theoretical expectations
+
+It is expected that pure MPI will perform best on this machine but it is worth trying a 2x8 hybrid approach with 2 processes per node and 8 threads per process. (as each node has two processors with 8 cores each)
+
+From the Zeuthen cluster - which has older CPUs clocked at similar clockrates - it is expected that this machine should provide a performance of around 3.5 GFlops per core with communication and around 5 GFlops per core without. It is also expected that the halfspinor version of the code will underperform "node-locally" but overperform with many MPI processes and non-node-local communication. In a pure MPI approach the halfspinor version should be faster always.
+
 # Performance Measures
 
 The performance I got from a `benchmark` run with 128 task with 2 threads each is with a 24^3x48 lattice is (local lattice size is 24x6x6x6)
