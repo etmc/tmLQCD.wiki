@@ -105,4 +105,6 @@ With the few bugfixes since the last version the code now performs as expected. 
 
 The clover runs look good except tmcloverdetratio in which the mpi run is still a bit high.
 
+The acceptance rates are now all compatible, as are the autocorrelation times. OpenMP is always a little shorter while MPI and hybrid are always a little longer.
+
 Another run with a very different seed will clear this up.
