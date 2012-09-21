@@ -98,3 +98,11 @@
 </table>
 
 One feature shared by all suspicious points is that the median lies far above the mean. (several error bars worth)
+
+## more_openmp 2 - 0c96bb4c174aabeac18f7684f13d6ddf1a74a38b
+
+With the few bugfixes since the last version the code now performs as expected. There is some variation between the different runs but in general it is within errors. For hmc3, the expectation values are above the reference result by one and a half sigma except for the new pure mpi run, which is two and a half sigma away! (perhaps a bug in the functions relating to rectangle gauge terms?)
+
+The clover runs look good except tmcloverdetratio in which the mpi run is still a bit high.
+
+Another run with a very different seed will clear this up.
