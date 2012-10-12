@@ -90,6 +90,14 @@ It was only a first shot, so I should also try alignment=32|64. Maybe also the o
 
 Also you might have much better luck with 2 tasks per node and 8 or even 16 threads per task. (since the nodes have - AFAIK - 2 sockets and each CPU has 8 cores with dual SMT)
 
+Another comment: thread affinity (binding of threads to physical CPUs is important for systems with more than one socket. For ICC this is configured with 
+
+```
+export KMP_AFFINITY=compact,0
+```
+
+is a binding where all threads launched by a process are bound to the CPU of the process (AFAIK). If this is not set by default, OpenMP will be up to a factor of 2 slower than it can be!
+
 ### Performance - Krzysztof
 
 ../../tmLQCD/configure --prefix=/home/hpc/pr63po/lu64qov2/build/hmc_supermuc_mpi/ --enable-mpi --with-mpidimension=4 --enable-gaugecopy --enable-halfspinor --with-alignment=32 --disable-sse2 --enable-sse3 --with-limedir=/home/hlrb2/pr63po/lu64qov2/build/lime_supermuc/install CC=mpicc CFLAGS="-O3 -axAVX" --with-lapack="$MKL_LIB" F77=ifort
