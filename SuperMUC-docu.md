@@ -79,6 +79,13 @@ Using `halfspinor` gives again better performance
 
 Don't know what this is in % of peak performance right now.
 
+Newer performance data (7.12.2012) with halfspinor, `OMP_NUM_THREADS=2`:
+
+* 2274 Mflops per core with communication
+* 3547 Mflops per core without communication
+
+I tested `-avSSE4.2`, which makes the code slower. I also tested different affinity options, but `MP_TASK_AFFINITY=core:$OMP_NUM_THREADS` appears to be by far the fastest. Performance drops to 30 Mflops otherwise. Also using `gcc` instead of `icc` currently leads to 12 Mflops per core...
+
 ### Comments
 The E5-2680 is a 2 hardware SMT per core design so this is not surprising.
 
