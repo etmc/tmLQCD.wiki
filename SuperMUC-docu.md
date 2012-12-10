@@ -149,8 +149,10 @@ so, there is large potential, if we get the MPI lib to do a proper non-blocking 
 
 Using 1 MPI process per node, i.e. `OMP_NUM_THREADS=16`, 16 nodes, 1 task per node for 24^3x48
 
-* 18685 Mflops per MPI task, 1167 Mflops per thread (w/  comm)
-* 23697 Mflops per MPI task, 1481 Mflops per thread (w/o comm)
+* 24084 Mflops per MPI task, 1505 Mflops per thread (w/  comm)
+* 33256 Mflops per MPI task, 2078 Mflops per thread (w/o comm)
+
+so slightly slower...
 
 ### Comments
 The E5-2680 is a 2 hardware SMT per core design so this is not surprising.
