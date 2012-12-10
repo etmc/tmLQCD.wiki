@@ -130,22 +130,27 @@ Newer performance data (7.12.2012) with halfspinor, `OMP_NUM_THREADS=2`, 24^3x48
 
 I tested `-avSSE4.2`, which makes the code slower. I also tested different affinity options, but `MP_TASK_AFFINITY=core:$OMP_NUM_THREADS` appears to be by far the fastest. Performance drops to 30 Mflops otherwise. Also using `gcc` instead of `icc` currently leads to 12 Mflops per core...
 
-even newer (10.12.2012) with halfspinor, `OMP_NUM_THREADS=8, 24^3x48, 16 nodes, 2 tasks per node with Intel MPI library
+Even newer (10.12.2012) with halfspinor, `OMP_NUM_THREADS=8, 24^3x48, 16 nodes, 2 tasks per node with Intel MPI library (local volume 12^4, 32 MPI processes)
 
-* 10994 Mflops per MPI task, 2748 Mflops per core (w/  comm)
-* 13910 Mflops per MPI task, 3477 Mflops per core (w/o comm)
+* 16245 Mflops per MPI task, 2030 Mflops per thread (w/  comm)
+* 27581 Mflops per MPI task, 3447 Mflops per thread (w/o comm)
 
-and with halfspinor, `OMP_NUM_THREADS=8, 16^3x32, 16 nodes, 2 tasks per node with Intel MPI library
+and with halfspinor, `OMP_NUM_THREADS=8, 16^3x32, 16 nodes, 2 tasks per node with Intel MPI library (local volume 8^4, 32 MPI processes)
 
-* 16633 Mflops per MPI task, 4158 Mflops per core (w/  comm)
-* 36009 Mflops per MPI task, 9002 Mflops per core (w/o comm)
+* 13413 Mflops per MPI task, 1676 Mflops per thread (w/  comm)
+* 31101 Mflops per MPI task, 3887 Mflops per thread (w/o comm)
 
-Interleaving communication and computation should help a lot, however it seems to be not working, for the same parameteres as before, but with interleaving I get
+Interleaving communication and computation should help a lot, however it seems to be not working well, for the same parameteres as before (24^3x48) , but with interleaving I get
 
-* 15371 Mflops per MPI task, 3843 Mflops per core (w/  comm)
-* 28507 Mflops per MPI task, 7126 Mflops per core (w/o comm)
+* 13866 Mflops per MPI task, 1733 Mflops per threads (w/  comm)
+* 24206 Mflops per MPI task, 3025 Mflops per threads (w/o comm)
 
 so, there is large potential, if we get the MPI lib to do a proper non-blocking send/recv.
+
+Using 1 MPI process per node, i.e. `OMP_NUM_THREADS=16`, 16 nodes, 1 task per node for 24^3x48
+
+* 18685 Mflops per MPI task, 1167 Mflops per thread (w/  comm)
+* 23697 Mflops per MPI task, 1481 Mflops per thread (w/o comm)
 
 ### Comments
 The E5-2680 is a 2 hardware SMT per core design so this is not surprising.
