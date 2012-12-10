@@ -80,7 +80,7 @@ for Intel MPI library use (**note the different number of tasks per node and hen
     export I_MPI_FALLBACK=0
     export I_MPI_JOB_FAST_STARTUP=enable
     
-    mpiexec -n 16 /home/hpc/pr86ve/pr3da094/head/testrun/benchmark
+    mpiexec -n 32 /home/hpc/pr86ve/pr3da094/head/testrun/benchmark
 
 
 # Theoretical expectations
