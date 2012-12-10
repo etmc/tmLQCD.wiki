@@ -4,13 +4,18 @@ As far as I understand, thin nodes are running the Sandy Bridge-EP Intel Xeon E5
 
 # Configuring the tmLQCD code
 
-I configured the latest `bgq_omp` branch of my tmLQCD fork with the following options, after `module load mkl`, for a mixed MPI + openMP executable:
+I configured the latest `bgq_omp` branch of my tmLQCD fork with the following options, after `module load mkl`, for a mixed MPI + openMP executable. I obtain best results when using the intel mpi library
+
+    module unload mpi.ibm
+    module load mpi.intel/4.0
+
+and then configure with
 
     configure --enable-mpi --with-mpidimension=4 --with-limedir="$HOME/cu/head/lime-1.3.2/" --disable-sse2  --with-alignment=32  --disable-sse3 --with-lapack="$MKL_LIB" --disable-halfspinor --disable-shmem CC=mpicc CFLAGS="-O3 -xAVX -openmp" F77="ifort"
 
 # Sample Jobfile
 
-Here is an example for loadleveler job file
+Here is an example for loadleveler job file with IBM MPI 
 
     #!/bin/bash
     #
@@ -38,6 +43,45 @@ Here is an example for loadleveler job file
     # Pinning
     export MP_TASK_AFFINITY=core:$OMP_NUM_THREADS
     mpiexec -n 128 ./benchmark
+
+for Intel MPI library use (**note the different number of tasks per node and hence the different number of OMP threads!**)
+
+    #!/bin/bash
+    #@ job_type=MPICH
+    #@ network.MPI=sn_all,not_shared,us
+    #@ class = large
+    #@ job_name=mytest
+    #@ output =     $(job_name).$(jobid).out
+    #@ error =      $(job_name).$(jobid).err
+    #@ node_topology = island
+    #@ wall_clock_limit = 0:15:00
+    #@ node=16
+    #@ tasks_per_node=2
+    #@ initialdir = $(HOME)/head/testrun/
+    #@ notification=always
+    #@ notify_user=me@whereever.com
+    #@ queue
+    . /etc/profile
+    . /etc/profile.d/modules.sh
+    module load prace
+    module load mkl
+    module unload mpi.ibm
+    module load mpi.intel/4.0
+    
+    ### OpenMP variables
+    export OMP_NUM_THREADS=8
+    export OMP_DYNAMIC=FALSE
+    export SPINLOOPTIME=5000
+    export YIELDLOOPTIME=5000
+    export OMP_SCHEDULE=STATIC
+    
+    ## Intel MPI variables
+    export I_MPI_FABRICS=shm:ofa
+    export I_MPI_FALLBACK=0
+    export I_MPI_JOB_FAST_STARTUP=enable
+    
+    mpiexec -n 16 /home/hpc/pr86ve/pr3da094/head/testrun/benchmark
+
 
 # Theoretical expectations
 
@@ -79,12 +123,29 @@ Using `halfspinor` gives again better performance
 
 Don't know what this is in % of peak performance right now.
 
-Newer performance data (7.12.2012) with halfspinor, `OMP_NUM_THREADS=2`:
+Newer performance data (7.12.2012) with halfspinor, `OMP_NUM_THREADS=2`, 24^3x48, 256 tasks on 16 nodes:
 
 * 2274 Mflops per core with communication
 * 3547 Mflops per core without communication
 
 I tested `-avSSE4.2`, which makes the code slower. I also tested different affinity options, but `MP_TASK_AFFINITY=core:$OMP_NUM_THREADS` appears to be by far the fastest. Performance drops to 30 Mflops otherwise. Also using `gcc` instead of `icc` currently leads to 12 Mflops per core...
+
+even newer (10.12.2012) with halfspinor, `OMP_NUM_THREADS=8, 24^3x48, 16 nodes, 2 tasks per node with Intel MPI library
+
+* 10994 Mflops per MPI task, 2748 Mflops per core (w/  comm)
+* 13910 Mflops per MPI task, 3477 Mflops per core (w/o comm)
+
+and with halfspinor, `OMP_NUM_THREADS=8, 16^3x32, 16 nodes, 2 tasks per node with Intel MPI library
+
+* 16633 Mflops per MPI task, 4158 Mflops per core (w/  comm)
+* 36009 Mflops per MPI task, 9002 Mflops per core (w/o comm)
+
+Interleaving communication and computation should help a lot, however it seems to be not working, for the same parameteres as before, but with interleaving I get
+
+* 15371 Mflops per MPI task, 3843 Mflops per core (w/  comm)
+* 28507 Mflops per MPI task, 7126 Mflops per core (w/o comm)
+
+so, there is large potential, if we get the MPI lib to do a proper non-blocking send/recv.
 
 ### Comments
 The E5-2680 is a 2 hardware SMT per core design so this is not surprising.
