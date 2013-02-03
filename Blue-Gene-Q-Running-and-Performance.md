@@ -1,4 +1,4 @@
-**Running on BG/Q**
+## Running on BG/Q
 
 I obtain best performance when using SPI plus overlapping communication and computation. Please make sure you use
 
@@ -8,7 +8,7 @@ to have enough resources for SPI and MPI together. Moreover, use `OMP_NUM_THREAD
 
 I see a strong dependence on the mapping option. It works best if I chose `--mapping EABCDT`. This is for FERMI and might be different on another machine.
 
-**Latest Results for tmLQCD BG/Q performance**
+## Latest Results for tmLQCD BG/Q performance
 
 The latest performance numbers are summarised in the following plot:
 
