@@ -14,7 +14,8 @@ The latest performance numbers are summarised in the following plot:
 
 [performance](http://www.itkp.uni-bonn.de/~urbach/qpxspimap.pdf)
 
-The performance is shown as a function of the local lattice extend, which is identical in all directions. * **plain C** is the original C version of the code
+The performance is shown as a function of the local lattice extend, which is identical in all directions.
+* **plain C** is the original C version of the code
 * **QPX** is the QPX version with communication switched off
 * **QPX+MPI** is the QPX version with MPI communication
 * **QPX+SPI** is the QPX version with SPI communication
