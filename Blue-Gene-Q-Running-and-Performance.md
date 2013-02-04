@@ -6,7 +6,7 @@ I obtain best performance when using SPI plus overlapping communication and comp
 
 to have enough resources for SPI and MPI together. Moreover, use `OMP_NUM_THREADS=64`.
 
-I see a strong dependence on the mapping option. It works best if I chose `--mapping EABCDT`. This is for FERMI and might be different on another machine.
+I see a strong dependence on the mapping option. For a 512 node partition with a 48^3x96 global volume it works best if I chose `--mapping EABCDT`, because that is 2x4x4x4x4=8x4x4x4. For anything larger than 512 nodes we have to work on a way to guarantee optimal mapping, because its no longer unique.
 
 ## Latest Results for tmLQCD BG/Q performance
 
