@@ -34,7 +34,9 @@ when I use openMP for the computation loop with 64 threads, I get **109176 cycle
 * **how to properly run MPI and SPI together?** When I use `MPI_Init_thread(&argc, &argv, MPI_THREAD_MULTIPLE, &g_mpi_prov);` the SPI does not manage to get the resources needed, even though I use environment variables to reserve them, see above. Also with `--envs "PAMID_ASYNC_PROGRESS=1"` it doesn't change. Maybe `MPI_THREAD_MULTIPLE` is not needed? With `MPI_THREAD_SERIALIZED` it works fine.
 Using `MPI_Init` seems to be slightly faster compared to `MPI_Init_thread` in general.
 
-* **dynamic or static routing?** dynamic seems to be slightly faster in my test programme.
+    * `MPI_Init_thread` will always be a bit slower because the MPI implementation provides "per-object" locks (ie, locks for the MPI structure for each thread). For `MPI_THREAD_SERIALIZED`, this is often only true in theory and the implementation is essentially equivalent to `MPI_THREAD_MASTER` or even the implementation without threading. `MPI_THREAD_MULTIPLE` is needed only when interleaving communication and computation with MPI (because it requires `PAMID_ASYNC_PROGRESS=1`, which requires `MPI_THREAD_MULTIPLE`). I'm currently looking into how this can be achieved in practice to compare to the performance with SPI. If the overhead is small, this can be used for general interleaving for any geometry, saving us the headache of generalizing SPI.
+
+ *dynamic or static routing?** dynamic seems to be slightly faster in my test programme.
 
 * **whats the optimal package size** the best is probably to use one package per direction
 
