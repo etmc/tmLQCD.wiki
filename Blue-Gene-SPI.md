@@ -36,7 +36,11 @@ Using `MPI_Init` seems to be slightly faster compared to `MPI_Init_thread` in ge
 
     * `MPI_Init_thread` will always be a bit slower because the MPI implementation provides "per-object" locks (ie, locks for the MPI structure for each thread). For `MPI_THREAD_SERIALIZED`, this is often only true in theory and the implementation is essentially equivalent to `MPI_THREAD_MASTER` or even the implementation without threading. `MPI_THREAD_MULTIPLE` is needed only when interleaving communication and computation with MPI (because it requires `PAMID_ASYNC_PROGRESS=1`, which requires `MPI_THREAD_MULTIPLE`). I'm currently looking into how this can be achieved in practice to compare to the performance with SPI. If the overhead is small, this can be used for general interleaving for any geometry, saving us the headache of generalizing SPI.
 
-    * we could consider to use `MPI_Put` from the MPI-II standard!?
+        * I've looked into this more and I've come to the conclusion that our MPI implementation is doing comm/comp overlap but the overhead is very large. I'm guessing this is because MPI seems to require quite a lot of beef from the CPU and multiple MPI threads get prioritized over work threads in order to do comms, thereby reducing overall performance. All these tests were with MPI_THREAD_SERIALIZED. What I said above is not necessarily true (about PAMID_ASYNC_PROGRESS, but I'm not sure I fully understand...)
+
+    * we could consider to use `MPI_Put` from the MPI-II standard!? 
+        
+        * No, this doesn't seem to work as required because of the way it's structured.
 
  *dynamic or static routing?** dynamic seems to be slightly faster in my test programme.
 
