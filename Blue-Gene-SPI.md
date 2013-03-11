@@ -40,7 +40,7 @@ Using `MPI_Init` seems to be slightly faster compared to `MPI_Init_thread` in ge
 
     * we could consider to use `MPI_Put` from the MPI-II standard!? 
         
-        * No, this doesn't seem to work as required because of the way it's structured.
+        * No, this doesn't seem to work as required because of the way it's structured. Also in Lugano some people working on other codes reported that MPI_Put is really slow. Maybe not worth trying?
 
  *dynamic or static routing?** dynamic seems to be slightly faster in my test programme.
 
