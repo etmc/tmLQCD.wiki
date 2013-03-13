@@ -1,8 +1,8 @@
-This page is meant as a record of a few measurements I've been conducting using scalasca on 512 nodes of BG/Q. The measurements refer to 5 volume source inversions on a 48^3x96 configuration.
+This page is meant as a record of a few measurements I've been conducting using scalasca on 512 nodes of BG/Q. The measurements refer to 5 volume source inversions on a 48^3x96 configuration. This is for a very heavy quark mass, however, as the CG reaches a residue of O(1e-19) in 808 iterations.
 
 ### Scalasca measurements
 
-Ignoring I/O and source preparation (which amount to more than 25% of total time!), we normalize total time spent to 74.33%, the proportion of time spent in cg_her.
+Ignoring I/O and source preparation (which amount to more than 25% of total time! 12% is spent writing propagators!), we normalize total time spent to 74.33%, the proportion of time spent in cg_her.
 Of these 56% is spent applying Qtm_pm_psi with the usual overheads of the hopping matrix.
 The remaining 44% are spent doing linear algebra.
 
