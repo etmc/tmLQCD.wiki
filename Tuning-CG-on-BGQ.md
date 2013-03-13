@@ -2,7 +2,7 @@ This page is meant as a record of a few measurements I've been conducting using 
 
 ### Scalasca measurements
 
-Ignoring I/O, we normalize total time spent to 74.33%, the proportion of time spent in cg_her.
+Ignoring I/O and source preparation (which amount to more than 25% of total time!), we normalize total time spent to 74.33%, the proportion of time spent in cg_her.
 Of these 56% is spent applying Qtm_pm_psi with the usual overheads of the hopping matrix.
 The remaining 44% are spent doing linear algebra.
 
