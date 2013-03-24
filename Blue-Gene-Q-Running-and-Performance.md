@@ -16,7 +16,7 @@ There is an evironment variable called `LOADL_BG_SHAPE` which gives the dimensio
 
 It seems that from a midplane on (512 nodes), `LOADL_BG_SHAPE` gives the topology of midplanes, so for instance for a 1024 node partition something like `1x2x1x1`, which would translate into `4x8x4x4x2` in the `AxBxCxDxE` format. Here is an example bash script to set the mapping corresponding to the value of `LOADL_BG_SHAPE` for a 1024 node partition and a 48 cube times 96 lattice with MPI mapping `16x4x4x4`:
 
-    echo loads shape is $LOADL_BG_SHAPE
+    echo loadl shape is $LOADL_BG_SHAPE
     export MP=EABCDT
     case ${LOADL_BG_SHAPE} in
       2x1x1x1 )
