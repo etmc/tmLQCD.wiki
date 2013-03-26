@@ -56,14 +56,14 @@ Interestingly, at least with the clover term, the solver scales above ideally wh
 
 ***midplane***
 ```
-# CG: iter: 534 eps_sq: 1.0000e-22 t/s: 3.2464e+00
-# CG: flopcount (for e/o tmWilson only): t/s: 3.2464e+00 mflops_local: 11276.7 mflops: 5773675.5
-# Time for cloverdetratio1 monomial heatbath: 3.645461e+00 s
+CG: iter: 534 eps_sq: 1.0000e-22 t/s: 3.2464e+00
+CG: flopcount (for e/o tmWilson only): t/s: 3.2464e+00 mflops_local: 11276.7 mflops: 5773675.5
+Time for cloverdetratio1 monomial heatbath: 3.645461e+00 s
 ```
 
 ***rack***
 ```
-# CG: iter: 534 eps_sq: 1.0000e-22 t/s: 1.3440e+00
-# CG: flopcount (for e/o tmWilson only): t/s: 1.3440e+00 mflops_local: 13619.4 mflops: 13946272.4
-# Time for cloverdetratio1 monomial heatbath: 1.544599e+00 s
+CG: iter: 534 eps_sq: 1.0000e-22 t/s: 1.3440e+00
+CG: flopcount (for e/o tmWilson only): t/s: 1.3440e+00 mflops_local: 13619.4 mflops: 13946272.4
+Time for cloverdetratio1 monomial heatbath: 1.544599e+00 s
 ```
