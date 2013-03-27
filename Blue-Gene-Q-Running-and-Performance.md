@@ -52,7 +52,7 @@ Best performance is with 12^4 local lattice 24% of peak. All performance numbers
 
 ## Scaling in the solver
 
-Interestingly, at least with the clover term, the solver scales above ideally when going from one midplane to one rack (the numbers are spurious because they don't include the computation of the clover term):
+Interestingly, at least with the clover term, the solver scales above ideally when going from one midplane to one rack (the numbers are spurious because they don't include the computation of the clover term [i.e. the real performance is higher]):
 
 ***midplane***
 ```
