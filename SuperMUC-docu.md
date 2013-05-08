@@ -123,6 +123,11 @@ Using `halfspinor` gives again better performance
 
 Don't know what this is in % of peak performance right now.
 
+Addendum (2013/05/08) halfspinor, pure MPI, 24^3x48, 512 tasks on 32 nodes:
+
+ * 2398 Mflop/s per core w/comm
+ * 3831 Mflop/s per core w/o comm
+
 Newer performance data (7.12.2012) with halfspinor, `OMP_NUM_THREADS=2`, 24^3x48, 256 tasks on 16 nodes:
 
 * 2274 Mflops per core with communication
