@@ -89,7 +89,7 @@ It is expected that pure MPI will perform best on this machine but it is worth t
 
 From the Zeuthen cluster - which has older CPUs clocked at similar clockrates - it is expected that this machine should provide a performance of around 3.5 GFlops per core with communication and around 5 GFlops per core without. It is also expected that the halfspinor version of the code will underperform "node-locally" but overperform with many MPI processes and non-node-local communication. In a pure MPI approach the halfspinor version should be faster always. (values for problems fitting into the cache)
 
-These CPUs have a large cache of 20MB so a node-local volume of up to 24x12^3 should not be a problem at all, giving OpenMP a lot of time to manage threads as the loops are quite large in such a configuration.
+These CPUs have a large cache of 20MB so a node-local volume of up to 12^4 should not be a problem at all, giving OpenMP a lot of time to manage threads as the loops are quite large in such a configuration.
 
 # Performance Measures
 
