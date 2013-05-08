@@ -111,6 +111,8 @@ with 256 tasks
 
 with 256 tasks and 4 threads each gives 15 Mflops only, so better use 2 threads per core. 
 
+ * I have a feeling that hyperthreading is disabled with a bios switch. On hyperthreadig machines I always see a ~10% gain from thread oversubscription so that's a bit of a shame. Also, interleaving should work much better with more threads. -Bartek (2013/05/08)
+
 Using `--with-alignment=32 -axAVX` performance is better (on 256 tasks again):
 
 * 1455 Mflops Mflops per core with communication
@@ -123,7 +125,7 @@ Using `halfspinor` gives again better performance
 
 Don't know what this is in % of peak performance right now.
 
-Addendum (2013/05/08) halfspinor, pure MPI, 24^3x48, 512 tasks on 32 nodes:
+Addendum (2013/05/08) halfspinor, pure MPI, 24^3x48, 512 tasks on 32 nodes, IBM MPI:
 
  * 2398 Mflop/s per core w/comm
  * 3831 Mflop/s per core w/o comm
@@ -158,6 +160,11 @@ Using 1 MPI process per node, i.e. `OMP_NUM_THREADS=16`, 16 nodes, 1 task per no
 * 33256 Mflops per MPI task, 2078 Mflops per thread (w/o comm)
 
 so slightly slower...
+
+Addendum (2013/05/08), 8 threads per task, 2 tasks per node, MPI_thread_overlap branch (based on InterleavedNDTwistedClover), 24^3x48, 64 tasks, 32 nodes, IBM MPI:
+
+* 1940 Mflop/s per thread w/ comm
+* 3082 Mflop/s per thread w/o comm
 
 ### Comments
 The E5-2680 is a 2 hardware SMT per core design so this is not surprising.
