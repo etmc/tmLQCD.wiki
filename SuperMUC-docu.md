@@ -125,7 +125,7 @@ Using `halfspinor` gives again better performance
 
 Don't know what this is in % of peak performance right now.
 
-Addendum (2013/05/08) halfspinor, pure MPI, 24^3x48, 512 tasks on 32 nodes, IBM MPI:
+Addendum (2013/05/08, Bartek) halfspinor, pure MPI, 24^3x48, 512 tasks on 32 nodes, IBM MPI:
 
  * 2398 Mflop/s per core w/comm
  * 3831 Mflop/s per core w/o comm
@@ -161,7 +161,7 @@ Using 1 MPI process per node, i.e. `OMP_NUM_THREADS=16`, 16 nodes, 1 task per no
 
 so slightly slower...
 
-Addendum (2013/05/08), 8 threads per task, 2 tasks per node, MPI_thread_overlap branch (based on InterleavedNDTwistedClover), 24^3x48, 64 tasks, 32 nodes, IBM MPI:
+Addendum (2013/05/08, Bartek), 8 threads per task, 2 tasks per node, MPI_thread_overlap branch (based on InterleavedNDTwistedClover), 24^3x48, 64 tasks, 32 nodes, IBM MPI:
 
 * 1940 Mflop/s per thread w/ comm
 * 3082 Mflop/s per thread w/o comm
