@@ -47,4 +47,4 @@ Performance is absolutely abysmal:
 
 but this is probably due to a lack of autovectorization...
 
-A kernel with AVX inlines would probably make this substantially faster. Decreasing the number of threads decreases total performance so running at the maximum 240 seems to be optimal, at least for this memory load. The theoretical maximum when not in L2 cache (which is essentially impossible because it is tiny!) should be less than 200 GFlop/s.
+A kernel with AVX inlines would probably make this substantially faster (note, multiply-add is available!). One also has to keep in mind that the SIMD unit requires 64 byte alignment! Decreasing the number of threads decreases total performance so running at the maximum 240 seems to be optimal, at least for this memory load. The theoretical maximum when not in L2 cache (which is essentially impossible because it is tiny!) should be less than 200 GFlop/s.
