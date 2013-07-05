@@ -92,7 +92,7 @@ $ srun -N 2 mpirun-mic -m ./benchmark
 
 ### Performance
 
-This is from the git://github.com/kostrzewa/tmLQCD/MPI_thread_overlap_ITC branch which has threaded overlapping of communication and computation. With a large enough body (and the slowness of the unvectorized code), communication is very effectively masked.
+This is from the ```git://github.com/kostrzewa/tmLQCD/MPI_thread_overlap_ITC``` branch which has threaded overlapping of communication and computation. With a large enough body (and the slowness of the unvectorized code), communication is very effectively masked.
 
 ```
 [bartek@master:~/code/tmLQCD/build_mic_native_hybrid_hs ] srun -N 2 mpirun-mic -m ./benchmark
