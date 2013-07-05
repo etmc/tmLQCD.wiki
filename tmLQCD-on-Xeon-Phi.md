@@ -6,6 +6,50 @@ I was recently (26.06.2013) granted access to a Xeon Phi machine at CSC in Finla
 
 One first needs to adjust configure.in to allow the definition 64 byte alignment. Also, I was unable to make the zheev test work so I just disabled it.
 
+```
+diff --git a/configure.in b/configure.in                                                                                                                     
+index 3129fdb..0cd2a19 100644
+--- a/configure.in
++++ b/configure.in
+@@ -318,11 +318,11 @@ fi
+
+ dnl Checks for lapack and defines proper name mangling scheme for
+ dnl linking with f77 code
+-AC_F77_FUNC(zheev)
+-if test "$zheev" = "zheev"; then
+-  AC_DEFINE(NOF77_,1,Fortran has no extra _)
+-fi
+-AC_SEARCH_LIBS([$zheev],[lapack], [], [AC_MSG_ERROR([Cannot find lapack])])
++#AC_F77_FUNC(zheev)
++#if test "$zheev" = "zheev"; then
++#  AC_DEFINE(NOF77_,1,Fortran has no extra _)
++#fi
++#AC_SEARCH_LIBS([$zheev],[lapack], [], [AC_MSG_ERROR([Cannot find lapack])])
+
+ dnl Checks for header files.
+ AC_HEADER_STDC
+@@ -379,6 +379,10 @@ elif test $withalign = 32; then
+   AC_MSG_RESULT(32 bytes)
+   AC_DEFINE(ALIGN_BASE, 0x1F, [Align base])
+   AC_DEFINE(ALIGN, [__attribute__ ((aligned (32)))])
++elif test $withalign = 64; then
++  AC_MSG_RESULT(64 bytes)
++  AC_DEFINE(ALIGN_BASE, 0x3F, [Align base])
++  AC_DEFINE(ALIGN, [__attribute__ ((aligned (64)))])
+ elif test $withalign = auto; then
+   withautoalign=1
+   AC_MSG_RESULT(auto)
+@@ -386,7 +390,7 @@ elif test $withalign = auto; then
+   AC_DEFINE(ALIGN, [], [])
+ else
+   AC_MSG_RESULT(Unusable value for array alignment)
+-  AC_MSG_ERROR([Allowed values are: auto, none, 16, 32])
++  AC_MSG_ERROR([Allowed values are: auto, none, 16, 32, 64])
+ fi
+
+ dnl in the following we check for extra options
+```
+
 ## Pure OpenMP native mode
 
 ### Compilation
