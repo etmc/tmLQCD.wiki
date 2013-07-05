@@ -4,7 +4,7 @@ I was recently (26.06.2013) granted access to a Xeon Phi machine at CSC in Finla
 
 ### Compilation
 
-One first needs to adjust configure.in to enable 64 byte alignment. Also, I was unable to make the zheev test work so I just disabled it.
+One first needs to adjust configure.in to allow the definition 64 byte alignment. Also, I was unable to make the zheev test work so I just disabled it.
 
 ## Pure OpenMP native mode
 
