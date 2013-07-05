@@ -50,6 +50,10 @@ index 3129fdb..0cd2a19 100644
  dnl in the following we check for extra options
 ```
 
+### Random Number Generator
+
+The fact that RANLUX is a serial code can really be felt on Xeon Phi. This will only worsen with increasing thread counts and wee need to implement (use) and test a thread-safe RNG at some point.
+
 ## Pure OpenMP native mode
 
 ### Compilation
