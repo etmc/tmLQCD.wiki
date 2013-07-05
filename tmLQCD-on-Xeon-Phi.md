@@ -74,6 +74,21 @@ $ module load intel mic-impi
 -lifcore" F77=ifort LIBS="-L/share/apps/intel/mkl/lib/mic -lifcore" CC="mpiicc" CFLAGS="-mmic -openmp" 
 LDFLAGS="-mmic"
 ```
+### Running 
+```
+export PHI_KMP_AFFINITY=compact
+export PHI_KMP_PLACE_THREADS=60c,4t
+export PHI_OMP_NUM_THREADS=240
+export MIC_PPN=1 
+export MIC_OMP_NUM_THREADS=${PHI_OMP_NUM_THREADS}
+```
+
+After defining the various environment variables, the following is used to run a job with two processes on two mic-equipped nodes.
+
+```
+$ module load intel mic-impi
+$ srun -N 2 mpirun-mic -m ./benchmark
+```
 
 ### Performance
 
