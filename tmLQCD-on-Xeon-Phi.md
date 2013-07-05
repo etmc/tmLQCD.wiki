@@ -12,6 +12,7 @@ In Finland, this seems to build a native MIC application with OpenMP:
 -lmkl_lapack95_lp64 -lmkl_blas95_lp64 -lmkl_intel_lp64 -lmkl_intel_thread -lmkl_core -liomp5 -lpthread 
 -lifcore" F77=ifort LIBS="-L/share/apps/intel/mkl/lib/mic -lifcore"
  CC="/share/apps/intel/composer_xe_2013.3.163/bin/intel64_mic/icc -mmic" LDFLAGS="-mmic"
+
 ```
 
 ### Running
