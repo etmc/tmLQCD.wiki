@@ -60,7 +60,12 @@ When I reduce the lattice size to 12^4 so that the working set fits into L2, per
 ```
 $ module load intel mic-impi
 
-../configure --enable-omp --enable-mpi --with-mpidimension=1 --enable-gaugecopy --enable-halfspinor --enable-alignment=64 --with-lemondir=/home/users/bartek/local_mic_native --with-limedir=/home/users/bartek/local_mic_native --with-lapack="-L/share/apps/intel/mkl/lib/mic -lmkl_lapack95_lp64 -lmkl_blas95_lp64 -lmkl_intel_lp64 -lmkl_intel_thread -lmkl_core -liomp5 -lpthread -lifcore" F77=ifort LIBS="-L/share/apps/intel/mkl/lib/mic -lifcore" CC="mpiicc" CFLAGS="-mmic -openmp" LDFLAGS="-mmic"
+../configure --enable-omp --enable-mpi --with-mpidimension=1 --enable-gaugecopy --enable-halfspinor
+--enable-alignment=64 --with-lemondir=/home/users/bartek/local_mic_native 
+--with-limedir=/home/users/bartek/local_mic_native --with-lapack="-L/share/apps/intel/mkl/lib/mic 
+-lmkl_lapack95_lp64 -lmkl_blas95_lp64 -lmkl_intel_lp64 -lmkl_intel_thread -lmkl_core -liomp5 -lpthread 
+-lifcore" F77=ifort LIBS="-L/share/apps/intel/mkl/lib/mic -lifcore" CC="mpiicc" CFLAGS="-mmic -openmp" 
+LDFLAGS="-mmic"
 ```
 
 ### Performance
