@@ -1,5 +1,7 @@
 I was recently (26.06.2013) granted access to a Xeon Phi machine at CSC in Finland. This page documents my efforts to get the code running in the various modes and some benchmarks.
 
+## Pure OpenMP native mode
+
 ### Compilation
 
 One first needs to adjust configure.in to enable 64 byte alignment. Also, I was unable to make the zheev test work so I just disabled it.
@@ -22,8 +24,7 @@ In interactive mode, this seems to run a job:
 ```
 PHI_KMP_AFFINITY="verbose,compact" PHI_KMP_PLACE_THREADS=60c,3t PHI_OMP_NUM_THREADS=180  MIC_PPN=1 MIC_OMP_NUM_THREADS=180 srun -v -N 1 /home/users/bartek/code/tmLQCD/build_mic_native_openmp/benchmark
 ```
-
-Still investigating whether it is correct to do so...
+The maximum number of threads is 240 and for some applications fewer threads (such as 180) is recommended. In our case the maximum number of threads provides the highest performance, at least in the hopping matrix.
 
 ### Performance
 
