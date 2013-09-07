@@ -3,7 +3,7 @@
 ## bugs found
 
 * deflation does not work together with SSE 2/3 (28.8.2013)
-* the scalar version (no MPI) does not work properly
+* the scalar version (no MPI) does not work properly, it produces either a wrong little Dirac operator or the block boundaries are not treated correctly. With MPI different parallelisations and block numbers give identical results, though.
 
 ## new features
 
