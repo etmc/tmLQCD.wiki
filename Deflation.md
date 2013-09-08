@@ -1,9 +1,10 @@
 # Deflation part in tmLQCD
 
-## bugs found
+## bugs found / questions
 
 * deflation does not work together with SSE 2/3 (28.8.2013)
 * the scalar version (no MPI) does not work properly, it produces either a wrong little Dirac operator or the block boundaries are not treated correctly. With MPI different parallelisations and block numbers give identical results, though.
+* does it work for odd number of blocks in some or all directions per MPI task?
 
 ## new features
 
