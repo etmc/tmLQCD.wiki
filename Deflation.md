@@ -10,3 +10,5 @@
 
 * changed the preconditioning in FGMRES as suggested in arXiv:1303.1377
 * included a deflated PCG solver with deflation subspace generation
+* added a CG even/odd smoother
+* included a deflated FGMRES solver for Qsq
