@@ -3,7 +3,10 @@
 ## bugs found / questions
 
 * deflation does not work together with SSE 2/3 (28.8.2013)
-* the scalar version (no MPI) does not work properly, it produces either a wrong little Dirac operator or the block boundaries are not treated correctly. With MPI different parallelisations and block numbers give identical results, though.
+* the scalar version (no MPI) does not work properly, it produces either a wrong little Dirac operator or the block boundaries are not treated correctly. With MPI different parallelisations but the same global block numbers give identical results, though.
+
+This problem is confirmed, and it is not due to `little_field_gather`...
+
 * does it work for odd number of blocks in some or all directions per MPI task? More specifically, does the little GCR even/odd solver work properly then?
 
 ## new features
