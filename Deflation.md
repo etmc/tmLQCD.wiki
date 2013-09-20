@@ -6,7 +6,7 @@
 * FIXED (20.9.2013) the scalar version (no MPI) does not work properly, it produces either a wrong little Dirac operator or the block boundaries are not treated correctly. With MPI different parallelisations but the same global block numbers give identical results, though.
    - `little_D` appears to be identical in between scalar and MPI version
 
-* does it work for odd number of blocks in some or all directions per MPI task? More specifically, does the little GCR even/odd solver work properly then?
+* does it work for odd number of blocks in some or all directions per MPI task? More specifically, does the little GCR even/odd solver work properly then? --> only even no of blocks per MPI task and direction are allowed. This is checked for now explicitly in the code.
 
 ## new features
 
