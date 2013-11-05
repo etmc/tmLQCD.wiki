@@ -11,7 +11,7 @@ I have seen speedups of the solver of about 30% compared to cg both on scalar an
 
 # BG/Q:
 The optimized BG/Q version that includes the overlapping of computation and communication from the
-InterleavedNDTwistedClover branch is available in my branch interleaved_mixed_cg. It uses OMP orphaning for the 32 bit Matrix. The speedup depends on local lattice size as can be seen from this figure: ![32-vs-64 bit benchmark](people.physik.hu-berlin.de/~burger/benchmark.pdf)
+InterleavedNDTwistedClover branch is available in my branch interleaved_mixed_cg. It uses OMP orphaning for the 32 bit Matrix. The speedup depends on local lattice size as can be seen from this figure: ![32-vs-64 bit benchmark](http://people.physik.hu-berlin.de/~burger/benchmark.pdf)
 
 
 
