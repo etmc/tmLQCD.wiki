@@ -49,6 +49,8 @@ Note that the resulting code is very slow so far.
 
 ## Optimization
 
+NOTE THAT THESE ARE PROBABLY UNSAFE, STICK TO THE ONES DEFINED IN configure.in!
+
 Currently the best optimization results seem to come from "--with-alignment=32" and these OPTARGS:
 
     -O5 -qstrict -qprefetch=aggressive -qarch=qp -qtune=qp -qmaxmem=-1 -qsimd=noauto -qsmp
