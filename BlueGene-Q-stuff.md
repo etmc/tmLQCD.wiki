@@ -88,6 +88,79 @@ runjob --ranks-per-node 64 --np 4096 --cwd ${WORK}/${NAME} --exe ${HOME}/tmLQCD/
 
 `runjob` option `--mapping $MAP` with default "ABCDET" might need tuning.
 
+## Mappings
+
+This case statement provides appropriate mappings for 4D parallelization, one process per node, 64 threads per process. The process geometry is given in parantheses above each section
+
+```
+## determine optimal mapping to network topology
+echo loadl shape is $LOADL_BG_SHAPE
+
+# default mapping for BG_SIZE=512 and 32
+export MP=EABCDT
+
+case ${LOADL_BG_SHAPE} in
+  # mappings for BG_SIZE=1024 (16x4x4x4)
+  2x1x1x1 )
+    MP=EABCDT 
+  ;;
+  1x2x1x1 )
+    MP=EBACDT
+  ;;    
+  1x1x2x1 )
+    MP=ECABDT
+  ;;    
+  1x1x1x2 )
+    MP=EDABCT
+  ;;
+  # mappings for BG_SIZE=64 (8x2x2x2)
+  2x2x2x4x2 )
+    MP=EDABCT
+  ;;
+  2x2x4x2x2 )
+    MP=ECABDT
+  ;;
+  2x4x2x2x2 )
+    MP=EBACDT
+  ;;
+  4x2x2x2x2 )
+    MP=EABCDT
+  ;;
+  # mappings for bg_size=128 (16x2x2x2)
+  2x2x4x4x2 )
+    MP=CDABET
+  ;;
+  2x4x2x4x2 )
+    MP=BDACET
+  ;;
+  4x2x2x4x2 )
+    MP=ADBCET
+  ;;
+  2x4x4x2x2 )
+    MP=BCADET
+  ;;
+  4x2x4x2x2 )
+    MP=ACBDET
+  ;;
+  4x4x2x2 )
+    MP=ABCDET
+  ;;
+  # mappings for bg_size=256 (16x4x2x2)
+  2x4x4x4x2 )
+    MP=BCDAET
+  ;;
+  4x4x2x4x2 )
+    MP=ABDCET
+  ;;
+  4x2x4x4x2 )
+    MP=ACDBET
+  ;;
+  4x4x4x2x2 )
+    MP=ABCDET
+  ;;
+esac
+```
+
 ## Scalasca
 
 Initial scalasca runs of the benchmark executable seem to suggest that the MPI and OpenMP overheads on BG/Q are much lower than on any other architecture so far. Of course these are relative measurements and the indication could well change with improvements to single thread performance.
