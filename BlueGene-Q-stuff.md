@@ -90,7 +90,7 @@ runjob --ranks-per-node 64 --np 4096 --cwd ${WORK}/${NAME} --exe ${HOME}/tmLQCD/
 
 ## Mappings
 
-This case statement provides appropriate mappings for 4D parallelization, one process per node, 64 threads per process. The process geometry is given in parantheses above each section
+This case statement provides appropriate mappings for 4D parallelization, one process per node, 64 threads per process. The process geometry that should be set in the tmLQCD input file is given in parantheses above each section. The case statement should be placed before the runjob call in the job command file (job script).
 
 ```
 ## determine optimal mapping to network topology
