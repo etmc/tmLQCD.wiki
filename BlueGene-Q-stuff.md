@@ -145,7 +145,7 @@ case ${LOADL_BG_SHAPE} in
   4x4x2x2x2 )
     MP=ABCDET
   ;;
-  # mappings for bg_size=256 (16x4x2x2)
+  # mappings for bg_size=256 (4x4x4x4)
   2x4x4x4x2 )
     MP=BCDAET
   ;;
