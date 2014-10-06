@@ -40,7 +40,7 @@ we give the first line in output.data after one trajectory of a scalar run.
  * sample-hmc3.input, P=0.59515(8), R=0.3637(1)
  * sample-hmc4.input, P=0.62597(8), R=0.3935(1)
  * sample-hmc-cloverdet.input, P=0.5905(3) (w/ even/odd)
- * sample-hmc-cloverdet.input, P=0.59046(5) (80251 measurements w/o even/odd)
+ * sample-hmc-cloverdet.input, P=0.59047(3) (180872 measurements w/o even/odd)
  * sample-hmc-tmcloverdet.input, P=0.57375(7) (w/ even/odd)
- * sample-hmc-tmcloverdet.input, P=0.573895(73) (70131 measurements w/o even/odd)
+ * sample-hmc-tmcloverdet.input, P=0.573893(35) (296548 measurements w/o even/odd)
  
