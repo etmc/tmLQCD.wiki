@@ -37,6 +37,7 @@ module swap PrgEnv-cray PrgEnv-intel
 module swap craype-ivybridge craype-sandybridge
 ./configure [...]
 module swap craype-sandybridge craype-[ivybridge/haswell]
+make
 ```
 
 After building lime and lemon (keeping in mind that you have to switch PE in the configure, make process, you can move on to configuring tmLQCD.
