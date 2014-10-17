@@ -8,6 +8,14 @@ The Cray compiler seems to offer the most painless set-up process because it is 
 
 ## Compiling
 
+You first need to compile lime and lemon, the compilation of which goes through without problems by specifying ```CC=cc``` in their configure steps.
+
+The current test has been done without explicit inline SSE.
+
+```
+$tmlqcd_path/configure --enable-omp --disable-sse2 --disable-sse3 --enable-halfspinor --enable-gaugecopy --with-mpidimension=4 --with-limedir=/home/b/bbpkostr/libs/cray/lime --with-lemondir=/home/b/bbpkostr/libs/cray/lemon --with-lapack=-L/opt/cray/libsci/13.0.1/cray/83/ivybridge/lib CC=cc F77=ftn CFLAGS=-O3
+```
+
 ## Running
 
 ## Performance
