@@ -10,6 +10,8 @@ The Cray compiler seems to offer the most painless set-up process because it is 
 
 You first need to compile lime and lemon, the compilation of which goes through without problems by specifying ```CC=cc``` in their configure steps.
 
+### Pure MPI
+
 There seems to be a peculiarity with the Cray compiler in that passing ```--disable-omp``` causes the code to produce NaN and inf, even though in most cases only MPI parallelization will be used.
 
 ```
