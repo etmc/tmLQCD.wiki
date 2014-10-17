@@ -28,4 +28,21 @@ configure --enable-omp --enable-sse2 --enable-sse3 --enable-halfspinor --enable-
 
 # ICC
 
+## Compiling
+
+This is not the default programming environment so it needs to be loaded first. Further, the Intel compiler is a bit temperamental in that it uses processor specializations throughout and requires the correct craype-[sandybridge/ivybridge/haswell] to be used for the CPU that it will be run on. This means that for running configure, which compiles and runs a number of small test programs, you need to load the CrayPE for Sandybridge. Note that at the time of writing I have not tried out whether Haswell (MPP2) requires the haswell PE (it probably does).
+
+```
+module swap PrgEnv-cray PrgEnv-intel
+module swap craype-ivybridge craype-sandybridge
+./configure
+module swap craype-sandybridge craype-[ivybridge/haswell]
+```
+
+After building lime and lemon (keeping in mind that you have to switch PE in the configure, make process, you can move on to configuring tmLQCD.
+
+```
+```
+
+
 # GCC
