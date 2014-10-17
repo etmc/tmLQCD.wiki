@@ -26,3 +26,6 @@ configure --enable-omp --enable-sse2 --enable-sse3 --enable-halfspinor --enable-
 
 ## Performance
 
+# ICC
+
+# GCC
