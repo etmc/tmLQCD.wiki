@@ -16,6 +16,12 @@ The current test has been done without explicit inline SSE. There seems to be a 
 $tmlqcd_path/configure --enable-omp --disable-sse2 --disable-sse3 --enable-halfspinor --enable-gaugecopy --with-mpidimension=4 --with-limedir=/home/b/bbpkostr/libs/cray/lime --with-lemondir=/home/b/bbpkostr/libs/cray/lemon --with-lapack=-L/opt/cray/libsci/13.0.1/cray/83/ivybridge/lib CC=cc F77=ftn CFLAGS=-O3
 ```
 
+With a little tweak to configure in which was submitted as a pull-request at 1400 on the 17th October 2014, SSE inline assembly seems to work also with the Cray compiler:
+
+```
+configure --enable-omp --enable-sse2 --enable-sse3 --enable-halfspinor --enable-gaugecopy --with-mpidimension=4 --with-limedir=$limedir --with-lemondir=$lemondir --with-lapack=-L/opt/cray/libsci/13.0.1/cray/83/ivybridge/lib CC=cc F77=ftn CFLAGS=-O3
+```
+
 ## Running
 
 ## Performance
