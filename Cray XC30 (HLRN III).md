@@ -35,7 +35,7 @@ The job script also demonstrates how to use OpenMP. Remember that you need to al
 ```
 #!/bin/bash
 #PBS -j oe
-#PBS -N desciptive_jobname
+#PBS -N descriptive_jobname
 # use any type of mpp node to reduce queue time, here you could also specify
 # mpp2 for higher performance or mpp1 for smaller jobs
 #PBS -l feature=mpp
