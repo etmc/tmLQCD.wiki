@@ -28,7 +28,7 @@ Although it seems that this code is as fast as the other one.
 
 ## Running
 
-Tests have been done mostly on 24^3x48 and 48^3x96 volumes on 64 and 384 nodes respectively. An example job script for a HMC run is given below. Note the usage of the ```grid_order``` command to map the MPI tasks to the machine geometry. This is most important and can have effects up to 25%! Currently it seems that the code from the ETMC master branch, compiled with OpenMP support and run with 2 threads per MPI tasks gives the highest performance when using the Cray compiler. (at least on these volumes)
+Tests have been done mostly on 24^3x48 and 48^3x96 volumes on 64 and 384 nodes respectively. An example job script for a HMC run is given below. Note the usage of the ```grid_order``` command to map the MPI tasks to the machine geometry. This is most important and can have effects up to 25%! Currently it seems that the code from the ETMC master branch, compiled with OpenMP support and run with 2 threads per MPI task gives the highest performance when using the Cray compiler. (at least on these volumes)
 
 The job script also demonstrates how to use OpenMP. Remember that you need to also specify ```ompnumthreads=2``` in the input file.
 
