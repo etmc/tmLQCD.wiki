@@ -68,9 +68,9 @@ date > $OFILE
 # -j 2 (use hyperthreads as well, so each core has two slots)
 # you could now also launch 18432 processes with one thread each, by specifying "-d 1"
 aprun -n 9216 -d 2 -j 2 $EXEC >> $OFILE
-date >> $OFILE
-
+# preserve aprun return value
 RVAL=$?
+date >> $OFILE
 
 if [[ $RVAL -eq 0 && $CONTINUE -eq 1 ]]; then
   cd $PBS_O_WORKDIR
