@@ -89,6 +89,7 @@ Note that a parallelization using 6 threads per MPI task is also possible, with 
 # of 24x16x2x4
 grid_order -R -c 2,4 -g 24,16,2,4 > MPICH_RANK_ORDER
 OMP_NUM_THREADS=6
+aprun -n 3072 -d 6 -j 2 $EXEC >> $OFILE
 ```
 This can be very useful to absorb that annoying factor of 3 and could (although this has not yet been tested), give higher performance for lattices where the Z direction cannot be mapped to 12 processes.
 
