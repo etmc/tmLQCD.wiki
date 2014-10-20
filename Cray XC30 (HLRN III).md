@@ -63,6 +63,10 @@ export MPICH_RANK_REORDER_METHOD=3
 export OMP_NUM_THREADS=2
 
 date > $OFILE
+# -n 9216 MPI tasks 
+# -d 2 threads per task ("depth")
+# -j 2 (use hyperthreads as well, so each core has two slots)
+# you could now also launch 18432 processes with one thread each, by specifying "-d 1"
 aprun -n 9216 -d 2 -j 2 $EXEC >> $OFILE
 date >> $OFILE
 
