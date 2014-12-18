@@ -333,26 +333,6 @@ also speeds up the code again. I didn't do a careful and systematic study depend
    - LoadClear
    - LoadIncrement,...
 
-## Bugs
-
-Note that there seems to be a bug somewhere in the XLC-created OpenMP code because the HMC has no acceptance. This might be the culprit behind the low performance we've been seeing. However, I'm not sure where it could originate. I've removed the only XLC-specific statement from the half-spinor version (the disjoint pragma in deriv_Sb.c) and the code still shows no acceptance. The same code compiled on an intel machine works fine (at least for the small lattice sizes testable there) -> Could this be because we're assuming a certain network geometry which does not correspond to reality? (although it seems like the check exchange routines run through fine...). Also, the pure MPI version (etmc/master^HEAD) works fine! The Pure MPI version compiled from the omp-final branch with --disable-omp also works fine. The problem must therefore be in the OpenMP-specific code. --> CODE REVIEW! (yay...)
-
-After adjusting the parameters the pure MPI build also works for large lattices while the OpenMP and hybrid versions show no acceptance from the very first trajectory...
-
-In a comparative run I saw that the momenta energy is too high/low in the hybrid version. I will check this on a larger lattice on a different machine.
-
-The reversibility check fails on BG/Q for the hybrid build... while it works perfectly fine for the pure MPI build.
-
-### The OpenMP problem
-
-I've been able to somewhat isolate the problem with the hybrid-openmp builds on BG/Q. When running pure OpenMP with 2 threads on one node everything works fine. Any number of threads above kills acceptance completely (from the very first trajectory onwards, no matter the lattice size (even 4^4), this is not a matter of badly chosen integration parameters!). I cannot reproduce this problem anywhere else.
-
-I'm guessing we're dealing with some sort of locking problem. As a first attempt at finding a fix I will compile using GCC to see what happens.
-
-Progress at this is tracked here: https://github.com/etmc/tmLQCD/issues/121
-
-UPDATE: This problem has been isolated and "fixed" by removing the OpenMP pragmas in the offending code. It does suggest an architecture bug though.
-
 # Environment variables
 
     PAMID_ASYNC_PROGRESS 
