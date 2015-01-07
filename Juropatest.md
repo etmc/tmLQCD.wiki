@@ -1,6 +1,6 @@
 The prototype for the replacement of Juropa can currently be accessed via ```juropatest.fz-juelich.de```.
 
-The system is equipped with 70 compute nodes, each of which has two 14 (!) core Xeon E5-2695 v3 processors at 2.3 GHz which support FMA and symmetric multithreading. As a result, theoretical peak performance per core is 18.4 GFlop/s (but this is a very synthetic number).
+The system is equipped with 70 compute nodes, each of which has two 14 (!) core Xeon E5-2695 v3 processors at 2.3 GHz which support FMA and simultaneous multithreading. As a result, theoretical peak performance per core is 18.4 GFlop/s (but this is a very synthetic number).
 
 # Compilation #
 
@@ -49,3 +49,7 @@ $CODEPATH/configure --enable-omp --enable-mpi --with-mpidimension=4 --enable-ali
 # MPI, Overlap? #
 
 Each node of this machine can host up to 56 MPI processes (14 * 2 * 2) because of Hyperthreading. Even if you don't have a factor of 7 in your lattice geometry, it might make sense to simply forget about a couple of the threads and run 48 or 50 processes per node, but it really needs to be tested on a case by case basis which code is fastest. In some cases, however, it might be easiest to absorb the factor of 7 using OpenMP threads and run 2, 4 or 8 processes per node with 28, 14 or 7 threads per process respectively. It must also be tested on a case by case basis whether the overlapping or the non-overlapping code provides the best performance.
+
+# Running #
+
+So far the only thing that was explored are interactive runs. The batch system is SLURM and there is some documentation one the [JSC User Info](http://www.fz-juelich.de/ias/jsc/EN/Expertise/Supercomputers/JUROPATEST/UserInfo/UserInfo_node.html) page regarding the writing of job scripts.
