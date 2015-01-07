@@ -30,7 +30,7 @@ $CODEPATH/configure --disable-omp --enable-mpi --with-mpidimension=4 --enable-al
 
 ## Hybrid ##
 
-The pesky factor of 7 in the number of cores means that it might make sense to use the hybrid code with or without overlapping (to be tested!) of communication and computation.
+The pesky factor of 7 in the number of cores means that it might make sense to use the hybrid code with or without overlapping (to be tested!) of communication and computation. The former does three volume loops and is not necessarily faster because of this overhead.
 
 ### Overlapping ###
 
