@@ -12,7 +12,7 @@ $ module load intel
 
 ## Pure MPI ##
 
-To configure tmlqcd (in pure MPI mode and with 4D parallelization), we proceed as follows:
+To configure tmlqcd (in pure MPI mode and with 4D parallelization), we proceed as follows with the [```master```](https://github.com/etmc/tmLQCD) branch of **github.com/etmc/tmLQCD**:
 
 ```
 $CODEPATH/configure --disable-omp --enable-mpi --with-mpidimension=4 --enable-alignment=32 
@@ -41,7 +41,7 @@ $CODEPATH/configure --enable-omp --enable-mpi --with-mpidimension=4 --enable-ali
 ```
 ### No Overlapping ###
 
-For this use the code from the ```master``` branch of github.com/etmc/tmLQCD and configure it like this:
+For this use the code from the [```master```](https://github.com/etmc/tmLQCD) branch of **github.com/etmc/tmLQCD** and configure it like this:
 
 ```
 $CODEPATH/configure --enable-omp --enable-mpi --with-mpidimension=4 --enable-alignment=32 --with-lapack="-L/usr/local/software/juropatest/Stage1/software/MPI/intel/2015.0.090/impi/5.0.1.035/imkl/11.2.0.090/mkl/lib/intel64 -lmkl_blas95_lp64 -lmkl_avx2 -lmkl_core -lmkl_intel_thread -lmkl_intel_lp64" --with-limedir=$YOURLIMEPATH --with-lemondir=$YOURLEMONPATH --disable-sse2 --disable-sse3 --enable-gaugecopy --enable-halfspinor CC=mpicc CFLAGS="-fma -axCORE-AVX2 -O3 -fopenmp -std=c99" F77=ifort LDFLAGS=-fopenmp
