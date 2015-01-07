@@ -34,7 +34,7 @@ The pesky factor of 7 in the number of cores means that it might make sense to u
 
 ### Overlapping ###
 
-This mode seems to be somewhat slower due to increased overheads and there has not been any time yet to look into the reasons for why this is the case. In order to use this, you need to grab the ```InterleavedNDTwistedClover``` branch from github.com/urbach/tmLQCD and configure the code like so:
+This mode seems to be somewhat slower due to increased overheads and there has not been any time yet to look into the reasons for why this is the case. In order to use this, you need to grab the [```InterleavedNDTwistedClover```](https://github.com/urbach/tmLQCD/tree/InterleavedNDTwistedClover) branch from **github.com/urbach/tmLQCD** and configure the code like so:
 
 ```
 $CODEPATH/configure --enable-omp --enable-mpi --with-mpidimension=4 --enable-alignment=32 --enable-threadoverlap --with-lapack="-L/usr/local/software/juropatest/Stage1/software/MPI/intel/2015.0.090/impi/5.0.1.035/imkl/11.2.0.090/mkl/lib/intel64 -lmkl_blas95_lp64 -lmkl_avx2 -lmkl_core -lmkl_intel_thread -lmkl_intel_lp64" --with-limedir=$YOURLIMEPATH --with-lemondir=$YOURLEMONPATH --disable-sse2 --disable-sse3 --enable-gaugecopy --enable-halfspinor CC=mpicc CFLAGS="-fma -axCORE-AVX2 -O3 -fopenmp -std=c99" F77=ifort LDFLAGS=-fopenmp
