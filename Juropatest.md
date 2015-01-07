@@ -1,4 +1,4 @@
-The prototype for the replacement of Juropa can currently be accessed via juropatest.fz-juelich.de, is an Intel Xeon cluster.
+The prototype for the replacement of Juropa can currently be accessed via ```juropatest.fz-juelich.de```.
 
 The system is equipped with 70 compute nodes, each of which has two 14 (!) core Xeon E5-2695 v3 processors at 2.3 GHz which support FMA and symmetric multithreading. As a result, theoretical peak performance per core is 18.4 GFlop/s (but this is a very synthetic number).
 
