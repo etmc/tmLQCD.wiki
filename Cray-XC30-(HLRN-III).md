@@ -21,10 +21,10 @@ configure --enable-alignment=32 --enable-omp --disable-sse2 --disable-sse3 --ena
 Note that (checked 2014.12.18) on the Hannover partition it seems that you need to set:
 
 ```
-CFLAGS="-O3 -hsystem_alloc"
+CFLAGS="-O3 -hsystem_alloc" LDFLAGS="-hsystem_alloc"
 ```
 
-It might be that the compiler driver in Berlin set this by default.
+It might be that the compiler driver in Berlin set this by default. (Update: 17.02.2015 now this is also true in Berlin...)
 
 ## Running
 
