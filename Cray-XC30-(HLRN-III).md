@@ -18,13 +18,13 @@ There seems to be a peculiarity with the Cray compiler in that passing ```--disa
 configure --enable-alignment=32 --enable-omp --disable-sse2 --disable-sse3 --enable-halfspinor --enable-gaugecopy --with-mpidimension=4 --with-limedir=/home/b/bbpkostr/libs/cray/lime --with-lemondir=/home/b/bbpkostr/libs/cray/lemon --with-lapack=-L/opt/cray/libsci/13.0.1/cray/83/ivybridge/lib CC=cc F77=ftn CFLAGS=-O3
 ```
 
-Note that (checked 2014.12.18) on the Hannover partition it seems that you need to set:
+**Note that (checked 2014.12.18) on the Hannover partition it seems that you need to set:**
 
 ```
 CFLAGS="-O3 -hsystem_alloc" LDFLAGS="-hsystem_alloc"
 ```
 
-It might be that the compiler driver in Berlin set this by default. (Update: 17.02.2015 now this is also true in Berlin...)
+It might be that the compiler driver in Berlin set this by default. **(Update: 17.02.2015 now this is also true in Berlin...)**
 
 ## Running
 
