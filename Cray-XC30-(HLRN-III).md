@@ -91,7 +91,17 @@ grid_order -R -c 2,4 -g 24,16,2,4 > MPICH_RANK_ORDER
 OMP_NUM_THREADS=6
 aprun -n 3072 -d 6 -j 2 $EXEC >> $OFILE
 ```
-This can be very useful to absorb that annoying factor of 3 and could (although this has not yet been tested), give higher performance for lattices where the Z direction cannot be mapped to 12 processes.
+
+This can be very useful to absorb that annoying factor of 3 and seems to provide a boost of about 25% for lattice sizes which do not include such a factor. In fact, for a 64x128 lattice, this setup gives the best performance:
+
+```
+#PBS -l nodes=512:ppn=24
+module load perftools
+grid_order -R -c 2,8 -g 32,16,2,8 > MPICH_RANK_ORDER
+export OMP_NUM_THREADS=3
+export MPICH_RANK_REORDER_METHOD=3
+aprun -n 8192 -d 3 -j 2 $EXEC >> $OFILE
+```
 
 # ICC
 
