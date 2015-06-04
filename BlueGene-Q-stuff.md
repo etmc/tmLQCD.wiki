@@ -84,6 +84,119 @@ cp /homea/hch02/hch028/tmLQCD/build_bgq_etmc/benchmark.input ${WORK}/${NAME}/ben
 runjob --ranks-per-node 64 --np 4096 --cwd ${WORK}/${NAME} --exe ${HOME}/tmLQCD/build_bgq_etmc/benchmark
 ```
 
+## More involved jobscript
+
+```
+# @ job_name         = examplejob
+# @ error            = $(job_name).$(jobid).out
+# @ output           = $(job_name).$(jobid).out
+# @ environment      = COPY_ALL;
+# @ wall_clock_limit = 00:30:00
+# @ notification     = always
+# @ notify_user      = exampleuser@exampledomain.com
+# @ job_type         = bluegene
+# @ bg_connectivity  = TORUS
+# @ bg_size          = 1024
+# @ queue
+
+export NP=$BG_SIZE
+export NPN=1
+export OMP_NUM_THREADS=64
+export NAME=${LOADL_JOB_NAME}
+export RUNDIR=${NAME}
+
+# working directory
+export WDIR=${WORK}/${RUNDIR}
+
+# executable
+export EXEC=${HOME}/tmlqcd_binaries/4D_LEMON/hmc_tm
+
+# the output file
+export OFILE=${LOADL_STEP_OUT}
+echo "output file: ${OFILE}" 
+
+if [ ! -d ${WDIR} ]
+then
+  mkdir -p ${WDIR}
+fi
+
+cd ${WDIR}
+
+# determine optimal mapping to network topology
+echo loadl shape is $LOADL_BG_SHAPE
+# default mapping for bg_size=32 and bg_size=512 
+export MP=EABCDT
+
+# different mappings for different machine partitions, the configuration of processes is given
+# in parentheses, so for bg_size=1024, for example, we would have 16 processes in T, and 4 processes
+# each in X, Y and Z directions
+
+case ${LOADL_BG_SHAPE} in
+  # mappings for BG_SIZE=1024 (16x4x4x4)
+  2x1x1x1 )
+    MP=EABCDT 
+  ;;
+  1x2x1x1 )
+    MP=EBACDT
+  ;;    
+  1x1x2x1 )
+    MP=ECABDT
+  ;;    
+  1x1x1x2 )
+    MP=EDABCT
+  ;;
+  # mappings for BG_SIZE=64 (8x2x2x2)
+  2x2x2x4x2 )
+    MP=EDABCT
+  ;;
+  2x2x4x2x2 )
+    MP=ECABDT
+  ;;
+  2x4x2x2x2 )
+    MP=EBACDT
+  ;;
+  4x2x2x2x2 )
+    MP=EABCDT
+  ;;
+  # mappings for bg_size=128 (16x2x2x2)
+  2x2x4x4x2 )
+    MP=CDABET
+  ;;
+  2x4x2x4x2 )
+    MP=BDACET
+  ;;
+  4x2x2x4x2 )
+    MP=ADBCET
+  ;;
+  2x4x4x2x2 )
+    MP=BCADET
+  ;;
+  4x2x4x2x2 )
+    MP=ACBDET
+  ;;
+  4x4x2x2x2 )
+    MP=ABCDET
+  ;;
+  # mappings for bg_size=256 (4x4x4x4)
+  2x4x4x4x2 )
+    MP=BCDAET
+  ;;
+  4x4x2x4x2 )
+    MP=ABDCET
+  ;;
+  4x2x4x4x2 )
+    MP=ACDBET
+  ;;
+  4x4x4x2x2 )
+    MP=ABCDET
+  ;;
+esac
+
+echo mapping is ${MP}
+
+runjob --mapping ${MP} --envs "MUSPI_NUMINJFIFOS=8" --envs "MUSPI_NUMRECFIFOS=8" --envs "MUSPI_NUMBATIDS=2" --ranks-per-node ${NPN} --np ${NP} --cwd ${WDIR} --exe ${EXEC}
+```
+
 `runjob` option `--mapping $MAP` with default "ABCDET" might need tuning.
 
 ## Mappings
