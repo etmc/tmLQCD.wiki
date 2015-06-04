@@ -99,7 +99,7 @@ runjob --ranks-per-node 64 --np 4096 --cwd ${WORK}/${NAME} --exe ${HOME}/tmLQCD/
 # @ bg_size          = 1024
 # @ queue
 
-export NP=$BG_SIZE
+export NP=$LOADL_BG_SIZE
 export NPN=1
 export OMP_NUM_THREADS=64
 export NAME=${LOADL_JOB_NAME}
