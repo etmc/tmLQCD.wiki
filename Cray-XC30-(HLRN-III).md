@@ -15,7 +15,7 @@ You first need to compile lime and lemon, the compilation of which goes through 
 There seems to be a peculiarity with the Cray compiler in that passing ```--disable-omp``` causes the code to produce NaN and inf, even though in most cases only MPI parallelization will be used. For now then, we will explicitly enable OpenMP at all times.
 
 ```
-configure --enable-alignment=32 --enable-omp --disable-sse2 --disable-sse3 --enable-halfspinor --enable-gaugecopy --with-mpidimension=4 --with-limedir=/home/b/bbpkostr/libs/cray/lime --with-lemondir=/home/b/bbpkostr/libs/cray/lemon --with-lapack=-L/opt/cray/libsci/13.0.1/cray/83/ivybridge/lib CC=cc F77=ftn CFLAGS=-O3
+configure --enable-alignment=32 --enable-omp --disable-sse2 --disable-sse3 --enable-halfspinor --enable-gaugecopy --with-mpidimension=4 --with-limedir=/home/b/bbpkostr/libs/cray/lime --with-lemondir=/home/b/bbpkostr/libs/cray/lemon --with-lapack=-L/opt/cray/libsci/13.0.1/cray/83/ivybridge/lib CC=cc F77=ftn CFLAGS="-O3 -hsystem_alloc" LDFLAGS="-hsystem_alloc"
 ```
 
 **Note that (checked 2014.12.18) on the Hannover partition it seems that you need to set:**
