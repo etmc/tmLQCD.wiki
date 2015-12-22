@@ -22,7 +22,7 @@ LDFLAGS="-L/opt/ibmcmp/xlf/bg/14.1/lib64 -L/usr/local/bg_soft/lapack/3.5.0_simd/
 
 Note how the fortran libraries are only used as thread-safe '_r' versions. I'm not sure whether the FC is necessary.
 
-```
+
 ### GCC
 
 For testing purposes you might want to compile with gcc:
