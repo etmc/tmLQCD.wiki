@@ -436,7 +436,6 @@ also speeds up the code again. I didn't do a careful and systematic study depend
        `#pragma speculative section`
 
    tries to optimise overhead and conflict probability. Useful for us??
-  * Overhead maybe, conflicts we simply don't have in our loops. (no critical sections, for instance) Also, these are clearly not in the OpenMP standard so we would have even more ifdefs!
 
  * transactional memory with `-qtm`, useful for us??
   * I'm not sure actually. I think to a certain extent we have very good data separation between threads and the "transparent locking" provided by transactional memory might be more of an overhead than not. I guess in principle the usefulness can be evaluated by a) benchmarks b) looking at how often memory is actually being locked and unlocked. Forcing -qnotm does not seem to make a difference in the benchmark executable, but of course this could be due to the current low efficiency.
