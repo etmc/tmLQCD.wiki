@@ -2,6 +2,8 @@
 
 the header files and examples can be found in `/bgsys/drivers/ppcfloor/spi/`.
 
+A rather complete documentation of the SPI code is availabe here: [IBM MU SPI Doxygen documentation](https://bgq1.epfl.ch/navigator/resources/doc/spi/index.html).
+
 I have a test code now, running on 32 nodes, which performs boundary exchange using the SPI, method DirectPut. It can be found in the github repository https://github.com/urbach/Qspi. It combines MPI with the SPI and uses already the tmLQCD MPI-variables. It is based on example code of IBM. How do we deal with the permissions and copyrights?
 
 The runjob command is as follows
