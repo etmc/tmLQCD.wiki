@@ -15,7 +15,7 @@ CC=icc LDFLAGS="-qopenmp -static" \
 CFLAGS="-O3 -static -qopenmp -std=c99 -mtune=core-avx2 -march=core-avx2" \
 $PATH_TO_TMLQCD/configure \
 --disable-halfspinor --disable-gaugecopy \
---with-limedir=/homec/hbn28/hbn288/local/jureca/libs/lime \
+--with-limedir=$PATH_TO_LIME_INSTALL_OR_BUILD_DIRECTORY \
 --disable-mpi --enable-omp --disable-sse2 --disable-sse3 --enable-alignment=32 \
 --with-lapack=" -Wl,--start-group ${MKLROOT}/lib/intel64/libmkl_intel_lp64.a ${MKLROOT}/lib/intel64/libmkl_core.a ${MKLROOT}/lib/intel64/libmkl_intel_thread.a -Wl,--end-group -lpthread -lm -ldl"
 ```
