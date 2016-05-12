@@ -13,7 +13,7 @@ module load flex
 ```
 CC=icc LDFLAGS="-qopenmp -static" \ 
 CFLAGS="-O3 -static -qopenmp -std=c99 -mtune=core-avx2 -march=core-avx2" \
-$PATH_TO_TMLQCD/configure \
+$PATH_TO_TMLQCD_SOURCES/configure \
 --disable-halfspinor --disable-gaugecopy \
 --with-limedir=$PATH_TO_LIME_INSTALL_OR_BUILD_DIRECTORY \
 --disable-mpi --enable-omp --disable-sse2 --disable-sse3 --enable-alignment=32 \
