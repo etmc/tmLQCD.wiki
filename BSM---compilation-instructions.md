@@ -6,6 +6,7 @@ The build system on Jureca has become sufficiently complicated to warrant this s
 module load Intel/2016.2.181-GCC-4.9.3-2.25
 module load ParaStationMPI/5.1.5-1-mt  ## required by other dependencies
 module load imkl/11.3.2.181-mt
+module load flex
 ```
 
 ### Configuration
