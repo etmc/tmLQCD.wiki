@@ -20,4 +20,7 @@ ${path_to}/configure --enable-halfspinor --enable-gaugecopy \
 --with-cudadir=/usr/local/software/jureca/Stages/2016b/software/CUDA/8.0.44 \
 LDFLAGS=-lcuda
 ```
+### Notes
+
+OpenBlas used for MAGMA ease of building
 
