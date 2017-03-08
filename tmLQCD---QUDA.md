@@ -17,6 +17,7 @@ ${path_to}/configure --enable-halfspinor --enable-gaugecopy \
 --enable-omp --disable-sse2 --disable-sse3 --enable-alignment=32 \
 --with-lapack="-lopenblas" F77=gfortran CC=mpicc CXX=mpicxx \
 --with-qudadir=${path_to}/quda/build \
---with-cudadir=/usr/local/software/jureca/Stages/2016b/software/CUDA/8.0.44 LDFLAGS=-lcuda
+--with-cudadir=/usr/local/software/jureca/Stages/2016b/software/CUDA/8.0.44 \
+LDFLAGS=-lcuda
 ```
 
