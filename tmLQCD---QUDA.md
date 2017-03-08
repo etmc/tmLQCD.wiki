@@ -22,5 +22,5 @@ LDFLAGS=-lcuda
 ```
 ### Notes
 
-OpenBlas used for MAGMA ease of building
+ * OpenBlas used for MAGMA ease of building
 
