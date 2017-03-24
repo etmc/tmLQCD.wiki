@@ -25,7 +25,27 @@ LDFLAGS=-lcuda
 ```
 # Notes
 
-## QUDA test programs and dependencies
+## Dependencies
+
+### QUDA-MG depends on MAGMA 1.7.0
+
+To use the QUDA-MG, MAGMA 1.7.0 is presently required. It is most conveniently built using CMake and the set of modules noted above. g++ should be used as a compiler.
+
+```
+$ cd ${path_to_magma-1.7.0_sources}
+$ mkdir build && cd build
+$ cmake ..
+$ ccmake .
+$ make -j
+
+## it is convenient to link the libraries from the build directory to the source
+## directory's "lib" subdir, for later linking with QUDA
+$ cd ..
+$ cd lib
+$ ln -s ../build/lib/* .
+```
+
+## QUDA test program dependencies
 
 To run the QUDA tests, you will require QMP and QIO configured and compiled, which is somewhat tricky because of build system inconsistencies.
 
