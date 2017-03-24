@@ -51,15 +51,18 @@ $ ln -s make.inc.openblas make.inc
 set
 ```
 LIB = -lopenblas -lstdc++ -lm
+prefix=${magma_install_dir} ## set this to desired installation path
 ```
 in make.inc
 
 Then:
 ```
-CUDADIR=$EBROOTCUDA OPENBLASDIR=$EBROOTOPENBLAS make -j
+$ export CUDADIR=$EBROOTCUDA
+$ export OPENBLASDIR=$EBROOTOPENBLAS
+$ make -j && make install
 ```
 
-When these instructions have been followed, it is easy to specify ```QUDA_MAGMAHOME=${path_to_magma-1.7.0_sources}``` when configuring QUDA with the MG.
+When these instructions have been followed, it is easy to specify ```QUDA_MAGMAHOME=${magma_install_dir}``` when configuring QUDA with the MG.
 
 ## QUDA test program dependencies
 
