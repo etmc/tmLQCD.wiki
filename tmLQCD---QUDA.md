@@ -25,6 +25,8 @@ LDFLAGS=-lcuda
 ```
 # Notes
 
+* It should be noted that we use OpenBLAS because it seems that MAGMA is easier to build that way.
+
 ## Dependencies
 
 * QUDA
@@ -90,6 +92,3 @@ $ cd ..
 $ ${qio_source_dir}/configure --enable-largefile --with-qmp=${qmp_install_dir} CC=mpicc CFLAGS=-std=c99 --prefix=${qio_install_dir}
 $ make && make install
 ```
-
- * OpenBlas used for MAGMA ease of building
-
