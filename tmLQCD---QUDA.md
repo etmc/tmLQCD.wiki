@@ -45,6 +45,8 @@ $ cd lib
 $ ln -s ../build/lib/* .
 ```
 
+When these instructions have been followed, it is easy to specify ```QUDA_MAGMAHOME=${path_to_magma-1.7.0_sources}``` when configuring QUDA with the MG.
+
 ## QUDA test program dependencies
 
 To run the QUDA tests, you will require QMP and QIO configured and compiled, which is somewhat tricky because of build system inconsistencies.
