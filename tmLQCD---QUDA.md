@@ -29,20 +29,24 @@ LDFLAGS=-lcuda
 
 ### QUDA-MG depends on MAGMA 1.7.0
 
-To use the QUDA-MG, MAGMA 1.7.0 is presently required. It is most conveniently built using CMake and the set of modules noted above. g++ should be used as a compiler.
+To use the QUDA-MG, MAGMA 1.7.0 is presently required. It is most conveniently built using the available Makefile and the set of modules noted above. g++ should be used as a compiler.
+
+First
 
 ```
 $ cd ${path_to_magma-1.7.0_sources}
-$ mkdir build && cd build
-$ cmake ..
-$ ccmake .
-$ make -j
+$ ln -s make.inc.openblas make.inc
+```
 
-## it is convenient to link the libraries from the build directory to the source
-## directory's "lib" subdir, for later linking with QUDA
-$ cd ..
-$ cd lib
-$ ln -s ../build/lib/* .
+set
+```
+LIB = -lopenblas -lstdc++ -lm
+```
+in make.inc
+
+Then:
+```
+CUDADIR=$EBROOTCUDA OPENBLASDIR=$EBROOTOPENBLAS make -j
 ```
 
 When these instructions have been followed, it is easy to specify ```QUDA_MAGMAHOME=${path_to_magma-1.7.0_sources}``` when configuring QUDA with the MG.
