@@ -27,6 +27,14 @@ LDFLAGS=-lcuda
 
 ## Dependencies
 
+* QUDA
+  * QUDA-MG
+    * MAGMA 1.7.0
+  * QUDA test programs
+    * **if gauge I/O is required** QIO / QMP
+    
+
+
 ### QUDA-MG depends on MAGMA 1.7.0
 
 To use the QUDA-MG, MAGMA 1.7.0 is presently required. It is most conveniently built using the available Makefile and the set of modules noted above. g++ should be used as a compiler.
