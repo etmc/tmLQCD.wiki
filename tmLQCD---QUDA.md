@@ -23,7 +23,39 @@ ${path_to}/configure --enable-halfspinor --enable-gaugecopy \
 --with-cudadir=/usr/local/software/jureca/Stages/2016b/software/CUDA/8.0.44 \
 LDFLAGS=-lcuda
 ```
-### Notes
+# Notes
+
+## QUDA test programs and dependencies
+
+To run the QUDA tests, you will require QMP and QIO configured and compiled, which is somewhat tricky because of build system inconsistencies.
+
+### QMP
+
+This is straight-forward to compile and can be done in an external build directory, simply by doing the following configure:
+
+```
+$ ${path_to_qmp}/configure --prefix=${qmp_install_dir} CC=mpicc CFLAGS=-std=c99 --with-qmp-comms-type=MPI
+$ make && make install
+```
+
+### LIME & QIO
+
+While qio can also be built in an external directory without problems, there will be issues linking against lime and finding ```lime.h```. As a result, you should compile lime in its source directory to begin with.
+
+```
+## in lime directory
+$ ./configure 
+$ make
+
+## in qio build directory
+$ ${qio_source_dir}/configure
+$ cd other_libs
+$ rm c-lime
+$ ln -s ${lime_source_dir} c-lime  ## this is necessary
+$ cd ..
+$ ${qio_source_dir}/configure --enable-largefile --with-qmp=${qmp_install_dir} CC=mpicc CFLAGS=-std=c99 --prefix=${qio_install_dir}
+$ make && make install
+```
 
  * OpenBlas used for MAGMA ease of building
 
