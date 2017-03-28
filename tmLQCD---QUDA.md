@@ -9,8 +9,9 @@ MVAPICH2/2.2-GDR flex/2.6.0 ncurses/.6.0  CMake/3.6.2 \
 OpenBLAS/0.2.19-LAPACK-3.6.1
 ```
 
-This allows you to compile QUDA with the MG enabled. Use ```/usr/bin/g++``` as a host compiler. For whatever reason, if you use mpicxx as a host on Jureca, things start breaking (linking errors, libraries that cannot befound, etc..). An alternative might be to use ```/usr/local/software/jureca/Stages/2016b/software/GCCcore/5.4.0/bin/g++``` to get a more consistent setup.
+This allows you to compile QUDA with the MG enabled. Use ```/usr/local/software/jureca/Stages/2016b/software/GCCcore/5.4.0/bin/g++``` (or the equivalent at time of reading) as both host and CMAKE compiler. This should allow you to build a consistently working QUDA. Other combinations, such as using ICC mixed with GCC or different versions of GCC, which is default auto-detected by CMake, will fail.
 
+Follow these instrcuctions: <https://github.com/lattice/quda/wiki/Building-QUDA-with-cmake>
 
 For tmLQCD, we still need to figure out if we can use the Intel compiler at the same time. For now, this configure line gets it built with GCC:
 
