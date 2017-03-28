@@ -11,7 +11,7 @@ OpenBLAS/0.2.19-LAPACK-3.6.1
 
 This allows you to compile QUDA with the MG enabled. Use ```/usr/local/software/jureca/Stages/2016b/software/GCCcore/5.4.0/bin/g++``` (or the equivalent at time of reading) as both host and CMAKE compiler. This should allow you to build a consistently working QUDA. Other combinations, such as using ICC mixed with GCC or different versions of GCC, which is default auto-detected by CMake, will fail.
 
-Follow these instrcuctions: <https://github.com/lattice/quda/wiki/Building-QUDA-with-cmake>
+Follow these instructions to build QUDA with the modern CMake build system: <https://github.com/lattice/quda/wiki/Building-QUDA-with-cmake>
 
 For tmLQCD, we still need to figure out if we can use the Intel compiler at the same time. For now, this configure line gets it built with GCC:
 
