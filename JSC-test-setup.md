@@ -6,6 +6,18 @@ tmLQCD uses the lemon library, https://github.com/etmc/lemon for parallel I/O. I
 
 These can be compiled using the usual ```configure/make``` steps and should be installed into local directories using ```--prefix``` and ```make install```. Note that two versions should be compiled: one using GCC for QUDA-enabled builds and one using ICC for QPHIX-enabled build.
 
+
+# Test configurations #
+
+The test configurations for these benchmarks are ETMC 2+1+1 configurations at two lattice spacings (~0.09 fm and ~0.065 fm) and have 32c64 and 48c96 lattice points respectively.
+
+| Ensemble | configurations | kappa_c | kappa_W |
+|----------|----------------|---------|---------|
+| A30.32   | 1000, 1200, 1600, 1800 | 0.163272 | 0.162 |
+| D15.48   | 100, 200, 300, 400, 500, 600 | 0.156361 | 0.1558 |
+
+In order for CG with the Wilson operator to converge in a few thousand iterations, we will use kappa=0.162 for A30.32 and kappa=0.1558 for D15.48.
+
 # QUDA #
 
 This test was set up on commit ```118f9421e03467e24549204c685f7168f05da61e``` of the **develop** branch of http://github.com/lattice/quda. There are some new features coming up in the **feature/rdma** branch which may have a significant impact on QUDA strong-scaling performance, but right now these are still in development.
@@ -80,14 +92,4 @@ $ make -j
 
 OpenMP support in the tmLQCD kernels (which will only be used to check the result) can be enabled by passing the ```--enable-omp``` flag to ```configure``` and any flags required by the compiler. Having multi-threading support built in will also speed up some initialisations.
 
-### Test configurations ###
-
-The test configurations for these benchmarks are ETMC 2+1+1 configurations at two lattice spacings (~0.09 fm and ~0.065 fm) and have 32c64 and 48c96 lattice points respectively.
-
-| Ensemble | configurations | kappa_c | kappa_W |
-|----------|----------------|---------|---------|
-| A30.32   | 1000, 1200, 1600, 1800 | 0.163272 | 0.162 |
-| D15.48   | 100, 200, 300, 400, 500, 600 | 0.156361 | 0.1558 |
-
-In order for CG with the Wilson operator to converge in a few thousand iterations, we will use kappa=0.162 for A30.32 and kappa=0.1558 for D15.48.
 
