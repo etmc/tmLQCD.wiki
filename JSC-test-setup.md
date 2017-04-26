@@ -53,7 +53,7 @@ $ cmake \
 $ make -j
 ```
 
-## Compilling tmLQCD with qUDA-support ##
+## Compilling tmLQCD with QUDA-support ##
 
 This test is based on commit 3f13f4575acbc2f6b783e0e1e715105afb1e27d0 of the **master** branch of https://github.com/etmc/tmLQCD. Because an optimized LAPACK library is not required for this test, we are using OpenBLAS for simplicity (note the loaded module).
 
@@ -66,8 +66,8 @@ $ autoconf              # only autoconf and perhaps aclocal should be executed
 $ mkdir build
 $ cd build
 $ configure --enable-halfspinor --enable-gaugecopy \                                                             
-  --with-lemondir=/homec/hbn28/hbn288/local/jureca/libs/lemon-gcc \
-  --with-limedir=/homec/hbn28/hbn288/local/jureca/libs/lime-gcc \
+  --with-lemondir=${PATH_TO_LEMON} \
+  --with-limedir=${PATH_TO_LIME} \
   --enable-mpi --with-mpidimension=4 --disable-omp \
   --disable-sse2 --disable-sse3 --enable-alignment=32 \
   --with-lapack="-lopenblas" \
@@ -75,4 +75,5 @@ $ configure --enable-halfspinor --enable-gaugecopy \
   CXXFLAGS="-O3 -march=haswell -mtune=haswell" \
   CXX=mpicxx --with-qudadir=${PATH_TO_QUDA} --with-cudadir=${EBROOTCUDA} \
   LDFLAGS=-lcuda
+$ make -j
 ```
