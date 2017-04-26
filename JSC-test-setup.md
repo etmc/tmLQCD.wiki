@@ -204,7 +204,7 @@ On KNL, thread-placement probably requires fine-tuning. On dual-socket machines,
 
 # Input files #
 
-The input files are located in this [gist](https://gist.github.com/kostrzewa/10715c8b8e4fb3dcae410777a99f144d)
+The input files are located in this [gist](https://gist.github.com/kostrzewa/10715c8b8e4fb3dcae410777a99f144d) and contain platform-related documentation in the form of comments.
 
 ### A30.32 ###
 
