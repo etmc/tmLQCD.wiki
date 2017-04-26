@@ -108,10 +108,29 @@ ${path_to_tmlqcd}/invert -v -f invert.A30.32.quda.input
 
 # QPHIX #
 
-
+This test is set up on top of commit 637091a8f80cc8dba7102a75208ee27f4fe1d97e of the **juelich_qphix-tmf** branch of https://github.com/kostrzewa/qphix.
 
 ## Compiling QPHIX
 
+Compilation proceeds using the autotools chain. QMP (https://github.com/usqcd-software/qmp) is a required dependency of QPHIX.
+
+```
+$ git clone https://github.com/kostrzewa/qphix
+$ cd qphix
+$ git checkout -b juelich_qphix-tmf origin/juelich_qphix-tmf  # depending on the git version, this may not work like this
+#
+# run aclocal, autoconf, automake etc.. to create configure and Makefile.in
+#
+$ mkdir build
+$ cd build
+$ CC=mpicc CXX=mpicxx \
+  ../configure --enable-openmp --enable-parallel-arch=parscalar --enable-soalen=4 \
+  --enable-proc=AVX2 --enable-twisted-mass \
+  --with-qmp=${path_to_qmp} \
+  --prefix=${installation_directory}
+$ make -j
+$ make install
+```
 
 
 ## Compiling QPHIX-enabled tmLQCD
