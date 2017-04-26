@@ -92,6 +92,20 @@ $ make -j
 
 OpenMP support in the tmLQCD kernels (which will only be used to check the result) can be enabled by passing the ```--enable-omp``` flag to ```configure``` and any flags required by the compiler. Having multi-threading support built in will also speed up some initialisations.
 
+## Running QUDA-enabled tmLQCD ##
+
+If the job scheduler exports the environment automatically, running can be as simple as shown below for two Jureca nodes.
+
+```
+# load modules ...
+# QUDA needs a path to store the results of the auto-tuning step
+export QUDA_RESOURCE_PATH=${path_to_quda_tunecache}
+mkdir -p ${QUDA_RESOURCE_PATH}
+QUDA_ENABLE_P2P=1 MV2_USE_CUDA=1 OMP_NUM_THREADS=12 \
+srun --ntasks=8 --ntasks-per-node=4 --cpus-per-task=1 \
+${path_to_tmlqcd}/invert -v -f invert.A30.32.quda.input
+```
+
 # Input files #
 
 The input files are located in this [gist](https://gist.github.com/kostrzewa/10715c8b8e4fb3dcae410777a99f144d)
