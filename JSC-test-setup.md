@@ -92,4 +92,10 @@ $ make -j
 
 OpenMP support in the tmLQCD kernels (which will only be used to check the result) can be enabled by passing the ```--enable-omp``` flag to ```configure``` and any flags required by the compiler. Having multi-threading support built in will also speed up some initialisations.
 
+## Input files 
 
+### A30.32 ###
+
+
+
+### D15.48 ###
