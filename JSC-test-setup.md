@@ -106,6 +106,17 @@ srun --ntasks=8 --ntasks-per-node=4 --cpus-per-task=1 \
 ${path_to_tmlqcd}/invert -v -f invert.A30.32.quda.input
 ```
 
+# QPHIX #
+
+The qphix-enabled benchmark is based on commmit 
+
+## Compiling QPHIX
+
+## Compiling QPHIX-enabled tmLQCD
+
+## Running QPHIX-enabled tmLQCD
+
+
 # Input files #
 
 The input files are located in this [gist](https://gist.github.com/kostrzewa/10715c8b8e4fb3dcae410777a99f144d)
