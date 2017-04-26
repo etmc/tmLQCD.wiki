@@ -1,4 +1,4 @@
-This document describes how to set up a special test version of tmLQCD linked against QUDA and another one linked against QPHIX to perform benchmarks and scaling tests.
+This document describes how to set up a special test version of tmLQCD linked against QUDA and another one linked against QPHIX to perform benchmarks and scaling tests. The benchmarks are based on inversions using the plain Wilson operator.
 
 # tmLQCD dependencies #
 
@@ -77,3 +77,17 @@ $ configure --enable-halfspinor --enable-gaugecopy \
   LDFLAGS=-lcuda
 $ make -j
 ```
+
+OpenMP support in the tmLQCD kernels (which will only be used to check the result) can be enabled by passing the ```--enable-omp``` flag to ```configure``` and any flags required by the compiler. Having multi-threading support built in will also speed up some initialisations.
+
+### Test configurations ###
+
+The test configurations for these benchmarks are ETMC 2+1+1 configurations at two lattice spacings (~0.09 fm and ~0.065 fm) and have 32c64 and 48c96 lattice points respectively.
+
+| Ensemble | configurations | kappa_c |
+|----------|----------------|---------|
+| A30.32   | 1000, 1200, 1400, 1600, 1800 | 0.163272 |
+| D15.48   | 100, 200, 300, 400, 500, 600 | 0.156361 |
+
+In order for the Wilson operator to converge, we will use kappa=0.162 for A30.32 and kappa=
+
