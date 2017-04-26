@@ -70,8 +70,8 @@ $ make -j
 This test is based on commit 3f13f4575acbc2f6b783e0e1e715105afb1e27d0 of the **master** branch of https://github.com/etmc/tmLQCD. Because an optimized LAPACK library is not required for this test, we are using OpenBLAS for simplicity (note the loaded module).
 
 ```
-$ git clone https://github.com/etmc/tmLQCD
-$ cd tmLQCD
+$ git clone https://github.com/etmc/tmLQCD tmLQCD.quda
+$ cd tmLQCD.quda
 $ autoconf              # only autoconf and perhaps aclocal should be executed
                         # tmLQCD does not use the full autotools chain
                         # this generates 'configure'
@@ -115,14 +115,14 @@ This test is set up on top of commit 637091a8f80cc8dba7102a75208ee27f4fe1d97e of
 Compilation proceeds using the autotools chain. QMP (https://github.com/usqcd-software/qmp) is a required dependency of QPHIX.
 
 ```
-$ git clone https://github.com/kostrzewa/qphix
+$ git clone -b juelich_qphix-tmf https://github.com/kostrzewa/qphix
 $ cd qphix
-$ git checkout -b juelich_qphix-tmf origin/juelich_qphix-tmf  # depending on the git version, this may not work like this
 #
 # run aclocal, autoconf, automake etc.. to create configure and Makefile.in
 #
 $ mkdir build
 $ cd build
+# for KNL, --enable-proc=AVX512
 $ CC=mpicc CXX=mpicxx \
   ../configure --enable-openmp --enable-parallel-arch=parscalar --enable-soalen=4 \
   --enable-proc=AVX2 --enable-twisted-mass \
@@ -132,12 +132,34 @@ $ make -j
 $ make install
 ```
 
-
 ## Compiling QPHIX-enabled tmLQCD
 
 The qphix-enabled benchmark is based on commmit 581f25f84c30725a7982516c04e763cb9d9275c9 of the **juelich_qphix_devel** branch of https://github.com/kostrzewa/tmLQCD
 
 _Note by BaKo (2017.04.26): there is still a bug in this branch because it seems that something is attempting to initialise a QMP or QPHIX component multiple times when more than one inversion is attempted in one launch of the executable. This will be fixed and the information above will be adjusted accordingly._
+
+```
+$ git clone -b juelich_qphix_devel https://github.com/kostrzewa/tmLQCD tmLQCD.qphix
+$ cd tmLQCD.qphix
+# run at most aclocal and autoconf, tmLQCD does not use the full autotools set
+$ [aclocal], autoconf
+$ mkdir build
+$ cd build
+# note that one could also simply use OpenBLAS here
+$ ../configure --with-limedir=${path_to_lime} \
+  --with-lemondir=${path_to_lemon} \
+  --with-mpidimension=4 --enable-omp --enable-mpi \
+  --disable-sse2 --disable-sse3 \
+  --with-lapack="-Wl,--start-group ${MKLROOT}/lib/intel64/libmkl_intel_lp64.a ${MKLROOT}/lib/intel64/libmkl_core.a ${MKLROOT}/lib/intel64/libmkl_intel_thread.a -Wl,--end-group -lpthread -lm -ldl" \
+  --enable-halfspinor --enable-gaugecopy \
+  --with-qphixdir=${path_to_qphix} \
+  --with-qmpdir=${path_to_qmp} \
+  CC=mpicc CXX=mpicxx F77=ifort \
+  CFLAGS="-O3 -std=c99 q-openmp -mtune=haswell" \
+  CXXFLAGS="-O3 -std=c++11 -qopenmp -mtune=haswell" \
+  LDFLAGS="-qopenmp"
+$ make -j
+```
 
 ## Running QPHIX-enabled tmLQCD
 
