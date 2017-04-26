@@ -92,10 +92,16 @@ $ make -j
 
 OpenMP support in the tmLQCD kernels (which will only be used to check the result) can be enabled by passing the ```--enable-omp``` flag to ```configure``` and any flags required by the compiler. Having multi-threading support built in will also speed up some initialisations.
 
-## Input files 
+# Input files #
+
+The input files are located in this [gist]<https://gist.github.com/kostrzewa/10715c8b8e4fb3dcae410777a99f144d>
 
 ### A30.32 ###
 
-
+[invert.A30.32.quda.input]<https://gist.github.com/kostrzewa/10715c8b8e4fb3dcae410777a99f144d#file-invert-a30-32-quda-input>
+[invert.A30.32.qphix.input]<https://gist.github.com/kostrzewa/10715c8b8e4fb3dcae410777a99f144d#file-invert-a30-32-qphix-input>
 
 ### D15.48 ###
+
+[invert.D15.48.quda.input]<https://gist.github.com/kostrzewa/10715c8b8e4fb3dcae410777a99f144d#file-invert-d15-48-quda-input>
+[invert.D15.48.qphix.input]<https://gist.github.com/kostrzewa/10715c8b8e4fb3dcae410777a99f144d#file-invert-d15-48-qphix-input>
