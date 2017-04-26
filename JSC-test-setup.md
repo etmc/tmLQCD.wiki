@@ -65,7 +65,7 @@ $ cmake \
 $ make -j
 ```
 
-## Compilling tmLQCD with QUDA-support ##
+## Compiling tmLQCD with QUDA-support ##
 
 This test is based on commit 3f13f4575acbc2f6b783e0e1e715105afb1e27d0 of the **master** branch of https://github.com/etmc/tmLQCD. Because an optimized LAPACK library is not required for this test, we are using OpenBLAS for simplicity (note the loaded module).
 
