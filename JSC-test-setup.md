@@ -217,5 +217,3 @@ The input files are located in this [gist](https://gist.github.com/kostrzewa/107
 [invert.D15.48.quda.input](https://gist.github.com/kostrzewa/10715c8b8e4fb3dcae410777a99f144d#file-invert-d15-48-quda-input)
 
 [invert.D15.48.qphix.input](https://gist.github.com/kostrzewa/10715c8b8e4fb3dcae410777a99f144d#file-invert-d15-48-qphix-input)
-
-[text](url)
