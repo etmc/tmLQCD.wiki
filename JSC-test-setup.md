@@ -70,6 +70,14 @@ $ make -j
 This test is based on commit 3f13f4575acbc2f6b783e0e1e715105afb1e27d0 of the **master** branch of https://github.com/etmc/tmLQCD. Because an optimized LAPACK library is not required for this test, we are using OpenBLAS for simplicity (note the loaded module).
 
 ```
+$ module list
+  Currently Loaded Modules:
+  1) CUDA/8.0.44    (g)   6) MVAPICH2/2.2-GDR             (g)
+  2) GCCcore/.5.4.0       7) flex/2.6.0
+  3) binutils/.2.27       8) ncurses/.6.0
+  4) GCC/5.4.0            9) CMake/3.6.2
+  5) Bison/.3.0.4        10) OpenBLAS/0.2.19-LAPACK-3.6.1
+
 $ git clone https://github.com/etmc/tmLQCD tmLQCD.quda
 $ cd tmLQCD.quda
 $ autoconf              # only autoconf and perhaps aclocal should be executed
@@ -115,6 +123,16 @@ This test is set up on top of commit 637091a8f80cc8dba7102a75208ee27f4fe1d97e of
 Compilation proceeds using the autotools chain. QMP (https://github.com/usqcd-software/qmp) is a required dependency of QPHIX.
 
 ```
+$ module list
+ 
+  Currently Loaded Modules:
+    1) GCCcore/.5.4.0                7) ParaStationMPI/5.1.5-1
+    2) binutils/.2.27                8) Bison/.3.0.4
+    3) icc/.2017.0.098-GCC-5.4.0     9) flex/2.6.0
+    4) ifort/.2017.0.098-GCC-5.4.0  10) ncurses/.6.0
+    5) Intel/2017.0.098-GCC-5.4.0   11) CMake/3.6.2
+    6) pscom/.Default               12) imkl/2017.0.098
+
 $ git clone -b juelich_qphix-tmf https://github.com/kostrzewa/qphix
 $ cd qphix
 #
@@ -141,6 +159,16 @@ _Note by BaKo (2017.04.26): there is still a bug in this branch because it seems
 In the commands below, the usage of MKL is completely optional, no LAPACK routines will be called during the benchmark. OpenBLAS would be just as good.
 
 ```
+$ module list
+ 
+  Currently Loaded Modules:
+    1) GCCcore/.5.4.0                7) ParaStationMPI/5.1.5-1
+    2) binutils/.2.27                8) Bison/.3.0.4
+    3) icc/.2017.0.098-GCC-5.4.0     9) flex/2.6.0
+    4) ifort/.2017.0.098-GCC-5.4.0  10) ncurses/.6.0
+    5) Intel/2017.0.098-GCC-5.4.0   11) CMake/3.6.2
+    6) pscom/.Default               12) imkl/2017.0.098
+
 $ git clone -b juelich_qphix_devel https://github.com/kostrzewa/tmLQCD tmLQCD.qphix
 $ cd tmLQCD.qphix
 # run at most aclocal and autoconf, tmLQCD does not use the full autotools set
@@ -161,7 +189,6 @@ $ ../configure --with-limedir=${path_to_lime} \
   LDFLAGS="-qopenmp"
 $ make -j
 ```
-
 ## Running QPHIX-enabled tmLQCD
 
 With a job scheduler which automatically exports the environment, running QPHIX-enabled tmLQCD can be done as below for two Jureca nodes.
@@ -172,6 +199,8 @@ OMP_NUM_THREADS=12 KMP_AFFINITY=balanced srun --ntasks=4 --ntasks-per-node=2 \
 --cpus-per-task=12 \
 ${path_to_tmLQCD}/invert -v -f invert.A30.32.qphix.input
 ```
+
+On KNL, thread-placement probably requires fine-tuning. On dual-socket machines, it is generally beneficial to have two MPI tasks per node.
 
 # Input files #
 
