@@ -43,6 +43,6 @@ $ cmake \
   -DQUDA_MPI=ON \
   -DQUDA_INTERFACE_MILC=OFF \
   -DQUDA_INTERFACE_QDP=ON \
-  ..
+  ..     # the sources are in the parent directory
 $ make -j
 ```
