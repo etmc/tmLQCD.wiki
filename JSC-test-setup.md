@@ -138,6 +138,8 @@ The qphix-enabled benchmark is based on commmit 581f25f84c30725a7982516c04e763cb
 
 _Note by BaKo (2017.04.26): there is still a bug in this branch because it seems that something is attempting to initialise a QMP or QPHIX component multiple times when more than one inversion is attempted in one launch of the executable. This will be fixed and the information above will be adjusted accordingly._
 
+In the commands below, the usage of MKL is completely optional, no LAPACK routines will be called during the benchmark. OpenBLAS would be just as good.
+
 ```
 $ git clone -b juelich_qphix_devel https://github.com/kostrzewa/tmLQCD tmLQCD.qphix
 $ cd tmLQCD.qphix
@@ -145,7 +147,6 @@ $ cd tmLQCD.qphix
 $ [aclocal], autoconf
 $ mkdir build
 $ cd build
-# note that one could also simply use OpenBLAS here
 $ ../configure --with-limedir=${path_to_lime} \
   --with-lemondir=${path_to_lemon} \
   --with-mpidimension=4 --enable-omp --enable-mpi \
@@ -163,6 +164,14 @@ $ make -j
 
 ## Running QPHIX-enabled tmLQCD
 
+With a job scheduler which automatically exports the environment, running QPHIX-enabled tmLQCD can be done as below for two Jureca nodes.
+
+```
+## load modules
+OMP_NUM_THREADS=12 KMP_AFFINITY=balanced srun --ntasks=4 --ntasks-per-node=2 \
+--cpus-per-task=12 \
+${path_to_tmLQCD}/invert -v -f invert.A30.32.qphix.input
+```
 
 # Input files #
 
