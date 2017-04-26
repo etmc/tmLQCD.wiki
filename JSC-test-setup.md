@@ -1,5 +1,11 @@
 This document describes how to set up a special test version of tmLQCD linked against QUDA and another one linked against QPHIX to perform benchmarks and scaling tests.
 
+# tmLQCD dependencies #
+
+tmLQCD uses the lemon library, https://github.com/etmc/lemon for parallel I/O. In addition, the lime library is required: https://github.com/usqcd-software/c-lime.
+
+These can be compiled using the usual ```configure/make``` steps and should be installed into local directories using ```--prefix``` and ```make install```. Note that two versions should be compiled: one using GCC for QUDA-enabled builds and one using ICC for QPHIX-enabled build.
+
 # QUDA #
 
 This test was set up on commit ```118f9421e03467e24549204c685f7168f05da61e``` of the **develop** branch of http://github.com/lattice/quda. There are some new features coming up in the **feature/rdma** branch which may have a significant impact on QUDA strong-scaling performance, but right now these are still in development.
@@ -45,4 +51,28 @@ $ cmake \
   -DQUDA_INTERFACE_QDP=ON \
   ..     # the sources are in the parent directory
 $ make -j
+```
+
+## Compilling tmLQCD with qUDA-support ##
+
+This test is based on commit 3f13f4575acbc2f6b783e0e1e715105afb1e27d0 of the **master** branch of https://github.com/etmc/tmLQCD. Because an optimized LAPACK library is not required for this test, we are using OpenBLAS for simplicity (note the loaded module).
+
+```
+$ git clone https://github.com/etmc/tmLQCD
+$ cd tmLQCD
+$ autoconf              # only autoconf and perhaps aclocal should be executed
+                        # tmLQCD does not use the full autotools chain
+                        # this generates 'configure'
+$ mkdir build
+$ cd build
+$ configure --enable-halfspinor --enable-gaugecopy \                                                             
+  --with-lemondir=/homec/hbn28/hbn288/local/jureca/libs/lemon-gcc \
+  --with-limedir=/homec/hbn28/hbn288/local/jureca/libs/lime-gcc \
+  --enable-mpi --with-mpidimension=4 --disable-omp \
+  --disable-sse2 --disable-sse3 --enable-alignment=32 \
+  --with-lapack="-lopenblas" \
+  F77=gfortran CC=mpicc CFLAGS="-std=c99 -O3 -march=haswell -mtune=haswell" \
+  CXXFLAGS="-O3 -march=haswell -mtune=haswell" \
+  CXX=mpicxx --with-qudadir=${PATH_TO_QUDA} --with-cudadir=${EBROOTCUDA} \
+  LDFLAGS=-lcuda
 ```
