@@ -65,7 +65,7 @@ $ cmake \
 $ make -j
 ```
 
-## Compiling tmLQCD with QUDA-support ##
+## Compiling QUDA-enabled tmLQCD ##
 
 This test is based on commit 3f13f4575acbc2f6b783e0e1e715105afb1e27d0 of the **master** branch of https://github.com/etmc/tmLQCD. Because an optimized LAPACK library is not required for this test, we are using OpenBLAS for simplicity (note the loaded module).
 
@@ -108,11 +108,17 @@ ${path_to_tmlqcd}/invert -v -f invert.A30.32.quda.input
 
 # QPHIX #
 
-The qphix-enabled benchmark is based on commmit 
+
 
 ## Compiling QPHIX
 
+
+
 ## Compiling QPHIX-enabled tmLQCD
+
+The qphix-enabled benchmark is based on commmit 581f25f84c30725a7982516c04e763cb9d9275c9 of the **juelich_qphix_devel** branch of https://github.com/kostrzewa/tmLQCD
+
+_Note by BaKo (2017.04.26): there is still a bug in this branch because it seems that something is attempting to initialise a QMP or QPHIX component multiple times when more than one inversion is attempted in one launch of the executable. This will be fixed and the information above will be adjusted accordingly._
 
 ## Running QPHIX-enabled tmLQCD
 
