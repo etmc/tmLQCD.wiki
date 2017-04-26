@@ -1,1 +1,48 @@
 This document describes how to set up a special test version of tmLQCD linked against QUDA and another one linked against QPHIX to perform benchmarks and scaling tests.
+
+# QUDA #
+
+This test was set up on commit ```118f9421e03467e24549204c685f7168f05da61e``` of the **develop** branch of http://github.com/lattice/quda. There are some new features coming up in the **feature/rdma** branch which may have a significant impact on QUDA strong-scaling performance, but right now these are still in development.
+
+In any case, in order to maximise QUDA performance at scale, the recommendations of https://github.com/lattice/quda/wiki/Multi-GPU-Support should be followed.
+
+## Compiling QUDA ##
+
+QUDA can currently not be compiled using the Intel compiler, we are thus proceeding with GCC. For concreteness, these instructions are for Jureca.
+
+```
+$ module list
+  Currently Loaded Modules:
+  1) CUDA/8.0.44    (g)   6) MVAPICH2/2.2-GDR             (g)
+  2) GCCcore/.5.4.0       7) flex/2.6.0
+  3) binutils/.2.27       8) ncurses/.6.0
+  4) GCC/5.4.0            9) CMake/3.6.2
+  5) Bison/.3.0.4        10) OpenBLAS/0.2.19-LAPACK-3.6.1
+
+$ git clone https://github.com/lattice/quda
+$ cd quda
+$ mkdir build
+$ cd build
+$ cmake \
+  -DCMAKE_CXX_COMPILER=/usr/local/software/jureca/Stages/2016b/software/GCCcore/5.4.0/bin/g++ \
+  -DCMAKE_C_COMPILER=/usr/local/software/jureca/Stages/2016b/software/GCCcore/5.4.0/bin/gcc \
+  -DCUDA_HOST_COMPILER=/usr/local/software/jureca/Stages/2016b/software/GCCcore/5.4.0/bin/g++ \
+  -DCUDA_NVCC_EXECUTABLE=/usr/local/software/jureca/Stages/2016b/software/CUDA/8.0.44/bin/nvcc \
+  -DMPI_CXX_COMPILER=/usr/local/software/jureca/Stages/2016b/software/MVAPICH2/2.2-GCC-5.4.0-GDR/bin/mpicxx \
+  -DMPI_C_COMPILER=/usr/local/software/jureca/Stages/2016b/software/MVAPICH2/2.2-GCC-5.4.0-GDR/bin/mpicc \
+  -DQUDA_DIRAC_CLOVER=ON \
+  -DQUDA_DIRAC_DOMAIN_WALL=OFF \
+  -DQUDA_DIRAC_NDEG_TWISTED_MASS=ON \
+  -DQUDA_DIRAC_STAGGERED=OFF \
+  -DQUDA_DIRAC_TWISTED_CLOVER=ON \
+  -DQUDA_DIRAC_TWISTED_MASS=ON \
+  -DQUDA_DIRAC_WILSON=ON \
+  -DQUDA_DYNAMIC_CLOVER=ON \
+  -DQUDA_GPU_COMMS=ON \
+  -DQUDA_GPU_DIRECT=ON \
+  -DQUDA_MPI=ON \
+  -DQUDA_INTERFACE_MILC=OFF \
+  -DQUDA_INTERFACE_QDP=ON \
+  ..
+$ make -j
+```
