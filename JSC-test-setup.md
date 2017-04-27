@@ -152,9 +152,7 @@ $ make install
 
 ## Compiling QPHIX-enabled tmLQCD
 
-The qphix-enabled benchmark is based on commmit 581f25f84c30725a7982516c04e763cb9d9275c9 of the **juelich_qphix_devel** branch of https://github.com/kostrzewa/tmLQCD
-
-_Note by BaKo (2017.04.26): there is still a bug in this branch because it seems that something is attempting to initialise a QMP or QPHIX component multiple times when more than one inversion is attempted in one launch of the executable. This will be fixed and the information above will be adjusted accordingly._
+The qphix-enabled benchmark is based on commmit edb1c1429adbe9e3e4364288633eac9a50d4d0e5 of the **juelich_qphix_devel** branch of https://github.com/kostrzewa/tmLQCD
 
 In the commands below, the usage of MKL is completely optional, no LAPACK routines will be called during the benchmark. OpenBLAS would be just as good.
 
