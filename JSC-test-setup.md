@@ -180,7 +180,7 @@ $ ../configure --with-limedir=${path_to_lime} \
   --with-qphixdir=${path_to_qphix} \
   --with-qmpdir=${path_to_qmp} \
   CC=mpicc CXX=mpicxx F77=ifort \
-  CFLAGS="-O3 -std=c99 q-openmp -mtune=haswell" \
+  CFLAGS="-O3 -std=c99 -qopenmp -mtune=haswell" \
   CXXFLAGS="-O3 -std=c++11 -qopenmp -mtune=haswell" \
   LDFLAGS="-qopenmp"
 $ make -j
