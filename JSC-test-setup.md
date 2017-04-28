@@ -135,9 +135,7 @@ $ module list
 
 $ git clone -b juelich_qphix-tmf https://github.com/kostrzewa/qphix
 $ cd qphix
-#
-# run aclocal, autoconf, automake etc.. to create configure and Makefile.in
-#
+$ autoreconf -fi # generate all necessary autotools files
 $ mkdir build
 $ cd build
 # for KNL, --enable-proc=AVX512
