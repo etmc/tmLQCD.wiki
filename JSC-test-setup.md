@@ -185,6 +185,9 @@ $ ../configure --with-limedir=${path_to_lime} \
   LDFLAGS="-qopenmp"
 $ make -j
 ```
+
+In ```CFLAGS``` and ```CXXFLAGS```, it would probably be better not to use the gcc-compatible ```-mtune``` and rely instead on ```-axCORE-AVX2``` or ```-axMIC-AVX512``` for Haswell/Broadwell and KNL respectively.
+
 ## Running QPHIX-enabled tmLQCD
 
 With a job scheduler which automatically exports the environment, running QPHIX-enabled tmLQCD can be done as below for two Jureca nodes.
