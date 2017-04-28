@@ -180,13 +180,13 @@ $ ../configure --with-limedir=${path_to_lime} \
   --with-qphixdir=${path_to_qphix} \
   --with-qmpdir=${path_to_qmp} \
   CC=mpicc CXX=mpicxx F77=ifort \
-  CFLAGS="-O3 -std=c99 -qopenmp -mtune=haswell" \
-  CXXFLAGS="-O3 -std=c++11 -qopenmp -mtune=haswell" \
+  CFLAGS="-O3 -std=c99 -qopenmp -axCORE-AVX2" \
+  CXXFLAGS="-O3 -std=c++11 -qopenmp -axCORE-AVX2" \
   LDFLAGS="-qopenmp"
 $ make -j
 ```
 
-In ```CFLAGS``` and ```CXXFLAGS```, it would probably be better not to use the gcc-compatible ```-mtune``` and rely instead on ```-axCORE-AVX2``` or ```-axMIC-AVX512``` for Haswell/Broadwell and KNL respectively.
+For KNL, one would probably use ```-axMIC-AVX512``` in CFLAGS and CXXFLAGS.
 
 ## Running QPHIX-enabled tmLQCD
 
