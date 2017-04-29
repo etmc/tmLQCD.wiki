@@ -116,7 +116,7 @@ ${path_to_tmlqcd}/invert -v -f invert.A30.32.quda.input
 
 # QPHIX #
 
-This test is set up on top of commit 637091a8f80cc8dba7102a75208ee27f4fe1d97e of the **juelich_qphix-tmf** branch of https://github.com/kostrzewa/qphix.
+This test is set up on top of commit dd937915e507c5eb87e7f4c42c76a6103adda3c1 of the **juelich_qphix-tmf** branch of https://github.com/kostrzewa/qphix.
 
 ## Compiling QPHIX
 
