@@ -118,9 +118,20 @@ ${path_to_tmlqcd}/invert -v -f invert.A30.32.quda.input
 
 This test is set up on top of commit dd937915e507c5eb87e7f4c42c76a6103adda3c1 of the **juelich_qphix-tmf** branch of https://github.com/kostrzewa/qphix.
 
+## Compiling QMP
+
+QMP (https://github.com/usqcd-software/qmp) is a required dependency of QPHIX. Make sure to use the ```MPI``` comms type (the default is ```SINGLE```):
+
+```
+$ cd $qmp_build_dir
+$ CC=mpicc ${path_to_qmp_source}/configure --prefix=${qmp_installation_dir} CFLAGS=-std=c99 --with-qmp-comms-type=MPI
+$ make
+$ make install
+```
+
 ## Compiling QPHIX
 
-Compilation proceeds using the autotools chain. QMP (https://github.com/usqcd-software/qmp) is a required dependency of QPHIX.
+Compilation proceeds using the autotools chain. 
 
 ```
 $ module list
