@@ -191,13 +191,13 @@ $ ../configure --with-limedir=${path_to_lime} \
   --with-qphixdir=${path_to_qphix} \
   --with-qmpdir=${path_to_qmp} \
   CC=mpicc CXX=mpicxx F77=ifort \
-  CFLAGS="-O3 -std=c99 -qopenmp -axCORE-AVX2" \
-  CXXFLAGS="-O3 -std=c++11 -qopenmp -axCORE-AVX2" \
+  CFLAGS="-O3 -std=c99 -qopenmp -xCORE-AVX2 -axCORE-AVX2" \
+  CXXFLAGS="-O3 -std=c++11 -qopenmp -xCORE-AVX2 -axCORE-AVX2" \
   LDFLAGS="-qopenmp"
 $ make -j
 ```
 
-For KNL, one would probably use ```-axMIC-AVX512``` in CFLAGS and CXXFLAGS.
+For KNL, one would probably use ```-xMIC-AVX512 -axMIC-AVX512``` in CFLAGS and CXXFLAGS.
 
 ## Running QPHIX-enabled tmLQCD
 
