@@ -20,6 +20,8 @@ The strong scaling does not work as expected, either. We have run 270 jobs with 
 
 One would expect a straight line from the origin, the actual results are rather unsatisfying. Also the absolute numbers are fairly low. We have seen results from other KNL machines, namely an early [Cori](http://www.nersc.gov/users/computational-systems/cori/) and [Frioul](https://www.cines.fr/un-nouveau-prototype-pour-le-calcul/). There the scaling is much better, also the total performance is better.
 
+One would expect that up to 64 nodes or so, one would be able to keep around 150-200 Gflop/s per node in single precision, or, in other words, achieve around 10 Tflop/s on 64 nodes. (which is a factor of 10 more than what is observed!)
+
 # Test Setup
 
 ## Installing the Software
