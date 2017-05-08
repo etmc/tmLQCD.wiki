@@ -18,19 +18,23 @@ The strong scaling does not work as expected, either. We have run 270 jobs with 
 
 ![](https://i.imgur.com/penDZ6s.png)
 
-One would expect a straight line from the origin, the actual results are rather unsatisfying.
+One would expect a straight line from the origin, the actual results are rather unsatisfying. Also the absolute numbers are fairly low. We have seen results from other KNL machines, namely an early [Cori](http://www.nersc.gov/users/computational-systems/cori/) and [Frioul](https://www.cines.fr/un-nouveau-prototype-pour-le-calcul/). There the scaling is much better, also the total performance is better.
 
 # Test Setup
 
 ## Installing the Software
 
-For the tests one need to compile QPhiX and its dependencies QDP++ and libxml2. Easiest is to use the [bootstrap script](https://github.com/martin-ueding/chroma-auxiliary-scripts/blob/master/compilation/bootstrap-marconi.sh). That will load the appropriate compiler module, download and install all the dependencies.
+For the tests one need to compile QPhiX and its dependencies QDP++ and libxml2. Easiest is to use the [bootstrap script](https://github.com/martin-ueding/chroma-auxiliary-scripts/blob/master/compilation/bootstrap-marconi.sh). That will load the appropriate compiler module, download and install all the dependencies (QMP, libxml2, QDP++).
+
+The git submodules of QDP++ are fetched via SSH from GitHub. This means that you have to register a SSH key from the frontend with GitHub. If you do not want to add the frontend SSH key to your GitHub account, just create some dummy repository and add that SSH key as a “deploy key”. If you get errors like “access denied, public key”, this is where it comes from.
+
+If you have problems with the compilation script, please contact Martin Ueding via ueding@hiskp.uni-bonn.de.
 
 ## Testing Parameters
 
 Physical options:
 
-- Lattice size: 48³×96
+- Lattice size: `XYZT = 48³×96`
 - Precision: `double`, `float`
 
 Single node options:
@@ -43,4 +47,16 @@ Single node options:
 Multi node options:
 
 - Up to 72 nodes
-- Geometries **TODO**
+- Geometry parameters `-geom gx gy gz gt`.
+
+The local lattice size is `x = X / gx`, `y = Y / gy`, and so forth. Unfortunately, there are lots of constraints to take into account when choosing the domain decomposition. These are:
+
+- `x % soalen == 0`
+- `y % by == 0`
+- `z % bz == 0`
+- `soalen % veclen == 0`
+- `gx * gy * gz * gt == number_of_ranks`
+
+There are various ways to factor a fixed number of ranks. From our experience, it is best to choose `gx < gy < gz < gt`, or at least somewhat in that direction. It is hard to say exactly how to choose these factors, therefore the scripts (below) will generate all possibilities for you.
+
+There are [benchmarking scripts](https://github.com/martin-ueding/chroma-auxiliary-scripts/tree/master/benchmark) that can generate job files for Marconi A2. These will have to be adapted for the particular tests that one wants to run.
