@@ -161,7 +161,7 @@ $ make install
 
 ## Compiling QPHIX-enabled tmLQCD
 
-The qphix-enabled benchmark is based on commmit edb1c1429adbe9e3e4364288633eac9a50d4d0e5 of the **juelich_qphix_devel** branch of https://github.com/kostrzewa/tmLQCD
+The qphix-enabled benchmark is based on commmit 996046b8a794b7587ca9af4d984120e0899580c9 of the **juelich_qphix_devel** branch of https://github.com/kostrzewa/tmLQCD
 
 In the commands below, the usage of MKL is completely optional, no LAPACK routines will be called during the benchmark. OpenBLAS would be just as good.
 
