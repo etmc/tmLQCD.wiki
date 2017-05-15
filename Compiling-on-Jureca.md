@@ -1,6 +1,6 @@
 As of May 15th 2017, compilation on Jureca works well as follows.
 
-=== Modules ===
+### Modules 
 
 There were issues with Intel MPI in the past, so Parastation MPI is recommended right now. The required set of modules may be loaded via:
 
@@ -15,7 +15,7 @@ which should result in the following list of modules being loaded:
   2) binutils/.2.28 (H)   5) ifort/.2017.2.174-GCC-5.4.0 (H)   8) ParaStationMPI/5.1.9-1      11) Bison/.3.0.4     (H)
   3) StdEnv         (H)   6) Intel/2017.2.174-GCC-5.4.0        9) imkl/2017.2.174             12) flex/2.6.3
 ```
-=== Configuring and compiling tmLQCD ===
+### Configuring and compiling tmLQCD
 
 Having compiled and installed lime and lemon with the above module set, one can proceed to configure and compile tmLQCD.
 
