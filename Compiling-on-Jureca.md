@@ -26,7 +26,7 @@ $ mkdir build
 $ cd build
 $ ../configure --with-limedir=${lime_install_dir} --with-lemondir=${lemon_install_dir} \
 --with-mpidimension=4 --enable-omp --enable-mpi --disable-sse2 --disable-sse3 \
---with-lapack=" -Wl,--start-group ${MKLROOT}/lib/intel64/libmkl_intel_lp64.a ${MKLROOT}/lib/intel64/libmkl_intel_thread.a ${MKLROOT}/lib/intel64/libmkl_core.a -Wl,--end-group -liomp5 -lpthread -lm -ldl" \
+--with-lapack="-Wl,--start-group ${MKLROOT}/lib/intel64/libmkl_intel_lp64.a ${MKLROOT}/lib/intel64/libmkl_intel_thread.a ${MKLROOT}/lib/intel64/libmkl_core.a -Wl,--end-group -liomp5 -lpthread -lm -ldl" \
 --enable-halfspinor --enable-gaugecopy \
 CC=mpicc CFLAGS="-O3 -xCORE-AVX2 -fma -std=c99"
 $ make -j8
