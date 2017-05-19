@@ -21,7 +21,7 @@ Having compiled and installed lime and lemon with the above module set, one can 
 
 ### Without multi-threading
 
-tmLQCD is generally fastest on (Intel Xeon & [fat,pruned]-tree network) without multi-threading, although threads can be used to significantly extend the strong-scaling region, if necessary.
+tmLQCD is generally fastest on (Intel Xeon & [fat,pruned]-tree network) **without** multi-threading, although threads can be used to significantly extend the strong-scaling region, if necessary.
 
 ```
 $ cd ${path_to_tmlqcd_sources}
