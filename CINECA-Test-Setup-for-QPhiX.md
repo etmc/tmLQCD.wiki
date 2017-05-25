@@ -38,15 +38,17 @@ Physical options:
 
 - Lattice size: `XYZT = 48³×96`
 - Precision: `double`, `float`
+- Dslash performance measurement: `-dslash`
+- Conjugate Gradient performance measurement: `-cg`
 
 Single node options:
 
 - SoA length: 4, 8
 - SMT Threads: 4
 - Blocking: `-by 4 -bz 4`
-- Paddung: `-pxy 1 -pxyz 0`
+- Padding: `-pxy 1 -pxyz 0`
 
-Multi node options:
+### Domain Decomposition / Number of MPI Ranks
 
 - Up to 72 nodes
 - Geometry parameters `-geom gx gy gz gt`.
@@ -58,6 +60,16 @@ The local lattice size is `x = X / gx`, `y = Y / gy`, and so forth. Unfortunatel
 - `z % bz == 0`
 - `soalen % veclen == 0`
 - `gx * gy * gz * gt == number_of_ranks`
+
+From the DDalphaAMG library, we also get additional constraints:
+
+- Local lattice site must be at least 8 for three directions, one direction must be 16. Choosing `x >= 16` and `y >= 8`, `z >= 8` and `t >= 8` is probably the best variant for QPhiX.
+
+| Lattice Size | Maximum Ranks | Total Ranks |
+| --- | --- | --- |
+| 32²×64 | 2×4×4×8 | 256 |
+| 48³×96 | 3×6×6×12 | 1296 |
+| 64³×128 | 4×8×8×16 | 65536 |
 
 There are various ways to factor a fixed number of ranks. From our experience, it is best to choose `gx < gy < gz < gt`, or at least somewhat in that direction. It is hard to say exactly how to choose these factors, therefore the scripts (below) will generate all possibilities for you.
 
