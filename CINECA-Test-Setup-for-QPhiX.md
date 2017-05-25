@@ -61,7 +61,7 @@ The local lattice size is `x = X / gx`, `y = Y / gy`, and so forth. Unfortunatel
 - `soalen % veclen == 0`
 - `gx * gy * gz * gt == number_of_ranks`
 
-From the DDalphaAMG library, we also get additional constraints:
+From the DDalphaAMG library with an optimal MG aggregation of 4^4 blocks and the ability to do even-odd preconditioning in a 3-level MG setup, we also get additional constraints:
 
 - Local lattice site must be at least 8 for three directions, one direction must be 16. Choosing `x >= 16` and `y >= 8`, `z >= 8` and `t >= 8` is probably the best variant for QPhiX.
 
