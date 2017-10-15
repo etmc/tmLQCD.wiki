@@ -86,6 +86,8 @@ Unfortunately, DDalphaAMG has no proper build system to allow out-of-source buil
 * add ```PREFIX = ${HOME}/local/DDalphaAMG```
 * change to ```CC = mpicc```
 * for ```LIMEFLAGS``` and ```LIMELIB```, you can comment out the values
-** Test.
+  * Test.
+  * Test 3
+* Test 2
 
 
