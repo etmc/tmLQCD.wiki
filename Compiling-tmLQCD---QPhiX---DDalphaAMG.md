@@ -113,4 +113,7 @@ The tmLQCD build system unfortunately does not do a proper installation (to be f
   CXXFLAGS="-O3 -std=c++11 -qopenmp -xCORE-AVX2 -fma" \
   LDFLAGS="-qopenmp
 
-make -j10"
+make -j10
+```
+
+
