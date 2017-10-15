@@ -17,3 +17,17 @@ The branches of QPhiX, DDalphaAMG and tmLQCD should eventually end up in the var
 
 The restrictive firewall on SuperMUC is a real pain to work with. You should thus mirror your code directories on your local machine and then transfer them to SuperMUC.
 
+### Modules
+
+```
+module load intel git cmake python/3.5_intel
+```
+
+We will be using the default Intel compiler (16.0) as well as IBM MPI.
+
+Note that python/3.5_intel *luckily* includes Jinja2.
+
+### QMP
+
+
+
