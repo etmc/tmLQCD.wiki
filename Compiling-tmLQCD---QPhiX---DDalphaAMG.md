@@ -45,6 +45,8 @@ make && make install
 ~/code/lime/configure \
   --prefix=$HOME/local/lime \
   CC=icc
+
+make -j && make install
 ```
 
 ### LEMON
@@ -53,6 +55,8 @@ make && make install
 ~/code/lemon/configure \
   --prefix=${HOME}/local/lemon \
   CC=mpicc
+
+make -j && make install
 ```
 
 ### QPHIX
@@ -71,5 +75,17 @@ cmake -Disa=avx2  \
       -Drecursive_jN=12 \
       -Dtesting=FALSE  \
       -DCMAKE_INSTALL_PREFIX=${HOME}/local/qphix/avx2 ~/code/qphix
+
+make && make install
 ```
+
+### DDalphaAMG
+
+Unfortunately, DDalphaAMG has no proper build system to allow out-of-source builds. Edit the ```Makefile``` as such:
+
+* add ```PREFIX = ${HOME}/local/DDalphaAMG```
+* change to ```CC = mpicc```
+* for ```LIMEFLAGS``` and ```LIMELIB```, you can comment out the values
+** Test.
+
 
