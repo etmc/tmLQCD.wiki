@@ -8,7 +8,7 @@ git clone -b TM2p1p1 https://github.com/sbacchio/DDalphaAMG
 git clone -b tm_functor_merge_two-flav-mshift_backport https://github.com/kostrzewa/qphix
 git clone https://github.com/etmc/lemon
 git clone https://github.com/usqcd-software/c-lime
-git clone https://github.com/usqcd-sfotware/qmp
+git clone https://github.com/usqcd-software/qmp
 ```
 
 The branches of QPhiX, DDalphaAMG and tmLQCD should eventually end up in the various devel and/or master branches.
