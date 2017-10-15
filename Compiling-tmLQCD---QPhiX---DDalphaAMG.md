@@ -25,9 +25,51 @@ module load intel git cmake python/3.5_intel
 
 We will be using the default Intel compiler (16.0) as well as IBM MPI.
 
-Note that python/3.5_intel *luckily* includes Jinja2.
+Note that python/3.5_intel ***luckily*** includes Jinja2.
 
 ### QMP
 
+```
+~/qmp/configure \
+  --prefix=${HOME}/local/qmp \
+  --with-qmp-comms-type=MPI \
+  CC=mpicc \
+  CFLAGS=-std=c99
 
+make && make install
+```
+
+### LIME
+
+```
+~/code/lime/configure \
+  --prefix=$HOME/local/lime \
+  CC=icc
+```
+
+### LEMON
+
+```
+~/code/lemon/configure \
+  --prefix=${HOME}/local/lemon \
+  CC=mpicc
+```
+
+### QPHIX
+
+```
+CXX=mpiCC \
+CXXFLAGS="-xCORE-AVX2 -fma -std=c++11 -O3 -qopenmp" \
+cmake -Disa=avx2  \
+      -DQMP_DIR=${HOME}/local/qmp \
+      -Dparallel_arch=parscalar \
+      -Dhost_cxx=g++ \
+      -Dhost_cxxflags="-std=c++11 -O3" \
+      -Dtwisted_mass=TRUE \
+      -Dtm_clover=TRUE \
+      -Dclover=TRUE \
+      -Drecursive_jN=12 \
+      -Dtesting=FALSE  \
+      -DCMAKE_INSTALL_PREFIX=${HOME}/local/qphix/avx2 ~/code/qphix
+```
 
