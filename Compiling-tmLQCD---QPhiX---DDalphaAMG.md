@@ -36,7 +36,7 @@ Note that python/3.5_intel ***luckily*** includes Jinja2.
   CC=mpicc \
   CFLAGS=-std=c99
 
-make && make install
+make -j10 && make install
 ```
 
 ### LIME
@@ -46,7 +46,7 @@ make && make install
   --prefix=$HOME/local/lime \
   CC=icc
 
-make -j && make install
+make -j10 && make install
 ```
 
 ### LEMON
@@ -56,7 +56,7 @@ make -j && make install
   --prefix=${HOME}/local/lemon \
   CC=mpicc
 
-make -j && make install
+make -j10 && make install
 ```
 
 ### QPHIX
@@ -72,11 +72,11 @@ cmake -Disa=avx2  \
       -Dtwisted_mass=TRUE \
       -Dtm_clover=TRUE \
       -Dclover=TRUE \
-      -Drecursive_jN=12 \
+      -Drecursive_jN=10 \
       -Dtesting=FALSE  \
       -DCMAKE_INSTALL_PREFIX=${HOME}/local/qphix/avx2 ~/code/qphix
 
-make && make install
+make -j10 && make install
 ```
 
 ### DDalphaAMG
@@ -86,8 +86,31 @@ Unfortunately, DDalphaAMG has no proper build system to allow out-of-source buil
 * add ```PREFIX = ${HOME}/local/DDalphaAMG```
 * change to ```CC = mpicc```
 * for ```LIMEFLAGS``` and ```LIMELIB```, you can comment out the values
-  * Test.
-  * Test 3
-* Test 2
+  * ```LIMEFLAGS=#-DHAVE_LIME -I$(LIMEDIR)/include```
+  * ```LIMELIB=# -L$(LIMEDIR)/lib -llime```
+  * you should actually provide ```LIMEDIR``` if you want to use the binaries that come with DDalphaAMG
 
+```
+make -j10 && make install
+```
 
+### tmLQCD
+
+The tmLQCD build system unfortunately does not do a proper installation (to be fixed at some point) and you should copy the resulting executables manually.
+
+```
+~/code/tmLQCD/configure \
+  --with-limedir=$HOME/local/lime \
+  --with-lemondir=$HOME/local/lemon \
+  --with-qphixdir=$HOME/local/qphix/avx2 --with-qmpdir=$HOME/local/qmp \
+  --with-DDalphaAMG=${HOME}/local/DDalphaAMG \
+  --with-lapack=" -Wl,--start-group ${MKLROOT}/lib/intel64/libmkl_intel_lp64.a ${MKLROOT}/lib/intel64/libmkl_core.a ${MKLROOT}/lib/intel64/libmkl_intel_thread.a -Wl,--end-group -lpthread -lm -ldl" \
+  --with-mpidimension=4 --enable-omp --enable-mpi \
+  --disable-sse2 --disable-sse3 \
+  --enable-halfspinor --enable-gaugecopy \
+  CC=mpicc CXX=mpiCC F77=ifort \
+  CFLAGS="-O3 -std=c99 -qopenmp -xCORE-AVX2 -fma" \
+  CXXFLAGS="-O3 -std=c++11 -qopenmp -xCORE-AVX2 -fma" \
+  LDFLAGS="-qopenmp
+
+make -j10"
