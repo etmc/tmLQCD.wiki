@@ -30,39 +30,49 @@ Note that python/3.5_intel ***luckily*** includes Jinja2.
 ### QMP
 
 ```
-~/qmp/configure \
+$ cd ~/code/qmp
+$ autoreconf
+$ mkdir -p ~/build/qmp && cd ~/build/qmp
+$ ~/code/qmp/configure \
   --prefix=${HOME}/local/qmp \
   --with-qmp-comms-type=MPI \
   CC=mpicc \
   CFLAGS=-std=c99
 
-make -j10 && make install
+$ make -j10 && make install
 ```
 
 ### LIME
 
 ```
-~/code/lime/configure \
+$ cd ~/code/c-lime
+$ ./autogen.sh
+$ mkdir -p ~/build/lime && cd ~/build/lime
+$ ~/code/c-lime/configure \
   --prefix=$HOME/local/lime \
   CC=icc
 
-make -j10 && make install
+$ make -j10 && make install
 ```
 
 ### LEMON
 
 ```
-~/code/lemon/configure \
+$ cd ~/code/lemon
+$ autoreconf
+$ mkdir -p ~/build/lemon && cd ~/build/lemon
+$ ~/code/lemon/configure \
   --prefix=${HOME}/local/lemon \
   CC=mpicc
 
-make -j10 && make install
+$ make -j10 && make install
 ```
 
 ### QPHIX
 
 ```
-CXX=mpiCC \
+$ mkdir -p ~/build/qphix && cd ~/build/qphix
+$ CXX=mpiCC \
 CXXFLAGS="-xCORE-AVX2 -fma -std=c++11 -O3 -qopenmp" \
 cmake -Disa=avx2  \
       -DQMP_DIR=${HOME}/local/qmp \
@@ -76,7 +86,7 @@ cmake -Disa=avx2  \
       -Dtesting=FALSE  \
       -DCMAKE_INSTALL_PREFIX=${HOME}/local/qphix/avx2 ~/code/qphix
 
-make -j10 && make install
+$ make -j10 && make install
 ```
 
 ### DDalphaAMG
@@ -90,6 +100,8 @@ Unfortunately, DDalphaAMG has no proper build system to allow out-of-source buil
   * ```LIMELIB=# -L$(LIMEDIR)/lib -llime```
   * you should actually provide ```LIMEDIR``` if you want to use the binaries that come with DDalphaAMG
 
+In the source directory, then:
+
 ```
 make -j10 && make install
 ```
@@ -98,8 +110,13 @@ make -j10 && make install
 
 The tmLQCD build system unfortunately does not do a proper installation (to be fixed at some point) and you should copy the resulting executables manually.
 
+***IMPORTANT***: do do use ```autoreconf``` in the tmLQCD source directory. The tmLQCD build system is based on "incomplete" autotools support and the command will break your source directory.
+
 ```
-~/code/tmLQCD/configure \
+$ cd ~/code/tmLQCD
+$ autoconf         # see note above!!
+$ mkdir -p ~/build/tmLQCD && cd ~/build/tmLQCD
+$ ~/code/tmLQCD/configure \
   --with-limedir=$HOME/local/lime \
   --with-lemondir=$HOME/local/lemon \
   --with-qphixdir=$HOME/local/qphix/avx2 --with-qmpdir=$HOME/local/qmp \
@@ -113,7 +130,7 @@ The tmLQCD build system unfortunately does not do a proper installation (to be f
   CXXFLAGS="-O3 -std=c++11 -qopenmp -xCORE-AVX2 -fma" \
   LDFLAGS="-qopenmp
 
-make -j10
+$ make -j10
 ```
 
 
