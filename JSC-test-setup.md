@@ -104,7 +104,7 @@ $ configure --enable-halfspinor --enable-gaugecopy \
   --with-limedir=${PATH_TO_LIME} \
   --enable-mpi --with-mpidimension=4 --disable-omp \
   --disable-sse2 --disable-sse3 --enable-alignment=32 \
-  --with-lapack="-lopenblas" \
+  --with-lapack="-L${MKLROOT}/lib/intel64 -lmkl_blas95_lp64 -lmkl_avx2 -lmkl_core -lmkl_intel_thread -lmkl_intel_lp64" \
   F77=gfortran CC=mpicc CFLAGS="-std=c99 -O3 -march=haswell -mtune=haswell" \
   CXXFLAGS="-O3 -march=haswell -mtune=haswell" \
   CXX=mpicxx --with-qudadir=${PATH_TO_QUDA} --with-cudadir=${EBROOTCUDA} \
