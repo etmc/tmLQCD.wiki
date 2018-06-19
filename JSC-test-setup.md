@@ -20,9 +20,9 @@ In order for CG with the Wilson operator to converge in a few thousand iteration
 
 # QUDA #
 
-This test was set up on commit ```118f9421e03467e24549204c685f7168f05da61e``` of the **develop** branch of http://github.com/lattice/quda. There are some new features coming up in the **feature/rdma** branch which may have a significant impact on QUDA strong-scaling performance, but right now these are still in development.
+This test was set up on commit ```923a8a6592a9f50b135dd8e9419c969432249a0e``` of the **feature/multigrid** branch of http://github.com/lattice/quda.
 
-In any case, in order to maximise QUDA performance at scale, the recommendations of https://github.com/lattice/quda/wiki/Multi-GPU-Support should be followed.
+In any case, in order to maximise QUDA performance at scale, the recommendations of https://github.com/lattice/quda/wiki/Multi-GPU-Support should be followed. The multigrid solver is documented here https://github.com/lattice/quda/wiki/Multigrid-Solver instead.
 
 ## Compiling QUDA ##
 
@@ -37,17 +37,16 @@ $ module list
   4) GCC/5.4.0            9) CMake/3.6.2
   5) Bison/.3.0.4        10) OpenBLAS/0.2.19-LAPACK-3.6.1
 
-$ git clone https://github.com/lattice/quda
+$ git clone https://github.com/lattice/quda -b feature/multigrid
 $ cd quda
 $ mkdir build
 $ cd build
 $ cmake \
-  -DCMAKE_CXX_COMPILER=/usr/local/software/jureca/Stages/2016b/software/GCCcore/5.4.0/bin/g++ \
-  -DCMAKE_C_COMPILER=/usr/local/software/jureca/Stages/2016b/software/GCCcore/5.4.0/bin/gcc \
-  -DCUDA_HOST_COMPILER=/usr/local/software/jureca/Stages/2016b/software/GCCcore/5.4.0/bin/g++ \
-  -DCUDA_NVCC_EXECUTABLE=/usr/local/software/jureca/Stages/2016b/software/CUDA/8.0.44/bin/nvcc \
-  -DMPI_CXX_COMPILER=/usr/local/software/jureca/Stages/2016b/software/MVAPICH2/2.2-GCC-5.4.0-GDR/bin/mpicxx \
-  -DMPI_C_COMPILER=/usr/local/software/jureca/Stages/2016b/software/MVAPICH2/2.2-GCC-5.4.0-GDR/bin/mpicc \
+  -DCMAKE_CXX_COMPILER=/usr/local/software/jureca/Stages/2018a/software/GCCcore/5.5.0/bin/g++ \
+  -DCMAKE_C_COMPILER=/usr/local/software/jureca/Stages/2018a/software/GCCcore/5.5.0/bin/gcc \
+  -DCMAKE_CUDA_HOST_COMPILER=/usr/local/software/jureca/Stages/2018a/software/GCCcore/5.5.0/bin/g++ \
+  -DMPI_CXX_COMPILER=/usr/local/software/jureca/Stages/2018a/software/MVAPICH2/2.3a-GCC-5.5.0-GDR/bin/mpicxx \
+  -DMPI_C_COMPILER=/usr/local/software/jureca/Stages/2018a/software/MVAPICH2/2.3a-GCC-5.5.0-GDR/bin/mpicc \
   -DQUDA_DIRAC_CLOVER=ON \
   -DQUDA_DIRAC_DOMAIN_WALL=OFF \
   -DQUDA_DIRAC_NDEG_TWISTED_MASS=ON \
@@ -56,18 +55,17 @@ $ cmake \
   -DQUDA_DIRAC_TWISTED_MASS=ON \
   -DQUDA_DIRAC_WILSON=ON \
   -DQUDA_DYNAMIC_CLOVER=ON \
-  -DQUDA_GPU_COMMS=ON \
-  -DQUDA_GPU_DIRECT=ON \
   -DQUDA_MPI=ON \
   -DQUDA_INTERFACE_MILC=OFF \
   -DQUDA_INTERFACE_QDP=ON \
+  -DQUDA_MULTIGRID=ON \
   ..     # the sources are in the parent directory
 $ make -j
 ```
 
 ## Compiling QUDA-enabled tmLQCD ##
 
-This test is based on commit 3f13f4575acbc2f6b783e0e1e715105afb1e27d0 of the **master** branch of https://github.com/etmc/tmLQCD. Because an optimized LAPACK library is not required for this test, we are using OpenBLAS for simplicity (note the loaded module).
+This test is based on commit 2a8b49a18b9a7fc73fc6d33d4f58138d8ac7d671 of the **jsc_benchmark** branch of https://github.com/etmc/tmLQCD. Because an optimized LAPACK library is not required for this test, we are using OpenBLAS for simplicity (note the loaded module).
 
 ```
 $ module list
