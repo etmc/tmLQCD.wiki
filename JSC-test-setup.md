@@ -102,17 +102,15 @@ $ cd build
 $ configure --enable-halfspinor --enable-gaugecopy \                                                             
   --with-lemondir=${PATH_TO_LEMON} \
   --with-limedir=${PATH_TO_LIME} \
-  --enable-mpi --with-mpidimension=4 --disable-omp \
+  --enable-mpi --with-mpidimension=4 --enable-omp \
   --disable-sse2 --disable-sse3 --enable-alignment=32 \
   --with-lapack="-L${MKLROOT}/lib/intel64 -lmkl_blas95_lp64 -lmkl_avx2 -lmkl_core -lmkl_intel_thread -lmkl_intel_lp64" \
-  F77=gfortran CC=mpicc CFLAGS="-std=c99 -O3 -march=haswell -mtune=haswell" \
-  CXXFLAGS="-O3 -march=haswell -mtune=haswell" \
+  F77=gfortran CC=mpicc CFLAGS="-fopenmp -std=c99 -O3 -march=haswell -mtune=haswell" \
+  CXXFLAGS="-fopenmp --std=c++11 -O3 -march=haswell -mtune=haswell" \
   CXX=mpicxx --with-qudadir=${PATH_TO_QUDA} --with-cudadir=${CUDA_HOME} \
   LDFLAGS=-lcuda
 $ make -j
 ```
-
-OpenMP support in the tmLQCD kernels (which will only be used to check the result) can be enabled by passing the ```--enable-omp``` flag to ```configure``` and any flags required by the compiler. Having multi-threading support built in will also speed up some initialisations.
 
 ## Running QUDA-enabled tmLQCD ##
 
