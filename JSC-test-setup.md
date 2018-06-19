@@ -29,13 +29,19 @@ In any case, in order to maximise QUDA performance at scale, the recommendations
 QUDA can currently not be compiled using the Intel compiler, we are thus proceeding with GCC. For concreteness, these instructions are for Jureca.
 
 ```
-$ module list
-  Currently Loaded Modules:
-  1) CUDA/8.0.44    (g)   6) MVAPICH2/2.2-GDR             (g)
-  2) GCCcore/.5.4.0       7) flex/2.6.0
-  3) binutils/.2.27       8) ncurses/.6.0
-  4) GCC/5.4.0            9) CMake/3.6.2
-  5) Bison/.3.0.4        10) OpenBLAS/0.2.19-LAPACK-3.6.1
+ $ module list
+
+Currently Loaded Modules:
+  1) GCCcore/.5.5.0 (H)   7) MVAPICH2/2.3a-GDR (g)
+  2) binutils/.2.30 (H)   8) ncurses/.6.0      (H)
+  3) StdEnv         (H)   9) CMake/3.11.1
+  4) nvidia/.driver (H)  10) Bison/.3.0.4      (H)
+  5) CUDA/9.1.85    (g)  11) flex/2.6.4
+  6) GCC/5.5.0
+
+  Where:
+   g:  Built for GPU
+   H:             Hidden Module
 
 $ git clone https://github.com/lattice/quda -b feature/multigrid
 $ cd quda
