@@ -4,6 +4,8 @@ This document describes how to set up a special test version of tmLQCD linked ag
 
 tmLQCD uses the lemon library, https://github.com/etmc/lemon for parallel I/O. In addition, the lime library is required: https://github.com/usqcd-software/c-lime.
 
+Note that for lemon an MPI compiler is required and this should be matched with the MPI compiler used for QUDA and tmLQCD in case the QUDA version is being compiled.
+
 These can be compiled using the usual ```configure/make``` steps and should be installed into local directories using ```--prefix``` and ```make install```. Note that two versions should be compiled: one using GCC for QUDA-enabled builds and one using ICC for QPHIX-enabled build.
 
 
