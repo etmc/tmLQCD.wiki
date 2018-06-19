@@ -74,7 +74,7 @@ $ make -j
 
 ## Compiling QUDA-enabled tmLQCD ##
 
-This test is based on commit 2a8b49a18b9a7fc73fc6d33d4f58138d8ac7d671 of the **jsc_benchmark** branch of https://github.com/etmc/tmLQCD. Blas/Lapack is required for tmLQCD to compile, but for the purpose of this test, it is not necessary for this to be a highly optimized library version. For Jureca, we will use imkl.
+This test is based on commit 49c92c346efd2b3c3b4344fcf978ea8790c3f6eb of the **jsc_benchmark** branch of https://github.com/etmc/tmLQCD. Blas/Lapack is required for tmLQCD to compile, but for the purpose of this test, it is not necessary for this to be a highly optimized library version. For Jureca, we will use imkl.
 
 ```
  $ module list
