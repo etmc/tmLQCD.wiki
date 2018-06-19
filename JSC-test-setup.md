@@ -39,11 +39,12 @@ Currently Loaded Modules:
   3) StdEnv         (H)   9) CMake/3.11.1
   4) nvidia/.driver (H)  10) Bison/.3.0.4      (H)
   5) CUDA/9.1.85    (g)  11) flex/2.6.4
-  6) GCC/5.5.0
+  6) GCC/5.5.0           12) imkl/2018.2.199
 
   Where:
    g:  Built for GPU
    H:             Hidden Module
+
 
 $ git clone https://github.com/lattice/quda -b feature/multigrid
 $ cd quda
@@ -73,16 +74,23 @@ $ make -j
 
 ## Compiling QUDA-enabled tmLQCD ##
 
-This test is based on commit 2a8b49a18b9a7fc73fc6d33d4f58138d8ac7d671 of the **jsc_benchmark** branch of https://github.com/etmc/tmLQCD. Because an optimized LAPACK library is not required for this test, we are using OpenBLAS for simplicity (note the loaded module).
+This test is based on commit 2a8b49a18b9a7fc73fc6d33d4f58138d8ac7d671 of the **jsc_benchmark** branch of https://github.com/etmc/tmLQCD. Blas/Lapack is required for tmLQCD to compile, but for the purpose of this test, it is not necessary for this to be a highly optimized library version. For Jureca, we will use imkl.
 
 ```
-$ module list
-  Currently Loaded Modules:
-  1) CUDA/8.0.44    (g)   6) MVAPICH2/2.2-GDR             (g)
-  2) GCCcore/.5.4.0       7) flex/2.6.0
-  3) binutils/.2.27       8) ncurses/.6.0
-  4) GCC/5.4.0            9) CMake/3.6.2
-  5) Bison/.3.0.4        10) OpenBLAS/0.2.19-LAPACK-3.6.1
+ $ module list
+
+Currently Loaded Modules:
+  1) GCCcore/.5.5.0 (H)   7) MVAPICH2/2.3a-GDR (g)
+  2) binutils/.2.30 (H)   8) ncurses/.6.0      (H)
+  3) StdEnv         (H)   9) CMake/3.11.1
+  4) nvidia/.driver (H)  10) Bison/.3.0.4      (H)
+  5) CUDA/9.1.85    (g)  11) flex/2.6.4
+  6) GCC/5.5.0           12) imkl/2018.2.199
+
+  Where:
+   g:  Built for GPU
+   H:             Hidden Module
+
 
 $ git clone https://github.com/etmc/tmLQCD tmLQCD.quda
 $ cd tmLQCD.quda
