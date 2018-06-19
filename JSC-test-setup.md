@@ -68,9 +68,12 @@ $ cmake \
   -DQUDA_INTERFACE_MILC=OFF \
   -DQUDA_INTERFACE_QDP=ON \
   -DQUDA_MULTIGRID=ON \
+  -DQUDA_GPU_ARCH=sm_37 \
   ..     # the sources are in the parent directory
 $ make -j
 ```
+
+**For ```QUDA_GPU_ARCH```, one must specify the architecture to be used. For example, ```K80 -> sm_37```, ```P100 (Pascal) -> sm_60```, ```V100 (Volta) -> sm_70```!**
 
 ## Compiling QUDA-enabled tmLQCD ##
 
