@@ -260,24 +260,24 @@ The input files are located in this [gist](https://gist.github.com/kostrzewa/107
 
 ### A30.32 ###
 
-** mixed precision CG **
+**mixed precision CG**
 
 QUDA: [invert.A30.32.quda.CG.input](https://gist.github.com/kostrzewa/10715c8b8e4fb3dcae410777a99f144d#file-invert-a30-32-quda-cg-input)
 
 QPhiX: [invert.A30.32.qphix.input](https://gist.github.com/kostrzewa/10715c8b8e4fb3dcae410777a99f144d#file-invert-a30-32-qphix-input)
 
-** QUDA MULTIGRID **
+**QUDA MULTIGRID**
 
 [invert.A30.32.quda.MG.input](https://gist.github.com/kostrzewa/10715c8b8e4fb3dcae410777a99f144d#file-invert-a30-32-quda-mg-input)
 
 ### D15.48 ###
 
-** mixed precision CG **
+**mixed precision CG**
 
 QUDA: [invert.D15.48.quda.CG.input](https://gist.github.com/kostrzewa/10715c8b8e4fb3dcae410777a99f144d#file-invert-d15-48-quda-cg-input)
 
 QPhiX: [invert.D15.48.qphix.input](https://gist.github.com/kostrzewa/10715c8b8e4fb3dcae410777a99f144d#file-invert-d15-48-qphix-input)
 
-** QUDA MULTIGRID **
+**QUDA MULTIGRID**
 
 [invert.D15.48.quda.MG.input](https://gist.github.com/kostrzewa/10715c8b8e4fb3dcae410777a99f144d#file-invert-d15-48-quda-mg-input)
