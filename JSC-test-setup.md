@@ -63,7 +63,7 @@ $ cmake \
   -DQUDA_DIRAC_TWISTED_CLOVER=ON \
   -DQUDA_DIRAC_TWISTED_MASS=ON \
   -DQUDA_DIRAC_WILSON=ON \
-  -DQUDA_DYNAMIC_CLOVER=ON \
+  -DQUDA_DYNAMIC_CLOVER=OFF \
   -DQUDA_MPI=ON \
   -DQUDA_INTERFACE_MILC=OFF \
   -DQUDA_INTERFACE_QDP=ON \
@@ -77,7 +77,7 @@ $ make -j
 
 ## Compiling QUDA-enabled tmLQCD ##
 
-This test is based on commit 49c92c346efd2b3c3b4344fcf978ea8790c3f6eb of the **jsc_benchmark** branch of https://github.com/etmc/tmLQCD. Blas/Lapack is required for tmLQCD to compile, but for the purpose of this test, it is not necessary for this to be a highly optimized library version. For Jureca, we will use imkl.
+This test is based on commit 5e3175dbd8c1a48d800a73f1dd322ada4a2b35ea of the **jsc_benchmark** branch of https://github.com/etmc/tmLQCD. Blas/Lapack is required for tmLQCD to compile, but for the purpose of this test, it is not necessary for this to be a highly optimized library version. For Jureca, we will use imkl.
 
 ```
  $ module list
@@ -120,13 +120,35 @@ $ make -j
 If the job scheduler exports the environment automatically, running can be as simple as shown below for two Jureca nodes.
 
 ```
-# load modules ...
+#!/bin/bash
+#SBATCH --time=01:00:00
+#SBATCH --nodes=2
+#SBATCH --ntasks-per-node=4
+#SBATCH --cpus-per-task=12
+#SBATCH --output=out.2nodes.%j.out
+#SBATCH --error=err.2nodes.%j.err                                                                                                         
+#SBATCH --partition=gpus
+#SBATCH --gres=gpu:4
+
+module load CUDA
+module load GCC/5.5.0
+module load MVAPICH2/2.3a-GDR
+module load imkl
+
 # QUDA needs a path to store the results of the auto-tuning step
-export QUDA_RESOURCE_PATH=${path_to_quda_tunecache}
-mkdir -p ${QUDA_RESOURCE_PATH}
-QUDA_ENABLE_P2P=1 MV2_USE_CUDA=1 OMP_NUM_THREADS=12 \
-srun --ntasks=8 --ntasks-per-node=4 --cpus-per-task=1 \
-${path_to_tmlqcd}/invert -v -f invert.A30.32.quda.input
+# and we identify it via its git commit hash to keep track of the
+# exact quda version that it is intended for
+export QUDA_RESOURCE_PATH=~/misc/jureca/quda_resources/923a8a6592a9f50b135dd8e9419c969432249a0e
+
+if [ ! -d ${QUDA_RESOURCE_PATH} ]; then
+  mkdir -p ${QUDA_RESOURCE_PATH}
+fi
+
+QUDA_ENABLE_P2P=1 OMP_NUM_THREADS=6 \
+MV2_USE_CUDA=1 MV2_GPUDIRECT_LIMIT=1000000000 \
+CUDA_DEVICE_MAX_CONNECTIONS=1 \
+QUDA_ENABLE_DEVICE_MEMORY_POOL=0 \
+srun ${path_to_tmlqcd}/invert -v -f invert.A30.32.quda.input
 ```
 
 # QPHIX #
