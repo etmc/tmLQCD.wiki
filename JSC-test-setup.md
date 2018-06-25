@@ -13,12 +13,10 @@ These can be compiled using the usual ```configure/make``` steps and should be i
 
 The test configurations for these benchmarks are ETMC 2+1+1 configurations at two lattice spacings (~0.09 fm and ~0.065 fm) and have 32c64 and 48c96 lattice points respectively.
 
-| Ensemble | configurations | kappa_c | kappa_W |
+| Ensemble | configurations | kappa_c | a mu |
 |----------|----------------|---------|---------|
-| A30.32   | 1000, 1200, 1400, 1600, 1800 | 0.163272 | 0.162 |
-| D15.48   | 100, 200, 300, 400, 500, 600 | 0.156361 | 0.1558 |
-
-In order for CG with the Wilson operator to converge in a few thousand iterations, we will use kappa=0.162 for A30.32 and kappa=0.1558 for D15.48.
+| A30.32   | 1000, 1200, 1400, 1600, 1800 | 0.163272 | 0.0030 |
+| D15.48   | 100, 200, 300, 400, 500, 600 | 0.156361 | 0.0015 |
 
 # QUDA #
 
