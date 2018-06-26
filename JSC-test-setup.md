@@ -142,7 +142,8 @@ if [ ! -d ${QUDA_RESOURCE_PATH} ]; then
   mkdir -p ${QUDA_RESOURCE_PATH}
 fi
 
-QUDA_ENABLE_P2P=1 OMP_NUM_THREADS=6 \
+# we disable the device memory pool to reduce memory consumption
+OMP_NUM_THREADS=6 \
 MV2_USE_CUDA=1 MV2_GPUDIRECT_LIMIT=1000000000 \
 CUDA_DEVICE_MAX_CONNECTIONS=1 \
 QUDA_ENABLE_DEVICE_MEMORY_POOL=0 \
