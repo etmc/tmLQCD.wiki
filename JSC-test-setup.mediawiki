@@ -1,3 +1,5 @@
+__TOC__
+
 This document describes how to set up a special test version of tmLQCD linked against QUDA and another one linked against QPHIX to perform benchmarks and scaling tests. The benchmarks are based on inversions using the plain Wilson operator.
 
 # tmLQCD dependencies #
