@@ -1,4 +1,18 @@
-This document describes how to set up a special test version of tmLQCD linked against QUDA and another one linked against QPHIX to perform benchmarks and scaling tests. The benchmarks are based on inversions using the plain Wilson operator.
+This document describes how to set up a special test version of tmLQCD linked against QUDA and another one linked against QPHIX to perform benchmarks and scaling tests.
+
+# Table of contents
+1. [tmLQCD dependencies](https://github.com/etmc/tmLQCD/wiki/JSC-test-setup#tmlqcd-dependencies)
+1. [Test configurations](https://github.com/etmc/tmLQCD/wiki/JSC-test-setup#test-configurations)
+1. [QUDA](https://github.com/etmc/tmLQCD/wiki/JSC-test-setup#QUDA)
+    1. [Compiling QUDA](https://github.com/etmc/tmLQCD/wiki/JSC-test-setup#compiling-quda)
+    1. [Compiling QUDA-enabled tmLQCD](https://github.com/etmc/tmLQCD/wiki/JSC-test-setup#compiling-quda-enabled-tmlqcd)
+    1. [Running QUDA-enabled tmLQCD](https://github.com/etmc/tmLQCD/wiki/JSC-test-setup#running-quda-enabled-tmlqcd)
+1. [QPhiX (out of date)](https://github.com/etmc/tmLQCD/wiki/JSC-test-setup#qphix)
+    1. [Compiling QMP](https://github.com/etmc/tmLQCD/wiki/JSC-test-setup#compiling-qmp)
+    1. [Compiling QPhiX](https://github.com/etmc/tmLQCD/wiki/JSC-test-setup#compiling-qphix)
+    1. [Compiling QPhiX-enabled tmLQCD](https://github.com/etmc/tmLQCD/wiki/JSC-test-setup#compiling-qphix-enabled-tmlqcd)
+    1. [Running QPhiX-enabled tmLQCD](https://github.com/etmc/tmLQCD/wiki/JSC-test-setup#running-qphix-enabled-tmlqcd)
+1. [Input files](https://github.com/etmc/tmLQCD/wiki/JSC-test-setup#input-files)
 
 # tmLQCD dependencies #
 
