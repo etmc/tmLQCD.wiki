@@ -114,7 +114,7 @@ $ autoconf              # only autoconf and perhaps aclocal should be executed
                         # this generates 'configure'
 $ mkdir build
 $ cd build
-$ configure --enable-halfspinor --enable-gaugecopy \                                                             
+$ configure --enable-halfspinor --enable-gaugecopy \
   --with-lemondir=${PATH_TO_LEMON} \
   --with-limedir=${PATH_TO_LIME} \
   --enable-mpi --with-mpidimension=4 --enable-omp \
