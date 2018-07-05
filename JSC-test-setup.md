@@ -107,7 +107,7 @@ Currently Loaded Modules:
    H:             Hidden Module
 
 
-$ git clone https://github.com/etmc/tmLQCD tmLQCD.quda
+$ git clone https://github.com/etmc/tmLQCD tmLQCD.quda -b jsc_benchmark
 $ cd tmLQCD.quda
 $ autoconf              # only autoconf and perhaps aclocal should be executed
                         # tmLQCD does not use the full autotools chain
