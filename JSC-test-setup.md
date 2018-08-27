@@ -60,6 +60,7 @@ Currently Loaded Modules:
 
 $ git clone https://github.com/lattice/quda -b feature/multigrid
 $ cd quda
+$ git checkout 923a8a6592a9f50b135dd8e9419c969432249a0e
 $ mkdir build
 $ cd build
 $ cmake \
