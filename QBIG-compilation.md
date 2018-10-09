@@ -52,7 +52,7 @@ The instructions are identical except that ```-DQUDA_GPU_ARCH=sm_60``` should be
 
 # tmLQCD
 
-Since everything has been merged, commit ```7b163ea795a3593f67c2268591107ac0c61bb752``` of https://github.com/etmc/tmLQCD is the commit of choice.
+Since everything has been merged, commit ```7b163ea795a3593f67c2268591107ac0c61bb752``` of the ```master``` branch of https://github.com/etmc/tmLQCD is the commit of choice.
 
 Configuration is done via:
 
