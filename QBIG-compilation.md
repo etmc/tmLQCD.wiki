@@ -250,6 +250,14 @@ UseEvenOdd = yes
 UseRelativePrecision = yes
 
 EnableSubProcess = no
+
+## setting this to 'yes' results in tmLQCD running in a low memory
+## mode where none of the Dirac operators will function correctly
+## (residual checking is thus impossible and only the direct QUDA
+## pathway is supported). Also, the plaquette of the gauge field
+## will come out incorrect, altough the gauge field is of course
+## allocated correctly. This might be necessary to be able to run
+## a 32c64 lattice on the Kepler nodes.
 EnableLowmem = no
 
 ## these are ignored
