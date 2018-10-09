@@ -4,7 +4,7 @@ We use the ```develop``` branch of https://github.com/lattice/quda. The instruct
 
 For QBIG, two versions of the library need to be compiled for our kepler (lnode02-lnode12) and pascal (lnode13-lnode15) nodes.
 
-We first clone the QUDA source code and then create a *separate* build directory (outside of the source tree).
+We first clone the QUDA source code and then create a ***separate*** build directory (outside of the source tree).
 
 ## Kepler
 
