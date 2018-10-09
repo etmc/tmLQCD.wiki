@@ -227,3 +227,88 @@ invert_quda_direct(double * const propagator,
 
 ## Usage case
 
+Say we want to produce up and down propagators for a 32c64 twisted clover lattice. The input file for this case would look something like:
+
+```
+ompnumthreads = 2
+
+L=32
+T=64
+
+DisableIOChecks = no
+DebugLevel = 2
+InitialStoreCounter = 0
+Measurements = 1
+2kappamu = 0.000840387
+kappa = 0.1400645
+csw = 1.74
+
+BCAngleT = 1
+
+GaugeConfigInputFile = /hiskp4/gauges/nf211/cA211a.30.32/conf
+UseEvenOdd = yes
+UseRelativePrecision = yes
+
+EnableSubProcess = no
+EnableLowmem = no
+
+## these are ignored
+SourceType = Volume
+ReadSource = no
+NoSamples = 1
+####################
+
+ranluxdlevel=2
+reproducerandomnumbers=no
+
+BeginExternalInverter QUDA
+  MGNumberOfLevels = 3
+  MgEnableSizeThreeBlocks = no
+  MGCoarseMuFactor = 1.0, 1.0, 3.0
+  MGSetupMaxSolverIterations = 1000
+  MGSetupSolverTolerance = 5e-7
+  MGSetupSolver = cg
+  MGSmootherPreIterations = 0
+  MGSmootherPostIterations = 3
+  MGSmootherTolerance = 0.35
+  MGOverUnderRelaxationFactor = 0.85
+  MGCoarseSolverTolerance = 0.45
+  MGCoarseMaxSolverIterations = 50
+  MGRunVerify = no
+EndExternalInverter
+
+BeginOperator CLOVER
+  2kappamu = 0.000840387
+  csw = 1.74
+  kappa = 0.1400645
+  Solver = mg
+  useexternalinverter = quda
+  SolverPrecision = 1e-19
+  MaxSolverIterations = 500
+  usesloppyprecision = single
+  usecompression = 18
+  useevenodd = yes
+EndOperator
+
+BeginOperator CLOVER
+  2kappamu = -0.000840387
+  csw = 1.74
+  kappa = 0.1400645
+  Solver = mg
+  useexternalinverter = quda
+  SolverPrecision = 1e-19
+  MaxSolverIterations = 500
+  usesloppyprecision = single
+  usecompression = 18
+  useevenodd = yes
+EndOperator
+```
+
+where the first, "up", operator would correspond to ```op_id=0``` and the second "down" operator to ```op_id=1```.
+
+Note that because the MG setup is refreshed when the sign of mu is changed, all "up" inversions should be done in one go and only then should the sign be switched. The same is true for increasing the quark mass. The first run of the MG should always be with the lightest mass to be inverted such that the setup is good.
+
+The various parameters of the MG ***must*** be tuned for optimum performance. Code is available for doing this and will be documented below.
+
+# Tuning MG parameters 
+
