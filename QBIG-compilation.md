@@ -36,7 +36,11 @@ cmake \
 -DQUDA_DIRAC_STAGGERED=OFF ${PATH_TO_QUDA_SOURCE}
 ```
 
-Subsequently, QUDA must be installed
+```
+$ make -j12
+```
+
+will compile the code. Grab a cup of coffee, this takes about 20 minutes or so. Subsequently, QUDA must be installed
 
 ```
 $ make install
