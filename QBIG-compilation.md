@@ -46,4 +46,58 @@ $ make install
 
 The instructions are identical except that ```-DQUDA_GPU_ARCH=sm_60``` should be set.
 
+# tmLQCD
+
+Since everything has been merged, commit ```7b163ea795a3593f67c2268591107ac0c61bb752``` of https://github.com/etmc/tmLQCD is the commit of choice.
+
+Configuration is done via:
+
+```
+$ cd ${TMLQCD_SOURCE_PATH}
+$ autoconf
+```
+
+Then a build directory should be created (outside of the source directory). There, the following will configure the code.
+
+## Kepler
+
+```
+LD_LIBRARY_PATH=/opt/openmpi-2.0.2a1-with-pmi/lib:${LD_LIBRARY_PATH} \
+CC=/opt/openmpi-2.0.2a1-with-pmi/bin/mpicc \
+CXX=/opt/openmpi-2.0.2a1-with-pmi/bin/mpicxx \
+LD=/opt/openmpi-2.0.2a1-with-pmi/bin/mpicxx \
+CFLAGS="-O3 -fopenmp -std=c99 -march=sandybridge -mtune=sandybridge" \
+CXXFLAGS="-O3 -fopenmp -std=c++11 -march=sandybridge -mtune=sandybridge" \
+LDFLAGS="-fopenmp -L/opt/openmpi-2.0.2a1-with-pmi/lib" \
+${TMLQCD_SOURCE_PATH}/configure \
+  --enable-halfspinor --enable-gaugecopy \
+  --with-limedir=${PATH_TO_LIME_COMPILED_FOR_SANDYBRIDGE} \
+  --with-lemondir=${PATH_TO_LEMON_COMPILED_FOR_SANDYBRIDGE} \
+  --enable-mpi --with-mpidimension=4 --enable-omp \
+  --disable-sse2 --disable-sse3 \
+  --with-qudadir=${KEPLER_QUDA_INSTALLATION_DIRECTORY} \
+  --enable-alignment=32 --with-lapack="-llapack -lblas" \
+  --with-cudadir=/opt/cuda-8.0/lib64
+```
+
+## Pascal
+
+```
+LD_LIBRARY_PATH=/opt/openmpi-2.0.2a1-with-pmi/lib:${LD_LIBRARY_PATH} \
+CC=/opt/openmpi-2.0.2a1-with-pmi/bin/mpicc \
+CXX=/opt/openmpi-2.0.2a1-with-pmi/bin/mpicxx \
+LD=/opt/openmpi-2.0.2a1-with-pmi/bin/mpicxx \
+CFLAGS="-O3 -fopenmp -std=c99 -march=broadwell -mtune=broadwell" \
+CXXFLAGS="-O3 -fopenmp -std=c++11 -march=broadwell -mtune=broadwell" \
+LDFLAGS="-fopenmp -L/opt/openmpi-2.0.2a1-with-pmi/lib" \
+${TMLQCD_SOURCE_PATH}/configure \
+  --enable-halfspinor --enable-gaugecopy \
+  --with-limedir=${PATH_TO_LIME_COMPILED_FOR_BROADWELL} \
+  --with-lemondir=${PATH_TO_LEMON_COMPILED_FOR_BROADWELL} \
+  --enable-mpi --with-mpidimension=4 --enable-omp \
+  --disable-sse2 --disable-sse3 \
+  --with-qudadir=${PASCAL_QUDA_INSTALLATION_DIRECTORY} \
+  --enable-alignment=32 --with-lapack="-llapack -lblas" \
+  --with-cudadir=/opt/cuda-8.0/lib64
+```
 
