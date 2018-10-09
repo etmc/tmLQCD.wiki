@@ -186,3 +186,44 @@ For ***Kepler***, we use the ```kepler``` partition and GPU type and we're quite
 #SBATCH --mem=62G
 ```
 
+# tmLQCD inverter interface
+
+## Setting up
+
+In order to use the tmLQCD wrapper functions, you need to include the ```include/tmLQCD.h``` header. Beyond this, at the linking stage all tmLQCD libraries need to be linked (this is messy and should be changed, but it is what it is).
+
+An example of a build script (CMake in this case) is shown here: https://github.com/kostrzewa/nyom/blob/devel/CMakeLists.txt.
+
+After initialising MPI, the function ```tmLQCD_invert_init``` should be called as done here: https://github.com/kostrzewa/nyom/blob/devel/include/Geometry.hpp
+
+## Inversions
+
+There are two inversion pathways. For either of them, operators must be defined in an ```invert.input``` in the present working directory of the job with the various target parameters.
+
+### Safe inversion pathway with residual check
+
+The slower inversion pathway is via the function 
+
+```
+tmLQCD_invert(double * const propagator,
+              double * const source,
+              const int op_id, 
+              const int write_prop);
+```
+
+where ```propagator``` and ```source``` are full tmLQCD-ordered spinor fields. ```op_id``` refers to the position of the operator to be inverted in the input file, while ```write_prop``` indicates whether after inversion, the produced propagator should be written to file in the usual format.
+
+This inversion pathways incurrs quite a few copies of the source and propagator, but is it safer in the sense that the residual is explicitly checked after inversion.
+
+### Fast inversion pathway
+
+The faster inversion pathway passes directly to the QUDA interface and there is no support for propagator disk I/O. Neither is the residual checked after inversion via tmLQCD operators, but there are far fewer copies made, which is of relevance on dense machines like QBIG.
+
+```
+invert_quda_direct(double * const propagator, 
+                   double * const source,
+                   const int op_id);
+```
+
+## Usage case
+
