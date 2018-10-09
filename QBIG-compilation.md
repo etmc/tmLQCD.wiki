@@ -174,8 +174,7 @@ fi
 
 cd ${rundir}
 date > ${outfile}
-QUDA_RESOURCE_PATH=${QUDA_RESOURCE_PATH} \
-  srun ${exe} | tee -a ${outfile}
+srun ${exe} | tee -a ${outfile}
 date >> ${outfile}
 ```
 
