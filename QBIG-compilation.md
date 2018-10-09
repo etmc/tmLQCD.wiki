@@ -105,3 +105,85 @@ ${TMLQCD_SOURCE_PATH}/configure \
   --with-cudadir=/opt/cuda-8.0/lib64
 ```
 
+# Running jobs
+
+QBIG currently consists of two sets of nodes.
+
+* lnode02-lnode12 are equipped with two quad-core Intel(R) Xeon(R) CPU E5-2609 0 @ 2.40GHz (hypterthreading is disabled) and four ```K20m``` "Kepler" generation GPUs with 4.7 GB of device memory each. Each node has 64 GB of RAM, of which about 62 can be used by compute jobs.
+* lnode13-lnode15 are equipped with two fourteen-core Intel(R) Xeon(R) CPU E5-2680 v4 @ 2.40GHz (hyperthreading is disabled).
+    * lnode13 and lnode15 are equipped with eight P100 GPUs with 16GB of device memory each and 768 GB of RAM
+    * lnode14 is equipped with four P100 GPUs with 16GB of device memory each and 512 GB of RAM
+
+On the slurm side, these are partitioned into the ```kepler``` and ```pascal``` partitions and slurm is set up to highly prioritise GPU jobs (although this doesn't always work as one would like if there are many small CPU jobs occupying nodes). The maximum runtime for GPU jobs is currently 96 hours, while the maximum runtime for CPU jobs is 72 hours.
+
+## Job script
+
+A typical job script would look something like this. See https://github.com/lattice/quda/wiki/QUDA-Environment-Variables for descriptions of the various environment variables which can be set to adjust QUDA behaviour.
+
+```
+#!/bin/bash -x
+#SBATCH --job-name=JOBNAME
+## Warning: mail capacity is quite limited at HISKP, the number of mails sent
+## by jobs should be limited to a few hundred per day or so, otherwise the
+## infrastructure is overwhelmed.
+#SBATCH --mail-type=FAIL,END
+#SBATCH --mail-user=user@domain.com
+#SBATCH --nodes=1
+#SBATCH --ntasks-per-node=4
+#SBATCH --cpus-per-task=2
+#SBATCH --mem=100G
+#SBATCH --time=96:00:00
+#SBATCH --gres=gpu:pascal:4
+#SBATCH --partition=pascal
+
+# Whether to allow the GDR communication pathway. This currently only works
+# on selected machines and is required for inter-node only. We keep it disabled
+# but should run tests in the near future to see how well we can run
+# multi-node stuff.
+
+export QUDA_ENABLE_GDR=0
+
+# peer-to-peer copy and write pathways enabled.
+
+export QUDA_ENABLE_P2P=3
+
+# QUDA_RESOURCE_PATH is where QUDA will store auto-tuning data
+# An instance of QUDA_RESOURCE_PATH must be created for each QUDA version and
+# GPU architecture used. Even a single slight change to the QUDA source code
+# will invalidate the tuning data.
+# Since tuning depends on communication policy, this will need to depend on the values
+# of QUDA_ENABLE_GDR and QUDA_ENABLE_P2P
+# the ${QUDA_COMMIT_HASH} should be added by hand and 
+
+export QUDA_RESOURCE_PATH=${SOME_PATH}/[pascal/kepler]_${QUDA_COMMIT_HASH}_gdr${QUDA_ENABLE_GDR}_p2p${QUDA_ENABLE_P2P}
+
+# The device memory pool makes allocations faster, but it uses significantly more
+# device memory. We disable it. There doesn't seem to be a performance impact for
+# measurement tasks.
+
+export QUDA_ENABLE_DEVICE_MEMORY_POOL=0
+
+# generally we run with 2 threads per MPI task to make the best use
+# of the machine
+
+export OMP_NUM_THREADS=2
+
+if [ ! -d ${QUDA_RESOURCE_PATH} ]; then
+  mkdir -p ${QUDA_RESOURCE_PATH}
+fi
+
+cd ${rundir}
+date > ${outfile}
+QUDA_RESOURCE_PATH=${QUDA_RESOURCE_PATH} \
+  srun ${exe} | tee -a ${outfile}
+date >> ${outfile}
+```
+
+For ***Kepler***, we use the ```kepler``` partition and GPU type and we're quite limited in the amount of memory that we have available per node.
+
+```
+#SBATCH --gres=gpu:kepler:4
+#SBATCH --partition=kepler
+#SBATCH --mem=62G
+```
+
