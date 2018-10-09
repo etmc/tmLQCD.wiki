@@ -196,6 +196,8 @@ An example of a build script (CMake in this case) is shown here: https://github.
 
 After initialising MPI, the function ```tmLQCD_invert_init``` should be called as done here: https://github.com/kostrzewa/nyom/blob/devel/include/Geometry.hpp
 
+There, the last parameter is used only if ```EnableSubprocess``` is passed in the input file, where multiple copies of ***serial*** versions of tmLQCD are used in an MPI application and the host application must provide tmLQCD with an ID. For almost all usecases, this parameter should be passed as ```0```.
+
 ## Inversions
 
 There are two inversion pathways. For either of them, operators must be defined in an ```invert.input``` in the present working directory of the job with the various target parameters.
