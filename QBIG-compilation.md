@@ -6,6 +6,8 @@ For QBIG, two versions of the library need to be compiled for our kepler (lnode0
 
 We first clone the QUDA source code and then create a ***separate*** build directory (outside of the source tree).
 
+On QBIG, nvcc is located in ```/opt/cuda-8.0/bin``` and it is helpful to add this to your ```$PATH``` for auto-detection to work. Alternatively, add ```-DCMAKE_CUDA_COMPILER=/opt/cuda-8.0/bin/nvcc``` to the CMake call below.
+
 ## Kepler
 
 In the build directory, run the following to configure the build. The installation directory should be chosen such as to be able to differentiate GPU architectures (either ```sm_35``` or ```kepler``` would be appropriate choices)
