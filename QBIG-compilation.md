@@ -194,7 +194,7 @@ For ***Kepler***, we use the ```kepler``` partition and GPU type and we're quite
 
 In order to use the tmLQCD wrapper functions, you need to include the ```include/tmLQCD.h``` header. Beyond this, at the linking stage all tmLQCD libraries need to be linked (this is messy and should be changed, but it is what it is).
 
-An example of a build script (CMake in this case) is shown here: https://github.com/kostrzewa/nyom/blob/devel/CMakeLists.txt.
+An example of a build script (CMake in this case) is shown here: https://github.com/kostrzewa/nyom/blob/1d1e7a4550453442d72f99464645e403f2df53f3/CMakeLists.txt#L36.
 
 After initialising MPI, the function ```tmLQCD_invert_init``` should be called as done here: https://github.com/kostrzewa/nyom/blob/devel/include/Geometry.hpp
 
