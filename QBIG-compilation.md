@@ -261,7 +261,8 @@ EnableSubProcess = no
 ## pathway is supported). Also, the plaquette of the gauge field
 ## will come out incorrect, altough the gauge field is of course
 ## allocated correctly. This might be necessary to be able to run
-## a 32c64 lattice on the Kepler nodes.
+## a 32c64 lattice on the Kepler nodes while having enough host memory
+## left over to do useful things.
 EnableLowmem = no
 
 ## these are ignored
