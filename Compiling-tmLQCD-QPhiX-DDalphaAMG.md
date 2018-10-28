@@ -652,5 +652,71 @@ BeginIntegrator
 EndIntegrator
 ```
 
+# SLURM Jobscripts for perfect pinning using Intel MPI
+
+On SKL / KNL, proper MPI tasks and thread pinning is mandatory for good performance. Using SLURM, this can be achieved with a variation on this job script:
+
+```
+#!/bin/bash -x
+#SBATCH --time=01:30:00
+#SBATCH --mem=82G
+#SBATCH --nodes=32
+#SBATCH --exclusive
+# okay, we need SLURM to give us complete control over the task pinning
+# this seems to work in order to achieve what we want on an SKL machine
+# with 2x24 cores per node and hyperthreading enabled
+#SBATCH --ntasks-per-node=1
+#SBATCH --cpus-per-task=96
+#SBATCH --job-name=yyy
+#SBATCH --mail-type=ALL
+#SBATCH --mail-user=xxx
+
+export I_MPI_JOB_RESPECT_PROCESS_PLACEMENT=disable
+export HFI_NO_CPUAFFINITY=1
+
+export I_MPI_HYDRA_ENV=all
+export I_MPI_PIN=1
+
+## at debug level 4, Intel MPI outputs task pinning layout
+## which can be used to confirm that desired layout has been
+## obtained
+export I_MPI_DEBUG=4
+
+## pin domain extends over hyperthreads (2*Ncores = 2*OMP_NUM_THREADS in this case)
+export I_MPI_PIN_DOMAIN=12
+export OMP_NUM_THREADS=6
+
+## verbose will output thread pinning, can and should be disabled in
+## production because DDalphaAMG and tmLQCD will use different numbers
+## of threads, resulting in LOTS of output every time the
+## numbers are changed...
+# export KMP_AFFINITY="balanced,granularity=fine,verbose"
+
+export KMP_AFFINITY="balanced,granularity=fine"
+
+EXE=tmLQCD/hmc_tm
+
+RUNDIR=job_dir
+ODIR=${RUNDIR}/outputs
+
+if [ ! -d ${ODIR} ]; then
+  mkdir -p ${ODIR}
+  mkdir ${ODIR}
+fi
+
+ifile=32n.8ppn.6tpt.hmc.QPhiX.DDalphaAMG.input
+
+cp ${ifile} ${RUNDIR}
+cd ${RUNDIR}
+
+ofile=${ODIR}/out.x2_y4_z4_t6.${SLURM_JOB_NAME}.${SLURM_JOB_ID}.out
+date > ${ofile}
+
+## we do not use srun but mpirun provided by Intel MPI
+mpirun -n $(( 32 * 8 )) -ppn 8 ${EXE} -f ${ifile} 2>&1 | tee -a ${ofile}
+
+RVAL=$?
+date >> ${ofile}
+```
 
 
