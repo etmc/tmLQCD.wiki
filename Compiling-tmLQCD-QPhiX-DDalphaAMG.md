@@ -136,3 +136,521 @@ $ make -j10
 * For KNL: ```-xMIC-AVX512```, ```--enable-qphix-soalen=8```
 * For SKL: ```-xSKYLAKE-AVX512```, ```--enable-qphix-soalen=8```
 
+# Input Files
+
+## 48c96 twisted clover on 54 KNL nodes, many MPI tasks to compensate for strong-scaling problems on KNL
+
+```
+L=48
+T=96
+
+NrXProcs = 3
+NrYProcs = 6
+NrZprocs = 6
+ompnumthreads = 4
+
+# the reversibility check is enabled, so we run only five trajectories per
+# job
+Measurements = 5
+
+# suppress the acceptance step for this many trajectories
+thermalisationsweeps = 0
+
+seed=8721681
+
+EigenvaluePrecision = 1e-7
+
+Startcondition = continue
+InitialStoreCounter = readin
+
+2KappaMu = 0.00033615600
+2KappaMuBar = 0.03944230400
+2KappaEpsBar = 0.04260777300
+CSW = 1.74
+kappa = 0.140065
+NSave = 2
+ThetaT = 1.0
+UseEvenOdd = yes
+userelativeprecision=yes
+
+ReversibilityCheck = yes
+ReversibilityCheckIntervall = 20
+
+# for the beginning 3 is fine, afterwards run with 2 because 3 slows down progress by about 10%!
+#DebugLevel = 3
+DebugLevel = 2
+
+ReproduceRandomNumbers = no
+RanluxdLevel = 2
+
+BeginDDalphaAMG
+  MGBlockX = 4
+  MGBlockY = 4
+  MGBlockZ = 4
+  MGBlockT = 3
+  MGSetupIter = 3
+  MGCoarseSetupIter = 3
+  MGNumberOfVectors = 24
+  MGNumberOfLevels = 3
+  MGCoarseMuFactor = 9
+  MGdtauUpdate = 0.026
+  MGUpdateSetupIter = 1
+  mgompnumthreads = 2
+EndDDalphaAMG
+
+BeginExternalInverter QPHIX
+  # physical cores per MPI task
+  NCores = 2
+  
+  # block sizes (see qphix papers for details)
+  By = 8
+  Bz = 8
+  MinCt = 1
+  
+  # thread geometry
+  # ompnumthreads = NCores * Sy * Sz
+  # hyperthreads should be specified here
+  Sy = 1
+  Sz = 2
+  
+  # paddings in XY and XYZ blocks
+  PadXY = 1
+  PadXYZ = 0
+EndExternalInverter  
+
+BeginMeasurement CORRELATORS
+  Frequency = 1
+EndMeasurement
+
+BeginMeasurement GRADIENTFLOW
+  Frequency = 4
+EndMeasurement
+
+BeginOperator CLOVER
+  CSW = 1.74
+  kappa = 0.140065
+  2KappaMu = 0.00033615600
+  solver = DDalphaAMG
+  SolverPrecision = 1e-18
+  MaxSolverIterations = 1000
+  useevenodd = no
+EndOperator
+
+BeginMonomial GAUGE
+  Type = Iwasaki
+  beta = 1.726
+  Timescale = 0
+EndMonomial
+
+BeginMonomial CLOVERDET
+  Timescale = 1
+  kappa = 0.140065
+  2KappaMu = 0.00033615600
+  CSW = 1.74
+  rho = 0.1573086528
+  MaxSolverIterations = 5000
+  AcceptancePrecision =  1.e-21
+  ForcePrecision = 1.e-16
+  Name = cloverdetlight
+  solver = mixedcg
+  useexternalinverter = qphix
+  usecompression = 12
+  usesloppyprecision = single
+EndMonomial
+
+BeginMonomial CLOVERDETRATIO
+  Timescale = 2
+  kappa = 0.140065
+  2KappaMu = 0.00033615600
+  # numerator shift
+  rho = 0.0312600528
+  rho2 = 0.1573086528
+  CSW = 1.74
+  MaxSolverIterations = 5000
+  AcceptancePrecision =  1.e-21
+  ForcePrecision = 1.e-16
+  Name = cloverdetratio1light
+  solver = mixedcg
+  useexternalinverter = qphix
+  usecompression = 12
+  usesloppyprecision = single
+EndMonomial
+
+BeginMonomial CLOVERDETRATIO
+  Timescale = 3
+  kappa = 0.140065
+  2KappaMu = 0.00033615600
+  # numerator shift
+  rho = 0.0060503328
+  rho2 = 0.0312600528
+  CSW = 1.74
+  MaxSolverIterations = 60000
+  AcceptancePrecision =  1.e-21
+  ForcePrecision = 1.e-18
+  Name = cloverdetratio2light
+  solver = mixedcg
+  useexternalinverter = qphix
+  usecompression = 12
+  usesloppyprecision = single
+EndMonomial
+
+BeginMonomial CLOVERDETRATIO
+  Timescale = 4
+  kappa = 0.140065
+  2KappaMu = 0.00033615600
+  rho = 0.0010083888
+  rho2 = 0.0060503328
+  CSW = 1.74
+  MaxSolverIterations = 60000
+  AcceptancePrecision =  1.e-21
+  ForcePrecision = 1.e-18
+  Name = cloverdetratio3light
+  solver = ddalphaamg
+EndMonomial
+
+BeginMonomial CLOVERDETRATIO
+  Timescale = 5
+  kappa = 0.140065
+  2KappaMu = 0.00033615600
+  rho = 0.0
+  rho2 = 0.0010083888
+  CSW = 1.74
+  MaxSolverIterations = 60000
+  AcceptancePrecision =  1.e-21
+  ForcePrecision = 1.e-18
+  Name = cloverdetratio4light
+  solver = ddalphaamg
+EndMonomial
+
+BeginMonomial NDCLOVERRAT
+  Timescale = 2
+  kappa = 0.140065
+  CSW = 1.74
+  AcceptancePrecision =  1e-21
+  ForcePrecision = 1e-16
+  StildeMin = 0.0000376
+  StildeMax = 4.7
+  Name = ndcloverrat1
+  DegreeOfRational = 10
+  Cmin = 0
+  Cmax = 2
+  ComputeEVFreq = 1
+  2Kappamubar = 0.03944230400
+  2Kappaepsbar = 0.04260777300
+  AddTrLog = yes
+  useexternalinverter = qphix
+  usecompression = 12
+  solver = cgmmsnd
+EndMonomial
+
+BeginMonomial NDCLOVERRAT
+  Timescale = 3
+  kappa = 0.140065
+  CSW = 1.74
+  AcceptancePrecision =  1e-21
+  ForcePrecision = 1e-16
+  StildeMin = 0.0000376
+  StildeMax = 4.7
+  Name = ndcloverrat2
+  DegreeOfRational = 10
+  Cmin = 3
+  Cmax = 4
+  ComputeEVFreq = 0
+  2Kappamubar = 0.03944230400
+  2Kappaepsbar = 0.04260777300
+  AddTrLog = no
+  useexternalinverter = qphix
+  usecompression = 12
+  solver = cgmmsnd
+EndMonomial
+
+BeginMonomial NDCLOVERRAT
+  Timescale = 4
+  kappa = 0.140065
+  CSW = 1.74
+  AcceptancePrecision =  1e-21
+  ForcePrecision = 1e-16
+  StildeMin = 0.0000376
+  StildeMax = 4.7
+  Name = ndcloverrat3
+  DegreeOfRational = 10
+  Cmin = 5
+  Cmax = 6
+  ComputeEVFreq = 0
+  2Kappamubar = 0.03944230400
+  2Kappaepsbar = 0.04260777300
+  AddTrLog = no
+  useexternalinverter = qphix
+  usecompression = 12
+  solver = cgmmsnd
+EndMonomial
+
+BeginMonomial NDCLOVERRAT
+  Timescale = 5
+  kappa = 0.140065
+  CSW = 1.74
+  AcceptancePrecision =  1e-21
+  ForcePrecision = 1e-16
+  StildeMin = 0.0000376
+  StildeMax = 4.7
+  Name = ndcloverrat4
+  DegreeOfRational = 10
+  Cmin = 7
+  Cmax = 9
+  ComputeEVFreq = 0
+  2Kappamubar = 0.03944230400
+  2Kappaepsbar = 0.04260777300
+  AddTrLog = no
+  useexternalinverter = qphix
+  usecompression = 12
+  solver = cgmmsnd
+EndMonomial
+
+BeginMonomial NDCLOVERRATCOR
+  Timescale = 1
+  kappa = 0.140065
+  CSW = 1.74
+  AcceptancePrecision =  1e-21
+  ForcePrecision = 1e-16
+  StildeMin = 0.0000376
+  StildeMax = 4.7
+  Name = ndcloverratcor
+  DegreeOfRational = 10
+  ComputeEVFreq = 0
+  2Kappamubar = 0.03944230400
+  2Kappaepsbar = 0.04260777300
+  useexternalinverter = qphix
+  usecompression = 12
+  solver = cgmmsnd
+EndMonomial
+
+BeginIntegrator 
+  Type0 = 2MN
+  Type1 = 2MN
+  Type2 = 2MN
+  Type3 = 2MN
+  Type4 = 2MN
+  Type5 = 2MN
+  IntegrationSteps0 = 1
+  IntegrationSteps1 = 1
+  IntegrationSteps2 = 1
+  IntegrationSteps3 = 1
+  IntegrationSteps4 = 1
+  IntegrationSteps5 = 17
+  tau = 1.0
+  Lambda0 = 0.185
+  Lambda1 = 0.190
+  Lambda2 = 0.195
+  Lambda3 = 0.20
+  Lambda4 = 0.205
+  Lambda5 = 0.21
+  NumberOfTimescales = 6
+  MonitorForces = yes
+EndIntegrator
+```
+
+## 32c64 on 32 SKL nodes (2x24 cores per node), 8 MPI tasks per node, 6 threads per task, no clover term
+
+```
+L=32
+T=64
+NrXProcs = 2
+NrYProcs = 4
+NrZProcs = 4
+OMPNumThreads = 6
+
+ReproduceRandomNumbers = no
+RanluxdLevel = 2
+
+Measurements = 10
+Startcondition = continue
+InitialStoreCounter = readin
+DisableIOChecks = no
+
+2KappaMu = 0.001305718
+2Kappamubar = 0.04896441
+2Kappaepsbar = 0.064306592
+kappa = 0.1632147
+NSave = 2
+ThetaT = 1.
+UseEvenOdd = yes
+UseRelativePrecision = yes
+
+ReversibilityCheck = no
+ReversibilityCheckIntervall = 10
+
+DebugLevel = 2
+EigenvaluePrecision = 1e-7
+
+BeginExternalInverter QPHIX
+  # physical cores per MPI task
+  NCores = 6
+  
+  # block sizes (see qphix papers for details)
+  By = 8
+  Bz = 8
+  MinCt = 1
+  
+  # thread geometry
+  # ompnumthreads = NCores * Sy * Sz
+  # hyperthreads should be specified here
+  Sy = 1
+  Sz = 1
+  
+  # paddings in XY and XYZ blocks
+  PadXY = 0
+  PadXYZ = 0
+EndExternalInverter
+
+BeginOperator TMWILSON
+  2KappaMu = 0.001305718
+  kappa = 0.1632147
+  UseEvenOdd = yes
+  MaxSolverIterations = 10000
+  SolverPrecision = 1e-18
+  # QPhiX is faster than DDalphaAMG here because of the setup overhead!
+  solver = mixedcg
+  UseExternalInverter = qphix
+  UseCompression = 12
+  UseSloppyPrecision = single
+EndOperator
+
+BeginMeasurement CORRELATORS
+  Frequency = 1
+EndMeasurement
+
+BeginMeasurement GRADIENTFLOW
+  Frequency = 4
+  StepSize = 0.02
+EndMeasurement
+
+BeginMonomial GAUGE
+  Type = Iwasaki
+  beta = 1.90
+  Timescale = 0
+EndMonomial
+
+BeginMonomial DET
+  Timescale = 1
+  2KappaMu = 0.08
+  kappa = 0.1632147
+  AcceptancePrecision =  1.e-20
+  ForcePrecision = 1.e-14
+  Name = det
+  solver = mixedcg
+  UseExternalInverter = qphix
+  UseCompression = 12
+  UseSloppyPrecision = single
+  MaxSolverIterations = 2000
+EndMonomial
+
+BeginMonomial DETRATIO
+  Timescale = 2
+  kappa = 0.1632147
+  kappa2 = 0.1632147
+  2KappaMu = 0.009
+  2KappaMu2 = 0.08
+  AcceptancePrecision =  1.e-20
+  ForcePrecision = 1.e-14
+  Name = detratio1
+  solver = mixedcg
+  UseExternalInverter = qphix
+  UseCompression = 12
+  UseSloppyPrecision = single
+  MaxSolverIterations = 4000
+EndMonomial
+
+BeginMonomial DETRATIO
+  Timescale = 3
+  kappa = 0.1632147
+  kappa2 = 0.1632147
+  2KappaMu = 0.001305718
+  2KappaMu2 = 0.009
+  AcceptancePrecision =  1.e-22
+  ForcePrecision = 1.e-16
+  Name = detratio2
+  MaxSolverIterations = 25000
+  # at this mass, QPhiX is faster than DDalphaAMG here because of the setup update overhead!
+  solver = mixedcg
+  UseExternalInverter = qphix
+  UseCompression = 12
+  UseSloppyPrecision = single
+EndMonomial
+
+BeginMonomial NDRAT
+  Timescale = 2
+  StildeMin = 0.000014
+  StildeMax = 2.8
+  ComputeEVFreq = 0
+  2Kappamubar = 0.04896441
+  2Kappaepsbar = 0.064306592
+  kappa = 0.1632147
+  ForcePrecision = 1e-16
+  AcceptancePrecision = 1e-20
+  DegreeOfRational = 10
+  Cmin = 0
+  Cmax = 5
+  Name = ndrat_0_5
+  UseExternalInverter = qphix
+  UseCompression = 12
+  Solver = cgmmsnd
+EndMonomial
+
+BeginMonomial NDRAT
+  Timescale = 3
+  StildeMin = 0.000014
+  StildeMax = 2.8
+  ComputeEVFreq = 0
+  2Kappamubar = 0.04896441
+  2Kappaepsbar = 0.064306592
+  kappa = 0.1632147
+  ForcePrecision = 1e-16
+  AcceptancePrecision = 1e-20
+  DegreeOfRational = 10
+  Cmin = 6
+  Cmax = 9
+  Name = ndrat_6_9
+  UseExternalInverter = qphix
+  UseCompression = 12
+  Solver = cgmmsnd
+EndMonomial
+
+BeginMonomial NDRATCOR
+  Timescale = 1
+  StildeMin = 0.000014
+  StildeMax = 2.8
+  ComputeEVFreq = 10
+  2Kappamubar = 0.04896441
+  2Kappaepsbar = 0.064306592
+  kappa = 0.1632147
+  AcceptancePrecision = 1e-22
+  DegreeOfRational = 10
+  Name = ndratcor_0_9
+  UseExternalInverter = qphix
+  UseCompression = 12
+  Solver = cgmmsnd
+EndMonomial
+
+BeginIntegrator 
+  Type0 = 2MNFG
+  Type1 = 2MNFG
+  Type2 = 2MNFG
+  Type3 = 2MN
+  IntegrationSteps0 = 1
+  IntegrationSteps1 = 1
+  IntegrationSteps2 = 1
+  IntegrationSteps3 = 9
+  tau = 1.
+  ## 2MNFG
+  Lambda0 = 0.166666667
+  Lambda1 = 0.166666667
+  Lambda2 = 0.166666667
+  ## 2MN
+  Lambda3 = 0.193183326
+  NumberOfTimescales = 4
+  MonitorForces = yes
+EndIntegrator
+```
+
+
+
