@@ -72,8 +72,8 @@ cmake -Disa=avx2  \
 $ make -j10 && make install
 ```
 
-* For KNL: ```-xMIC-AVX512```
-* For SKL: ```-xSKYLAKE-AVX512```
+* **For KNL:** ```-xMIC-AVX512``` and ```-Disa=avx512```
+* **For SKL:** ```-xSKYLAKE-AVX512``` and ```-Disa=avx512```
 
 ### DDalphaAMG
 
