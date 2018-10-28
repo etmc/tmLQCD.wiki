@@ -126,7 +126,7 @@ $ make -j10
 
 # Input Files
 
-## 48c96 twisted clover on 54 KNL nodes, many MPI tasks to compensate for strong-scaling problems on KNL
+## 48c96 twisted clover on 54 KNL nodes, many MPI tasks (32 per node) to compensate for strong-scaling problems on KNL
 
 ```
 L=48
