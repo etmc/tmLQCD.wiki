@@ -53,9 +53,11 @@ $ make -j10 && make install
 
 ### QPHIX
 
+Ideally compile with Intel compiler, especially for perfect thread pinning with ```KMP_AFFINITY```.
+
 ```
 $ mkdir -p ~/build/qphix && cd ~/build/qphix
-$ CXX=mpiCC \
+$ CXX=mpicc \
 CXXFLAGS="-xCORE-AVX2 -fma -std=c++11 -O3 -qopenmp" \
 cmake -Disa=avx2  \
       -DQMP_DIR=${HOME}/local/qmp \
