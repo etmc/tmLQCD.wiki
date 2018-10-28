@@ -1,17 +1,14 @@
 # Required sources
 
-As of 2017/10/15, the relevant repositories which need to be cloned are as follows:
 
 ```
-git clone -b qphix_devel_hmc https://github.com/kostrzewa/tmLQCD
-git clone -b TM2p1p1 https://github.com/sbacchio/DDalphaAMG
-git clone -b tm_functor_merge_two-flav-mshift_backport https://github.com/kostrzewa/qphix
+git clone -b master https://github.com/etmc/tmLQCD
+git clone -b master https://github.com/sbacchio/DDalphaAMG
+git clone -b devel https://github.com/JeffersonLab/qphix
 git clone https://github.com/etmc/lemon
 git clone https://github.com/usqcd-software/c-lime
 git clone https://github.com/usqcd-software/qmp
 ```
-
-The branches of QPhiX, DDalphaAMG and tmLQCD should eventually end up in the various devel and/or master branches.
 
 ## SuperMUC
 
@@ -89,6 +86,9 @@ cmake -Disa=avx2  \
 $ make -j10 && make install
 ```
 
+* For KNL: ```-xMIC-AVX512```
+* For SKL: ```-xSKYLAKE-AVX512```
+
 ### DDalphaAMG
 
 Unfortunately, DDalphaAMG has no proper build system to allow out-of-source builds. Edit the ```Makefile``` as such:
@@ -133,4 +133,6 @@ $ ~/code/tmLQCD/configure \
 $ make -j10
 ```
 
+* For KNL: ```-xMIC-AVX512```, ```--enable-qphix-soalen=8```
+* For SKL: ```-xSKYLAKE-AVX512```, ```--enable-qphix-soalen=8```
 
