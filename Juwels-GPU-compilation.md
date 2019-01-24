@@ -1,1 +1,0 @@
-Instructions for compiling on the Juwels GPU nodes.
