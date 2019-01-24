@@ -45,7 +45,6 @@ CC=mpicc CXX=mpicxx F77=ifort \
   --with-mpidimension=4 --enable-omp --enable-mpi \
   --disable-halfspinor --enable-gaugecopy \
   --enable-alignment=64 \
-  --enable-qphix-soalen=8 \
   --disable-sse2 --disable-sse3 \
   --with-qudadir=${HOME}/build/quda \
   --with-cudadir=/gpfs/software/juwels/stages/2018b/software/CUDA/9.2.88 \
