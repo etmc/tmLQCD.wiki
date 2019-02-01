@@ -46,3 +46,61 @@ NASM/.2.13.03
 libjpeg-turbo/.1.5.3
 Python/3.6.6
 ```
+
+## DDalphaAMG
+
+Modify the Makefile:
+
+```
+CC = mpiicc
+CFLAGS_intel = -std=gnu99 -Wall -pedantic -O3  -xSKYLAKE-AVX512 -fma -qopenmp
+CFLAGS = $(CFLAGS_intel)
+LIMEDIR=${PROJECT_chbn28}/hbn288/local/juwels/libs/stage-2018b/skylake-avx512/lime
+```
+
+## LIME
+
+```
+CC=icc \
+  CFLAGS="-O3 -std=c99 -fma -xSKYLAKE-AVX512" \
+  ${HOME}/code/lime/configure \
+  --prefix=${lime_install_dir}
+```
+
+## LEMON
+
+```
+CC=mpiicc \
+  CFLAGS="-O3 -fma -xSKYLAKE-AVX512 -std=c99" \
+  ${HOME}/code/lemon/configure \
+  --prefix=${lemon_install_dir}
+```
+
+## QMP
+
+```
+CC=mpiicc \
+  CFLAGS="-std=c99 -O3 -fma -xSKYLAKE-AVX512" \
+  ${HOME}/code/qmp/configure \
+  --prefix=${qmp_install_dir} \
+  --with-qmp-comms-type=MPI 
+```
+
+## QPhiX
+
+```
+CC=icc \
+CXX=mpiicpc \
+CXXFLAGS="-fma -xSKYLAKE-AVX512 -std=c++11 -O3 -qopenmp" \
+cmake -Disa=avx512  \
+      -DQMP_DIR=${qmp_install_dir} \
+      -Dparallel_arch=parscalar \
+      -Dhost_cxx=g++ \
+      -Dhost_cxxflags="-std=c++11 -O3" \
+      -Dtwisted_mass=TRUE \
+      -Dtm_clover=TRUE \
+      -Dclover=TRUE \
+      -Drecursive_jN=24 \
+      -Dtesting=FALSE  \
+      -DCMAKE_INSTALL_PREFIX=${qphix_install_dir} ~/code/qphix
+```
