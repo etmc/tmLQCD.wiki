@@ -30,8 +30,8 @@ cmake \\\
 
 After installing quda with make we build the tmlqcd library using the following configure file
 
-MKLROOT=/gpfs/software/juwels/stages/2018b/software/imkl/2019.0.117-pmvapich2c-2018b-GDR/mkl \\
-CC=cc CXX=mpic++  \\\
+MKLROOT=/gpfs/software/juwels/stages/2018b/software/imkl/2019.0.117-pmvapich2c-2018b-GDR/mkl \\\
+CC=mpicc CXX=mpic++  \\\
   CFLAGS="-O3 -fopenmp -std=c99 -m64 -I${MKLROOT}/include " \\\
   CXXFLAGS="-O3 -fopenmp -std=c++11 " \\\
   LDFLAGS="-fopenmp"\\\
