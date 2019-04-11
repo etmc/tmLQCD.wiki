@@ -3,12 +3,13 @@ The following instruction refers to configure quda and the quda_work branch in t
 The following modules list has been loaded for compilation (dated 05.03.2019)
 
 ```
-GCCcore/.7.3.0
-Intel/2019.0.117-GCC-7.3.0
-ParaStationMPI/5.2.1-1
-imkl/2019.0.117
-intel-para/2018b
-flex/2.6.4
+module load \
+GCCcore/.7.3.0 \
+Intel/2019.0.117-GCC-7.3.0 \
+ParaStationMPI/5.2.1-1 \
+imkl/2019.0.117 \
+intel-para/2018b \
+flex/2.6.4 \
 CUDA/9.2.88
 ```
 
