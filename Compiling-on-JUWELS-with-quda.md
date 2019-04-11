@@ -2,24 +2,15 @@ The following instruction refers to configure quda and the quda_work branch in t
 
 The following modules list has been loaded for compilation (dated 05.03.2019)
 
-1) GCCcore/.7.3.0     (H) <br />
-2) binutils/.2.31.1   (H) <br />
-3) StdEnv             (H) <br />
-4) jscslurm/.17.11.12 (H,S) <br />
-5) jsctools/.0.1      (H,S) <br />
-6) .juwels-env        (H) <br />
-7) icc/.2019.0.117-GCC-7.3.0   (H) <br />
-8) ifort/.2019.0.117-GCC-7.3.0 (H) <br />
-9) Intel/2019.0.117-GCC-7.3.0 <br />
-10) pscom/.Default             (H) <br />
-11) ParaStationMPI/5.2.1-1         <br />
-12) imkl/2019.0.117                <br />  
-13) intel-para/2018b               <br />
-14) Bison/.3.1       (H)  <br />
-15) itac/2019.0.018 <br />
-16) flex/2.6.4 <br />
-17) nvidia/.driver <br />
-18) CUDA/9.2.88      (g) <br />
+```
+GCCcore/.7.3.0
+Intel/2019.0.117-GCC-7.3.0
+ParaStationMPI/5.2.1-1
+imkl/2019.0.117
+intel-para/2018b
+flex/2.6.4
+CUDA/9.2.88
+```
 
 First we configure and compile the devel branch of lattice/quda.
 
